@@ -17,10 +17,14 @@ The demonstration location is Mumbai.
 > Air-quality values come from the **Open-Meteo model** at one coarse Mumbai grid cell, and are
 > labelled model-based everywhere they appear — never a CPCB station reading. If the provider is
 > unavailable the app falls back to the **synthetic demo fixture**, clearly badged as demo data.
-> AI narration is **disabled** (`AI_ENABLED=false`) and **no model is called at runtime** — every
-> AI-facing surface renders a deterministic fallback that is labelled as such. AI answer-quality
-> measurement remains deferred. This is **not** production software, not a medical or regulatory
-> tool, and it makes no real-time, street-level or health claim.
+> AI narration is **off in the default configuration** (`AI_ENABLED` unset) and the build is
+> designed to run with every AI surface rendering a deterministic, clearly labelled fallback.
+> The build also ships an **activation path for `gemini-3.5-flash-lite`**: setting the three AI
+> variables in the deployment environment enables real narration over the same computed facts.
+> Whether a given deployment has AI on is not a guess — `/api/health/ready` reports
+> `ai.configured` and the active model id. AI answer-quality measurement is deferred either way.
+> This is **not** production software, not a medical or regulatory tool, and it makes no
+> real-time, street-level or health claim.
 
 ---
 
@@ -207,21 +211,23 @@ states, and a stale value keeps its original timestamp rather than being relabel
 
 This section describes the runtime as it actually is, not as it is designed to become.
 
-| Fact                       | Verified state in this submission build                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------------------------- |
-| AI feature flag            | `AI_ENABLED=false` (unset in the environment; disabled is the only supported state)                      |
-| Model calls at runtime     | **None.** No request reaches Google or any other provider                                                |
-| Gemini SDK                 | `@google/genai` 3.6.1 **is installed** and appears in the dependency list                                |
-| SDK invocation             | **Never invoked.** The server-only client refuses to construct while `AI_ENABLED=false`                  |
-| AI route behaviour         | The four `POST /api/ai/*` routes return HTTP 200 with `AI_DISABLED` and a deterministic fallback payload |
-| Readiness endpoint         | `/api/health/ready` reports `ai.configured: false` and `model: null`                                     |
-| AI-facing product surfaces | Daily Briefing, Copilot, Indoor Coach and What-if all render the fallback, labelled "not AI"             |
-| Mock AI output             | Confined to one clearly labelled screenshot and to test fixtures — never presented as a live answer      |
-| AI answer quality          | **Not measured.** No model has been called, so there is nothing to evaluate                              |
+| Fact                       | Verified state in this submission build                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| AI feature flag            | `AI_ENABLED` — **unset by default**, so the shipped default makes no call                              |
+| Activation                 | `AI_ENABLED=true` + `GEMINI_API_KEY` + `GEMINI_MODEL` in the deployment env; no key is ever in Git     |
+| Target model               | `gemini-3.5-flash-lite` (stable id), validated at boot against `MODEL_ALLOWLIST`                       |
+| Model substitution         | **Never.** The configured id is passed to the SDK verbatim; an id outside the allowlist fails at boot  |
+| Gemini SDK                 | `@google/genai` 3.6.1, imported only by `src/services/ai/client.ts` (server-only)                      |
+| AI route behaviour         | With AI off: HTTP 200, `AI_DISABLED`, deterministic fallback. With AI on: validated answer + evidence  |
+| Readiness endpoint         | `/api/health/ready` reports `ai.configured`, the active model id, the provider mode and its data kind  |
+| AI-facing product surfaces | Daily Briefing, Copilot, Indoor Coach and What-if render a model answer **or** the labelled fallback   |
+| Fallback                   | Deterministic, always available, visibly different from a model answer, and used on every failure path |
+| AI answer quality          | **Not measured** — no evaluation corpus of real model runs has been captured                           |
 
-**SDK present ≠ model invoked.** The dependency exists so the architecture, contracts and guards can
-be built and tested ahead of an authorised activation. Its presence is not evidence of inference, and
-no claim of live Gemini output should be read into this repository.
+**SDK present ≠ model invoked.** The dependency, contracts, guards, prompts and fallback are built and
+covered by tests; whether a deployment calls the model is decided by its environment and stated by
+`/api/health/ready`. Nothing in this repository is evidence of inference on its own, and the offline
+transport test is explicitly **not** a live Google call.
 
 ### Development tool vs application service
 
@@ -230,9 +236,9 @@ These are different things and are kept separate on purpose:
 - **Development tool — Google Antigravity.** Used by the author during development, as stated by the
   author. The repository contains no Antigravity artefact, configuration or generated file, so this
   claim is not independently verifiable from the code.
-- **Application AI service — Gemini.** Present in the architecture as a provider behind a server-only
-  adapter, with prompt files, schemas and guards committed. **Live inference is disabled in this
-  submission build.** The application is **not** currently powered by live Gemini inference.
+- **Application AI service — Gemini.** A server-only adapter with prompt files, schemas, guards and a
+  deterministic fallback. Live inference happens only in a deployment that carries a key; the model
+  is never asked for a number, only for narration over numbers the app already computed.
 
 ### The generation pipeline, as built
 
@@ -373,12 +379,19 @@ Playwright suite expects that port.
 
 ### Environment
 
-**No environment variables are required.** `AI_ENABLED` is unset, which is the only supported state:
-the AI routes answer with the deterministic fallback and construct no provider client. Do **not**
-configure Gemini credentials for this build — a key would not be used.
+**No environment variables are required to run the app.** With AI unset, every AI route answers with
+the deterministic fallback and no provider client is constructed.
 
-[`.env.example`](.env.example) documents the variables that would be needed **after** a separate
-authorisation, including an intentionally empty `GEMINI_API_KEY`.
+To enable Gemini narration, set three variables in the deployment (never in Git):
+
+| Variable         | Value                   | Notes                                                    |
+| ---------------- | ----------------------- | -------------------------------------------------------- |
+| `AI_ENABLED`     | `true`                  | Refused without a key, so a half-config fails at boot    |
+| `GEMINI_API_KEY` | your key                | Server-only; never `NEXT_PUBLIC_*`, never in a response  |
+| `GEMINI_MODEL`   | `gemini-3.5-flash-lite` | Must be on `MODEL_ALLOWLIST`; never silently substituted |
+
+[`.env.example`](.env.example) documents the full set with an intentionally empty `GEMINI_API_KEY`.
+`/api/health/ready` is the source of truth for whether a running deployment has AI configured.
 
 ### Routes to open
 

@@ -1009,3 +1009,49 @@ language). Residual risks: R-75 (a subtle ranking passes the keyword gate), R-76
 dimension word is rejected, costing the fallback), R-77 (a recomputed "previous" can differ from what the reader saw if
 the fixture rolled between submits — both states are computed from one snapshot and the card says so), R-78 (the
 reader's fares travel to a route; named in the disclosure, never logged, never stored). R-37 stays open.
+
+---
+
+## ADR-039 — AI activation for the judged run: `gemini-3.5-flash-lite` over the live Open-Meteo bundle (2026-11-27)
+
+**Context.** Phases 3.4–3.9 built four AI workflows behind a server-only client that refuses to construct while
+`AI_ENABLED` is false, and the submission build shipped with it false. The judged run needs genuine narration, and the
+data provider is now the live Open-Meteo model, so the evidence bundle has to carry what that provider actually returned.
+
+**Decision.**
+
+1. **The model is `gemini-3.5-flash-lite`** (OD-3.1 continued). It is a stable id, it is the fastest and cheapest model in
+   the 3.5 family, and its intended use — high-throughput JSON extraction over a small, already-computed bundle — is
+   exactly this workload. The default moved from `gemini-3.8-flash` to it; the old ids stay on the allowlist. The id is
+   passed to the SDK verbatim: nothing substitutes a model, and an unknown id fails `parseEnv` at boot.
+2. **Parameter discipline follows the model's own breaking changes.** 3.5 Flash-Lite ignores custom `temperature`,
+   `topP` and `topK` and _throws_ on `frequencyPenalty`/`presencePenalty`, and it rejects a trailing `role: "model"`
+   turn. The client already sent only `systemInstruction` and `generationConfig.responseMimeType`, and the prompt is one
+   `user` turn, so no configuration changes were needed — the constraints are now asserted on the wire instead
+   (`tests/integration/gemini-transport.test.ts`).
+3. **Activation is environment-only and fails closed.** `AI_ENABLED=true` without `GEMINI_API_KEY` is refused by the
+   schema, so a half-configured deployment fails at boot rather than degrading silently; a key that Google rejects
+   (`API_KEY_INVALID`) is converted to `PROVIDER_UNAVAILABLE` and the deterministic fallback, never to a 500 and never
+   to a partial answer. `/api/health/ready` reports `ai.configured`, the model id and `provider: "google"` only when a
+   call is genuinely possible, and it carries no credential.
+4. **Live pollutants reach the bundle as evidence, not as prompt text.** `evidenceFromObservation` maps the provider's
+   PM10, CO, NO2, SO2 and O3 readings and its US and European indices into `aq`-scoped evidence items, using the
+   provider's own unit and observation time. Nulls are dropped, never rendered as `0`. Each index keeps a
+   `provider_index_not_cpcb` limitation code and a label naming its standard, so the numeric guard and the label both
+   stop a US or European AQI being presented as a CPCB AQI. `isDemo` follows the snapshot's `dataMode`, so live model
+   data is no longer mislabelled as a recording.
+5. **No retries.** One bounded attempt (`AI_TIMEOUT_MS`, 8 s) per request, behind the answer cache and the per-workflow
+   rate guard, then the fallback. A second attempt inside a serverless request would double the latency budget and the
+   spend for a caller who is already going to see a complete answer. "Bounded retries" is therefore satisfied by a bound
+   of one, and recorded here rather than left implicit.
+6. **Readiness stops hardcoding.** The endpoint derives `provider.mode`, `liveCalls` and `dataSource.kind` from the same
+   registry the request path uses, closing the drift where it reported `liveCalls: "disabled"` and `kind: "fixtures"`
+   while serving model data. `getPublicConfig` no longer advertises a model when the flag is on but the key is absent.
+
+**Consequences.** No new dependency, no schema change, no prompt-version bump. Two tests files were added for the
+evidence bridge and readiness drift, one for the SDK wire format, and ten existing tests updated for the new default
+model id. Numerical safety is unchanged and structural: the bundle carries only values deterministic code computed, and
+`numeric_not_in_bundle` rejects any number the model invents. Residual risks: R-79 (the `minimal` thinking default is not
+tuned per workflow), R-80 (a valid key has not been exercised in this repository, so "the model answers" is verified only
+against Google's rejection path and an offline transport stub), R-81 (the evidence bundle grows by up to seven items,
+which stays far inside the input budget but is now part of the cache key).

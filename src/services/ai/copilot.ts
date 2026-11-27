@@ -4,6 +4,8 @@ import type { AiLanguage, AiStyle } from "@/contracts/ai/shared";
 import type { CopilotScope } from "@/contracts/ai/copilot";
 import type { CommunityBrief } from "@/contracts/community";
 import type { CurrentTodayView } from "@/domain/today";
+import type { ProviderObservation } from "@/services/air-quality/provider";
+import type { DataMode } from "@/services/air-quality/snapshot";
 import { answerWithAi, type AiAnswerOutput } from "@/services/ai/answer";
 import { evidenceFromTodayView } from "@/services/ai/evidence-from-view";
 import { evidenceFromCommunityBrief } from "@/services/ai/evidence-from-brief";
@@ -39,6 +41,10 @@ export interface CopilotWorkflowInput {
   };
   /** The server's own view of the facts. Never a client value. */
   view: CurrentTodayView;
+  /** Server-side provider observation, so companion pollutants reach the bundle. */
+  observation?: ProviderObservation | null;
+  /** Snapshot data mode, so live model data is never labelled as a recording. */
+  dataMode?: DataMode;
   /** Required for the `community` scope; ignored otherwise. */
   brief?: CommunityBrief;
   nowMs?: number;
@@ -47,10 +53,14 @@ export interface CopilotWorkflowInput {
 }
 
 export async function requestCopilot(input: CopilotWorkflowInput): Promise<AiAnswerOutput> {
+  const extras = {
+    observation: input.observation ?? null,
+    ...(input.dataMode === undefined ? {} : { dataMode: input.dataMode }),
+  };
   const { evidence, rules } =
     input.scope === "community" && input.brief
-      ? evidenceFromCommunityBrief(input.brief, input.view)
-      : evidenceFromTodayView(input.view);
+      ? evidenceFromCommunityBrief(input.brief, input.view, extras)
+      : evidenceFromTodayView(input.view, extras);
 
   const household = input.household;
 

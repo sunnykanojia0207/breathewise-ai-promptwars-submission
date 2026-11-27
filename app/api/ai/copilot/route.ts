@@ -4,6 +4,8 @@ import { AI_FAILURE_META, buildProblem } from "@/contracts/errors";
 import { getCommunityBrief } from "@/services/community";
 import { getTodayResult, SnapshotUnavailableError } from "@/services/today";
 import type { CurrentTodayView } from "@/domain/today";
+import type { ProviderObservation } from "@/services/air-quality/provider";
+import type { DataMode } from "@/services/air-quality/snapshot";
 import type { CommunityBrief } from "@/contracts/community";
 import { requestCopilot } from "@/services/ai/copilot";
 import { buildFallback } from "@/services/ai/fallback";
@@ -93,11 +95,15 @@ export async function POST(request: Request) {
   const body = parsed.data;
 
   let view: CurrentTodayView;
+  let observation: ProviderObservation | null = null;
+  let dataMode: DataMode | undefined;
   let brief: CommunityBrief | null = null;
   try {
     const result = await getTodayResult({});
     if (result.view.currency !== "current") return unavailable(body.scope, body.language);
     view = result.view;
+    observation = result.snapshot.observation;
+    dataMode = result.snapshot.dataMode;
 
     if (body.scope === "community") {
       const community = await getCommunityBrief({});
@@ -120,6 +126,8 @@ export async function POST(request: Request) {
     history: body.history.map((entry) => entry.text),
     ...(body.household === undefined ? {} : { household: body.household }),
     view,
+    observation,
+    ...(dataMode === undefined ? {} : { dataMode }),
     ...(brief === null ? {} : { brief }),
   });
 

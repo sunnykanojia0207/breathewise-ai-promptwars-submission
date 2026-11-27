@@ -19,7 +19,7 @@ import { expect, test, type Page, type Route } from "@playwright/test";
  */
 
 const ORIGIN = `http://127.0.0.1:${Number(process.env.PLAYWRIGHT_PORT ?? 3201)}`;
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 async function seed(page: Page, options: { consent: boolean; household: boolean }): Promise<void> {
   await page.context().addCookies([{ name: "bw.lang", value: "en", url: ORIGIN }]);

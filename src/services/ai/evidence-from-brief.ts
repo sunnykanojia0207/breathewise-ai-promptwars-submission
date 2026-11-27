@@ -3,7 +3,7 @@ import "server-only";
 import type { AiEvidenceItem, AiRuleItem } from "@/services/ai/context";
 import type { CommunityBrief } from "@/contracts/community";
 import type { CurrentTodayView } from "@/domain/today";
-import { evidenceFromTodayView } from "@/services/ai/evidence-from-view";
+import { evidenceFromTodayView, type TodayEvidenceExtras } from "@/services/ai/evidence-from-view";
 
 /**
  * Copilot `community` scope evidence (Phase 3.7, OD-3.13).
@@ -22,8 +22,9 @@ import { evidenceFromTodayView } from "@/services/ai/evidence-from-view";
 export function evidenceFromCommunityBrief(
   brief: CommunityBrief,
   view: CurrentTodayView,
+  extras: TodayEvidenceExtras = {},
 ): { evidence: AiEvidenceItem[]; rules: AiRuleItem[] } {
-  const base = evidenceFromTodayView(view);
+  const base = evidenceFromTodayView(view, extras);
   const at = brief.trend.state === "present" ? brief.trend.points[0]!.at : view.clock.effectiveAt;
   const limitations = [...brief.limitationCodes].slice(0, 6);
   const resolution = brief.coverage.resolution;

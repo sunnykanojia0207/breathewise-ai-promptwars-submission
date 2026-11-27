@@ -246,7 +246,7 @@ function answerClient(text: string | (() => Promise<never>)) {
   return {
     AI_ENABLED: true,
     GEMINI_API_KEY: "test-key-not-used-0123456789",
-    GEMINI_MODEL: "gemini-3.8-flash" as const,
+    GEMINI_MODEL: "gemini-3.5-flash-lite" as const,
   };
 }
 
@@ -288,7 +288,7 @@ describe("briefing service — each failure has its own reason code", () => {
       return requestBriefing({ view, language: "en", style: "plain" });
     });
     expect(outcome.answer).toMatchObject({ summary: VALID_ANSWER.summary });
-    expect(outcome.meta).toMatchObject({ generated: true, model: "gemini-3.8-flash" });
+    expect(outcome.meta).toMatchObject({ generated: true, model: "gemini-3.5-flash-lite" });
     expect(outcome.failureCode).toBeNull();
     expect(outcome.status).toBe(200);
   });

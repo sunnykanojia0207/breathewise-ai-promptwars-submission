@@ -1846,3 +1846,35 @@ server; `localhost:3201` remains available for the owner to start when reviewing
    **not measured** until one capture run is approved), OD-3.7/3.8/3.10/3.11.
 4. **Still unbuilt, named honestly:** `scripts/verify-honesty.ts` (roadmap row 2.7, planned in 3.10).
    `POST /api/indoor/*` will **not** be built — ADR-028 §1 replaced it with a pure client computation.
+
+---
+
+## Session 2026-11-27 (later) — Gemini activation for the judged run
+
+**Scope.** Enable genuine `gemini-3.5-flash-lite` narration over the live Open-Meteo provider, with no new dependency and
+no change to the numerical contract. ADR-039 records the decisions.
+
+**Built.**
+
+| Area       | Change                                                                                                                                                                              |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model      | `gemini-3.5-flash-lite` added to `MODEL_ALLOWLIST` and made the default (`DEFAULT_GEMINI_MODEL`); no id is ever substituted                                                         |
+| Evidence   | `src/services/ai/evidence-from-observation.ts` maps live PM10/CO/NO2/SO2/O3 and the US/European indices into `aq` evidence, nulls dropped, `provider_index_not_cpcb` on every index |
+| Provenance | `evidenceFromTodayView` takes `{ observation, dataMode }`; `isDemo` now follows the snapshot instead of being hardcoded `true`                                                      |
+| Wiring     | Briefing and Copilot routes pass `snapshot.observation` and `snapshot.dataMode` through their services                                                                              |
+| Readiness  | `/api/health/ready` derives provider mode, `liveCalls` and `dataSource.kind` from the provider registry; `getPublicConfig` reports a model only when a call is possible             |
+| Docs       | README §6/§Environment, `docs/AI_ARCHITECTURE.md` §2/§2.1 (model constraints), `.env.example`                                                                                       |
+
+**Verified locally.** `npx tsc --noEmit` 0 errors; `npx eslint .` 0 errors; `npx prettier --check .` clean; `npx vitest run`
+**1021 tests / 71 files pass**; honesty gate PASS (104 files); `scripts/ai-eval.ts` 107/107 structural, 25/25 adversarial,
+HINDI 12/12, quality NOT MEASURED; `npx next build` exit 0; client bundle 31 files / 1,548,298 bytes with no SDK and no
+key material.
+
+**Verified against the real endpoint, without a valid key.** A dev server with `AI_ENABLED=true` and a deliberately
+invalid key received `400 API_KEY_INVALID` from `generativelanguage.googleapis.com`, and the app answered `200` with
+`failureCode: PROVIDER_UNAVAILABLE`, `generated: false` and the deterministic fallback — no 500, no key in the response,
+no key in any client asset. Readiness reported `ai.configured: true`, `model: gemini-3.5-flash-lite`, `provider: google`,
+`provider.liveCalls: enabled`, `dataSource.kind: open-meteo-model`.
+
+**Not verified (blocked on the owner's key).** That a valid key returns a generated answer, and the Preview/Production
+AI-on behaviour. Both are recorded as R-80.

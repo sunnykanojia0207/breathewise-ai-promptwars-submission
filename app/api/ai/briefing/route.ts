@@ -4,6 +4,8 @@ import { AI_LANGUAGES, AI_STYLES } from "@/contracts/ai/shared";
 import { AI_FAILURE_META, buildProblem } from "@/contracts/errors";
 import { getTodayResult, SnapshotUnavailableError } from "@/services/today";
 import type { CurrentTodayView } from "@/domain/today";
+import type { ProviderObservation } from "@/services/air-quality/provider";
+import type { DataMode } from "@/services/air-quality/snapshot";
 import { briefingFactsId, requestBriefing } from "@/services/ai/briefing";
 import { buildFallback } from "@/services/ai/fallback";
 
@@ -111,12 +113,16 @@ export async function POST(request: Request) {
   }
 
   let view: CurrentTodayView;
+  let observation: ProviderObservation | null = null;
+  let dataMode: DataMode | undefined;
   try {
     const result = await getTodayResult({});
     if (result.view.currency !== "current") {
       return unavailable(parsed.data.language, "AIR_QUALITY_UNAVAILABLE");
     }
     view = result.view;
+    observation = result.snapshot.observation;
+    dataMode = result.snapshot.dataMode;
   } catch (error) {
     if (!(error instanceof SnapshotUnavailableError)) throw error;
     return unavailable(parsed.data.language, "AIR_QUALITY_UNAVAILABLE");
@@ -134,6 +140,8 @@ export async function POST(request: Request) {
 
   const output = await requestBriefing({
     view,
+    observation,
+    ...(dataMode === undefined ? {} : { dataMode }),
     language: parsed.data.language,
     style: parsed.data.style,
     ...(parsed.data.household === undefined ? {} : { household: parsed.data.household }),

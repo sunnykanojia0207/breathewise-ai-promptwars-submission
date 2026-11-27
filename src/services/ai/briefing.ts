@@ -3,6 +3,8 @@ import "server-only";
 import { contentId } from "@/lib/canonical-json";
 import type { AiLanguage, AiStyle } from "@/contracts/ai/shared";
 import type { CurrentTodayView } from "@/domain/today";
+import type { ProviderObservation } from "@/services/air-quality/provider";
+import type { DataMode } from "@/services/air-quality/snapshot";
 import { answerWithAi, type AiAnswerOutput } from "@/services/ai/answer";
 import { evidenceFromTodayView } from "@/services/ai/evidence-from-view";
 
@@ -55,6 +57,10 @@ export interface BriefingRequest {
     kitchenExhaust: "yes" | "sometimes" | "no";
     focus: "outdoor" | "indoor" | "cost";
   };
+  /** Server-side provider observation, so companion pollutants reach the bundle. */
+  observation?: ProviderObservation | null;
+  /** Snapshot data mode, so live model data is never labelled as a recording. */
+  dataMode?: DataMode;
   nowMs?: number;
   perMinute?: number;
   perDay?: number;
@@ -68,7 +74,10 @@ export interface BriefingRequest {
  * deterministic fallback with `generated:false` and builds no client.
  */
 export async function requestBriefing(input: BriefingRequest): Promise<AiAnswerOutput> {
-  const { evidence, rules } = evidenceFromTodayView(input.view);
+  const { evidence, rules } = evidenceFromTodayView(input.view, {
+    observation: input.observation ?? null,
+    ...(input.dataMode === undefined ? {} : { dataMode: input.dataMode }),
+  });
   const household = input.household;
 
   return answerWithAi(

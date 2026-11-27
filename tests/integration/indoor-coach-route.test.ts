@@ -286,7 +286,7 @@ describe("indoor coach service — guards and failure codes", () => {
   it("returns a generated answer whose steps are the engine's own actions", async () => {
     const outcome = await runService(JSON.stringify(coffeeAnswer()));
     expect(outcome.output.failureCode).toBeNull();
-    expect(outcome.output.meta).toMatchObject({ generated: true, model: "gemini-3.8-flash" });
+    expect(outcome.output.meta).toMatchObject({ generated: true, model: "gemini-3.5-flash-lite" });
     expect(outcome.output.status).toBe(200);
     const answer = outcome.output.answer as any;
     const planSlugs = indoorBundleActions(buildIndoorPlan(RICH)).map(indoorActionSlug);

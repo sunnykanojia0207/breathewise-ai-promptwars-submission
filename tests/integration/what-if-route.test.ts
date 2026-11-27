@@ -352,7 +352,7 @@ describe("what-if service — guards and failure codes", () => {
     const outcome = await runService(JSON.stringify(await cleanAnswer()));
     if (!outcome.ok) throw new Error("expected a comparison");
     expect(outcome.output.failureCode).toBeNull();
-    expect(outcome.output.meta).toMatchObject({ generated: true, model: "gemini-3.8-flash" });
+    expect(outcome.output.meta).toMatchObject({ generated: true, model: "gemini-3.5-flash-lite" });
     expect(outcome.output.status).toBe(200);
     expect(outcome.summary.sameDistance).toBe(true);
   });

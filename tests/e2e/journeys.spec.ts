@@ -443,7 +443,7 @@ test.describe("journeys — no leak of stored facts", () => {
 // Phase 3.9 — the What-if card (ADR-038)
 // ---------------------------------------------------------------------------
 
-const WHAT_IF_MODEL = "gemini-3.8-flash";
+const WHAT_IF_MODEL = "gemini-3.5-flash-lite";
 
 /** The two-state expectations the card renders: 14:45 then 17:15. */
 const WHAT_IF_SUMMARY = {

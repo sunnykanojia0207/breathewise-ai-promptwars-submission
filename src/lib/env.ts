@@ -13,10 +13,20 @@ import { z } from "zod";
  */
 
 export const MODEL_ALLOWLIST = [
+  "gemini-3.5-flash-lite",
   "gemini-3.8-flash",
   "gemini-3.6-flash",
   "gemini-3.1-flash-lite",
 ] as const;
+
+/**
+ * The model this build targets. Requested by the owner for the PromptWars
+ * submission: the fastest, lowest-cost model in the Gemini 3.5 family. It is a
+ * stable id (Google AI Studio model page, July 2026) and is passed to the SDK
+ * verbatim — never rewritten to a different model (that is why the allowlist is
+ * closed and the default is explicit).
+ */
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite" as const;
 
 export const PROVIDERS = ["demo", "open-meteo"] as const;
 
@@ -44,7 +54,7 @@ export const envSchema = z.object({
 
   AI_ENABLED: booleanish.default(false),
   GEMINI_API_KEY: z.string().min(20).optional(),
-  GEMINI_MODEL: z.enum(MODEL_ALLOWLIST).default("gemini-3.8-flash"),
+  GEMINI_MODEL: z.enum(MODEL_ALLOWLIST).default(DEFAULT_GEMINI_MODEL),
   AI_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(30_000).default(8_000),
   AI_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(1).max(60).default(6),
 });
@@ -110,11 +120,14 @@ export function getPublicConfig(env: Env): {
   model: string | null;
   version: string;
 } {
+  const aiConfigured = env.AI_ENABLED && Boolean(env.GEMINI_API_KEY);
   return {
     area: env.DEMO_AREA,
     provider: env.AIR_QUALITY_PROVIDER,
-    aiConfigured: env.AI_ENABLED && Boolean(env.GEMINI_API_KEY),
-    model: env.AI_ENABLED ? env.GEMINI_MODEL : null,
+    aiConfigured,
+    // A model id is advertised only when a call can actually be made: the flag
+    // alone must never make the UI claim a model it has no key for.
+    model: aiConfigured ? env.GEMINI_MODEL : null,
     version: env.NEXT_PUBLIC_APP_VERSION,
   };
 }

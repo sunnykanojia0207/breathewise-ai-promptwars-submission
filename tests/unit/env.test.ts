@@ -6,7 +6,7 @@ describe("environment contract", () => {
     const env = parseEnv({});
     expect(env.AIR_QUALITY_PROVIDER).toBe("open-meteo");
     expect(env.AI_ENABLED).toBe(false);
-    expect(env.GEMINI_MODEL).toBe("gemini-3.8-flash");
+    expect(env.GEMINI_MODEL).toBe("gemini-3.5-flash-lite");
     expect(getPublicConfig(env).aiConfigured).toBe(false);
   });
 
@@ -26,6 +26,21 @@ describe("environment contract", () => {
     for (const model of MODEL_ALLOWLIST) {
       expect(parseEnv({ GEMINI_MODEL: model }).GEMINI_MODEL).toBe(model);
     }
+  });
+
+  it("targets gemini-3.5-flash-lite and passes it through verbatim, never substituted", () => {
+    expect(MODEL_ALLOWLIST).toContain("gemini-3.5-flash-lite");
+    const env = parseEnv({
+      AI_ENABLED: "true",
+      GEMINI_API_KEY: "k".repeat(24),
+      GEMINI_MODEL: "gemini-3.5-flash-lite",
+    });
+    expect(env.GEMINI_MODEL).toBe("gemini-3.5-flash-lite");
+    expect(getPublicConfig(env).model).toBe("gemini-3.5-flash-lite");
+  });
+
+  it("never advertises a model when the flag is on but no key exists", () => {
+    expect(() => parseEnv({ AI_ENABLED: "true" })).toThrow(/GEMINI_API_KEY/);
   });
 
   it("requires a key when AI is enabled", () => {

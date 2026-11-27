@@ -33,13 +33,13 @@ politely in a prompt.
 | Item                | Value                                                                                                                                                                                                                            |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | SDK                 | `@google/genai@3.6.1` (Apache-2.0, official Google Gen AI JS SDK) — **introduced in the AI phase, not Phase 1**                                                                                                                  |
-| Default model       | **`gemini-3.8-flash`** (stable, not preview)                                                                                                                                                                                     |
+| Default model       | **`gemini-3.5-flash-lite`** (stable; owner decision for the judged run)                                                                                                                                                          |
 | Free tier           | **Available** — free input and output tokens, no billing account required                                                                                                                                                        |
 | Capabilities used   | Text in/out, **structured outputs** (`responseMimeType: application/json` + `responseJsonSchema`), 1M input / 64k output tokens                                                                                                  |
 | Not used            | Grounding (paid, unavailable on the free tier for these models), function calling, image generation, context caching                                                                                                             |
 | Free-tier privacy   | **Prompts may be used to improve Google's products** — disclosed in consent, mitigated by context minimisation                                                                                                                   |
 | Paid-only (avoided) | `gemini-4-carbon`, `gemini-3.1-pro-preview`                                                                                                                                                                                      |
-| Env override        | `GEMINI_MODEL`, validated at boot against an allowlist: **`gemini-3.8-flash`** (default), `gemini-3.6-flash`, `gemini-3.1-flash-lite`                                                                                            |
+| Env override        | `GEMINI_MODEL`, validated at boot against an allowlist: **`gemini-3.5-flash-lite`** (default), `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.1-flash-lite`                                                                   |
 | Preview models      | Not a default and not required. `gemini-3-flash-preview` was the Phase 0 candidate and is **superseded** by the stable id above (owner decision, 2026-11-24). Preview ids may remain in the allowlist only as an explicit opt-in |
 
 **Risk accepted:** model ids change. The allowlist plus a `/api/health/ready` field naming the active
@@ -48,6 +48,27 @@ model is never required. Re-verification of model availability is a Phase 4 task
 
 **Phase 1 constraint:** no Gemini client is instantiated, no key is read, and no call is made. The AI phase
 begins only after this foundation is approved.
+
+### 2.1 Model-specific constraints (verified before coding)
+
+`gemini-3.5-flash-lite` (Gemini 3.5 family, stable id, Google AI Studio model page, updated July 2026 —
+`https://aistudio.google.com/docs/models/gemini-3.5-flash-lite`) has three documented differences from the
+older Flash models, and the client obeys all of them:
+
+| Constraint                                       | What this build does                                                                                |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Custom `temperature`, `topP`, `topK` are ignored | None is sent. The request carries `systemInstruction` and `generationConfig.responseMimeType` only. |
+| `frequencyPenalty` / `presencePenalty` throw     | Never sent — `tests/integration/gemini-transport.test.ts` asserts the wire body contains neither.   |
+| A trailing `role: "model"` turn is rejected      | The prompt is one `user` turn over a canonical JSON bundle; no assistant turn is ever sent.         |
+| Thinking defaults to `minimal`                   | No `thinkingConfig` is passed, so the default stays: lowest latency and cost.                       |
+
+Intended-tool fact worth recording: 3.5 Flash-Lite is optimised for high-throughput JSON extraction, which is
+exactly this workload (a strict schema over ≤ 900 tokens of already-computed facts).
+
+**Verification boundary.** The wire format is proven offline against the official SDK with a local
+`models/gemini-3.5-flash-lite:generateContent` stub (`tests/integration/gemini-transport.test.ts`): the model id
+reaches the path verbatim, the key travels only in `x-goog-api-key`, and no unsupported parameter is present.
+A real Google response requires the owner's key and is not claimed here.
 
 **Why a flash model:** the workload is summarisation and explanation over a small bundle (≤ 1,200 input
 tokens). Reasoning depth buys nothing here; latency is the product. Flash + structured output + a strict

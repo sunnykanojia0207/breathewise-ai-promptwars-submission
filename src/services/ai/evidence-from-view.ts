@@ -1,7 +1,17 @@
 import "server-only";
 
 import type { AiEvidenceItem, AiRuleItem } from "@/services/ai/context";
+import type { ProviderObservation } from "@/services/air-quality/provider";
+import type { DataMode } from "@/services/air-quality/snapshot";
+import { evidenceFromObservation } from "@/services/ai/evidence-from-observation";
 import type { CurrentTodayView } from "@/domain/today";
+
+export interface TodayEvidenceExtras {
+  /** The provider observation the view was built from, when there is one. */
+  observation?: ProviderObservation | null;
+  /** Snapshot mode, so live model data is never labelled as a recording. */
+  dataMode?: DataMode;
+}
 
 /**
  * Evidence for a Copilot request, derived from the same today view the screen
@@ -12,13 +22,21 @@ import type { CurrentTodayView } from "@/domain/today";
  * The band travels as a categorical item with `value: null` — a band name is not a
  * reading, and `0` would be a fabricated one.
  */
-export function evidenceFromTodayView(view: CurrentTodayView): {
+export function evidenceFromTodayView(
+  view: CurrentTodayView,
+  extras: TodayEvidenceExtras = {},
+): {
   evidence: AiEvidenceItem[];
   rules: AiRuleItem[];
 } {
   const at = view.clock.effectiveAt;
   const resolution = "regional model grid";
   const limitations = [...view.limitationCodes].slice(0, 6);
+  // A fixture view says so itself; a live view is labelled from the snapshot mode.
+  const isDemo =
+    extras.dataMode === undefined
+      ? view.forecast.isDemo
+      : extras.dataMode === "demo" || extras.dataMode === "demo_fallback";
 
   const evidence: AiEvidenceItem[] = [
     {
@@ -29,7 +47,7 @@ export function evidenceFromTodayView(view: CurrentTodayView): {
       value: view.concentration.value,
       unit: view.concentration.unit,
       at,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
@@ -41,7 +59,7 @@ export function evidenceFromTodayView(view: CurrentTodayView): {
       value: null,
       unit: null,
       at,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
@@ -53,7 +71,7 @@ export function evidenceFromTodayView(view: CurrentTodayView): {
       value: view.briefing.peak.value,
       unit: view.concentration.unit,
       at: view.briefing.peak.at,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
@@ -65,11 +83,23 @@ export function evidenceFromTodayView(view: CurrentTodayView): {
       value: view.briefing.cleanest.value,
       unit: view.concentration.unit,
       at: view.briefing.cleanest.at,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
   ];
+
+  // Companion pollutants and the provider's own US/European indices, only when the
+  // live provider returned them. PM2.5 is already `aq.current` above.
+  for (const item of evidenceFromObservation({
+    observation: extras.observation ?? null,
+    dataMode: extras.dataMode,
+    limitationCodes: view.limitationCodes,
+    fallbackResolution: resolution,
+  })) {
+    if (evidence.some((existing) => existing.id === item.id)) continue;
+    evidence.push(item);
+  }
 
   const seen = new Set<string>();
   const rules: AiRuleItem[] = [];
