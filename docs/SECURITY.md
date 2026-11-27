@@ -47,19 +47,54 @@ records, children's identities.
 
 ## 3. Controls by layer
 
-**Transport & headers** (`next.config.ts`, Phase 1)
+**Transport & headers** (`next.config.ts` for static headers, `proxy.ts` for the CSP)
 
 ```
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
-Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';
-  script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self';
+  frame-ancestors 'none'; img-src 'self' data:; font-src 'self';
+  style-src 'self' 'unsafe-inline';
+  script-src 'self' 'nonce-<fresh per request>' 'strict-dynamic'; connect-src 'self';
+  object-src 'none'
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: geolocation=(), camera=(), microphone=()
 Cross-Origin-Opener-Policy: same-origin
 ```
 
-CSP is asserted by an E2E test that fails on any CSP violation event.
+### Why the CSP carries a nonce
+
+A static `script-src 'self'` looks strict but does not work for an App Router build: Next.js ships
+its bootstrap and RSC payload as **inline** `<script>` elements, so a policy without `'unsafe-inline'`
+and without a nonce blocks every one of them. The page still renders its server-side HTML, but React
+never hydrates — client components keep their loading state and no control responds. That was the
+state of the first Vercel deployment of this repository: pages answered `200`, every interaction was
+dead.
+
+The fix is a per-request nonce, generated in `proxy.ts` from the platform CSPRNG (128 bits,
+base64). It is placed in the response policy as `'nonce-…'` and in the request
+`Content-Security-Policy` header, which is where Next.js reads it from; the framework then stamps the
+same value onto every script it emits. `'strict-dynamic'` lets those nonce-bearing scripts load the
+remaining chunks without naming each URL.
+
+What this keeps: `script-src` still has no `'unsafe-eval'` in production, and no blanket
+`'unsafe-inline'`; `default-src`, `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`,
+`form-action 'self'`, `connect-src 'self'`, `img-src` and `font-src` are unchanged. Development adds
+`'unsafe-eval' 'unsafe-inline'` because React's dev runtime needs them; production adds neither.
+
+What this costs: a nonce forces **dynamic rendering**, so no page can be served from a static cache
+in front of the app. Every product page was already dynamic (`ƒ` in the build output), so nothing was
+lost in this app.
+
+**Zod's capability probe.** Zod v4 calls `allowsEval()` (`new Function("")`) the first time it parses
+in a browser. A policy without `'unsafe-eval'` blocks that probe; Zod catches the error and falls back
+to its non-evaluating parser, so correctness never depended on it — but the browser still reports a
+`script-src` violation on every page. `src/lib/zod-csp.ts` sets Zod's documented `jitless` option
+(browser only), which disables that code path **instead of permitting `eval`**. With it, the
+production build emits **zero** CSP violations across all eight pages.
+
+CSP is asserted by an E2E test that fails on any CSP violation event, and that assertion passes
+against the production build (`PRODUCTION_SERVER=1`) as well as against the dev server.
 
 **Input boundaries.** Zod `.strict()` on every body and query. Length caps: question 500, history 6 turns ×
 2000 chars, household enums only, room dims 0.5–20 m. Reject before any computation.

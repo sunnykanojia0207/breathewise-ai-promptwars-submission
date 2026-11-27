@@ -4,24 +4,14 @@ const isDev = process.env.NODE_ENV !== "production";
 
 /**
  * Security headers live here so there is exactly one place to audit them
- * (docs/SECURITY.md §3). The CSP is strict in production and permissive only
- * where the dev server genuinely needs it.
+ * (docs/SECURITY.md §3).
+ *
+ * `Content-Security-Policy` is deliberately NOT set here: it carries a
+ * per-request nonce and is therefore owned by `proxy.ts`, which builds it from
+ * the full directive list on every request. Static headers cannot hold a
+ * per-request value.
  */
-const csp = [
-  "default-src 'self'",
-  "base-uri 'none'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self'",
-  "connect-src 'self'",
-  "object-src 'none'",
-].join("; ");
-
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },

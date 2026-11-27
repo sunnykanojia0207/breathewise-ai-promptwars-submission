@@ -5,6 +5,7 @@ coverage
 playwright-report
 test-results
 ref
+.vercel
 DESIGN.md
 AGENTS.md
 package-lock.json

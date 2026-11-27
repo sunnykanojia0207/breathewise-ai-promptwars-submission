@@ -9,6 +9,8 @@ import {
   type Locale,
   type Translate,
 } from "@/lib/i18n";
+// Side-effect import: configures Zod for a CSP without 'unsafe-eval' (src/lib/zod-csp.ts).
+import "@/lib/zod-csp";
 
 interface LocaleContextValue {
   locale: Locale;

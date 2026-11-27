@@ -16,3 +16,6 @@ ref/*.png
 
 # AI eval run output (never committed; structural summary only)
 tests/ai/results/
+
+# Vercel CLI link metadata (local only)
+.vercel/
