@@ -198,6 +198,19 @@ function isRefusal(answer: unknown): boolean {
   );
 }
 
+/**
+ * Field paths of a schema rejection, e.g. ["actions.0.ruleId"]. Names only: no value
+ * from the model is included, so this can be logged as a diagnostic.
+ */
+export function schemaIssuePaths(bundle: GuardBundle, candidate: unknown): string[] {
+  const parsed = SCHEMAS[bundle.workflow].safeParse(candidate);
+  if (parsed.success) return [];
+  return [...new Set(parsed.error.issues.map((issue) => issue.path.join(".") || "(root)"))].slice(
+    0,
+    6,
+  );
+}
+
 export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResult {
   const failures: GuardFailure[] = [];
   const schema = SCHEMAS[bundle.workflow];

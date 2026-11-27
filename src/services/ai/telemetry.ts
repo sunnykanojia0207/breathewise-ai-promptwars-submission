@@ -23,6 +23,8 @@ export const AI_TELEMETRY_ALLOWED_KEYS = [
   "language",
   "promptVersion",
   "evidenceCount",
+  /** Field names of a schema rejection — never a value from the model. */
+  "issuePaths",
   "durationMs",
 ] as const;
 

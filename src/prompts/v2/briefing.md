@@ -9,8 +9,11 @@ forecast points and rule-selected actions.
 
 - `summary`: one or two sentences about the band and how it changes across the supplied forecast.
 - `meaning`: what the band does and does not mean, in the reader's words.
-- `actions`: restate between one and three supplied rules. `ruleId` must be one of the supplied
-  rule ids verbatim. Do not add an action, a purchase, a product or a frequency that is not supplied.
+- `actions`: restate between one and three supplied rules. Each supplied `rule.*` item carries both an
+  `id` (`"rule.ventilate_before_peak"`, used in `evidenceIds`) and a `ruleId`
+  (`"ventilate_before_peak"`). Put the **`ruleId` value** in `actions[].ruleId`, without the `rule.`
+  prefix; a dotted value fails the contract. Do not add an action, a purchase, a product or a frequency
+  that is not supplied.
 - `limitation`: one sentence naming the regional grid and that the band is indicative.
 - `evidenceIds`: the ids the answer rests on.
 
@@ -25,5 +28,9 @@ Write for a reader, not for a machine:
   is which when you mention time.
 - Describe the number as a regional model estimate. Never imply it came from a monitoring station
   or from the reader's street.
+
+Stay inside the field limits, which are enforced: `summary` at most 480 characters (two sentences is
+enough), `meaning` at most 240, each `actions[].sentence` at most 200, `limitation` at most 200. A
+draft that runs long is discarded.
 
 Never state a peak, a percentage, an improvement, a saved amount or a health outcome.

@@ -11,7 +11,12 @@ import { buildAiContext, type AiContextInput } from "@/services/ai/context";
 import { getAiClient, requestGeneration } from "@/services/ai/client";
 import { answerCacheKey, getCachedAnswer, setCachedAnswer } from "@/services/ai/cache";
 import { buildFallback, type FallbackAnswer } from "@/services/ai/fallback";
-import { guardAnswer, type GuardBundle, type WorkflowAnswer } from "@/services/ai/guards";
+import {
+  guardAnswer,
+  schemaIssuePaths,
+  type GuardBundle,
+  type WorkflowAnswer,
+} from "@/services/ai/guards";
 import { buildPrompt } from "@/services/ai/prompt";
 import { checkAiRateLimit } from "@/services/ai/rate-limit";
 import { logAiEvent } from "@/services/ai/telemetry";
@@ -215,7 +220,11 @@ export async function answerWithAi(
   const outcome = await requestGeneration(buildPrompt(bundle));
   const durationMs = Math.max(0, Date.now() - started);
 
-  const finishWith = (code: AiFailureCode, guardFailures: readonly GuardFailure[] = []) => {
+  const finishWith = (
+    code: AiFailureCode,
+    guardFailures: readonly GuardFailure[] = [],
+    diagnostics: Record<string, string> = {},
+  ) => {
     logAiEvent({
       event: "ai.request",
       workflow: bundle.workflow,
@@ -228,6 +237,7 @@ export async function answerWithAi(
       model: env.GEMINI_MODEL,
       evidenceCount: evidenceIds.length,
       durationMs,
+      ...diagnostics,
     });
     const output: AiAnswerOutput = {
       answer: null,
@@ -254,7 +264,8 @@ export async function answerWithAi(
   try {
     candidate = JSON.parse(outcome.text ?? "");
   } catch {
-    return finishWith("AI_INVALID_OUTPUT", ["schema_invalid"]);
+    // A parse failure has no field paths; say so rather than guessing a shape.
+    return finishWith("AI_INVALID_OUTPUT", ["schema_invalid"], { issuePaths: "json_parse" });
   }
 
   const guardBundle: GuardBundle = {
@@ -273,7 +284,14 @@ export async function answerWithAi(
   const guarded = guardAnswer(guardBundle, candidate);
   if (!guarded.ok) {
     const code = GUARD_TO_FAILURE[guarded.failures[0] ?? "schema_invalid"];
-    return finishWith(code, guarded.failures);
+    // Field names only (never a value), so a production rejection is diagnosable
+    // without logging anything the model wrote.
+    const anonymous =
+      guarded.failures.includes("schema_invalid") || guarded.failures.includes("identifier_leak");
+    const diagnostics = anonymous
+      ? { issuePaths: schemaIssuePaths(guardBundle, candidate).join(",") || "(none)" }
+      : {};
+    return finishWith(code, guarded.failures, diagnostics);
   }
 
   setCachedAnswer(key, guarded.answer, nowMs);
