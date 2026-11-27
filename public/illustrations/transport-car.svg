@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-labelledby="title desc">
+  <title>Car</title>
+  <desc>A small car in the shared transport style.</desc>
+  <path d="M16 100H224" stroke="#6fae93" stroke-width="1.4" opacity="0.4"/>
+  <path d="M42 80V70a8 8 0 0 1 8-8h10l16-16h58l18 16h24a10 10 0 0 1 10 10v8Z" fill="#1b5c48"/>
+  <path d="M74 62l12-12h44l14 12Z" fill="#a9cdba" opacity="0.85"/>
+  <path d="M100 50v12" stroke="#1b5c48" stroke-width="2" opacity="0.5"/>
+  <rect x="42" y="76" width="148" height="6" fill="#237057"/>
+  <circle cx="76" cy="86" r="10" fill="#2c3733"/>
+  <circle cx="76" cy="86" r="4.2" fill="#fbf8f4"/>
+  <circle cx="164" cy="86" r="10" fill="#2c3733"/>
+  <circle cx="164" cy="86" r="4.2" fill="#fbf8f4"/>
+</svg>

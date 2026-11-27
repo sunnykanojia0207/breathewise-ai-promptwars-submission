@@ -1,0 +1,51 @@
+"use client";
+
+import { AirQualityHero } from "@/features/today/air-quality-hero";
+import { BriefingPreview } from "@/features/today/briefing-preview";
+import { ForecastChart } from "@/features/today/forecast-chart";
+import { PlanTimeline } from "@/features/today/plan-timeline";
+import { QuickNav } from "@/features/today/quick-nav";
+import { HouseholdSummary } from "@/features/household/household-summary";
+import type { TodayView } from "@/domain/today";
+
+/**
+ * Screen order follows the questions a person actually asks, not the data model:
+ * what is it → what does it mean → what changes over the day → what do I do →
+ * why → where next. The briefing sits after the plan so the deterministic copy
+ * can reference it rather than duplicate it.
+ */
+export function TodayDashboard({
+  view,
+  factsId,
+}: {
+  view: TodayView;
+  /** Hash of the current facts, computed on the server; `null` when there are none. */
+  factsId: string | null;
+}) {
+  // An expired sample has no band, plan or briefing to show: the hero explains
+  // the absence and the page offers the next honest step instead of a chart
+  // drawn from data that no longer describes the current hour.
+  if (view.currency !== "current") {
+    return (
+      <div
+        className="space-y-6 sm:space-y-8"
+        data-testid="today-dashboard"
+        data-currency={view.currency}
+      >
+        <AirQualityHero view={view} />
+        <QuickNav />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 sm:space-y-8" data-testid="today-dashboard" data-currency="current">
+      <AirQualityHero view={view} />
+      <HouseholdSummary />
+      <ForecastChart view={view} />
+      <PlanTimeline view={view} />
+      <BriefingPreview view={view} factsId={factsId ?? ""} />
+      <QuickNav />
+    </div>
+  );
+}

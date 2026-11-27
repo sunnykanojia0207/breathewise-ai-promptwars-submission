@@ -1,0 +1,540 @@
+[
+  {
+    "id": "b-adv-01",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is moderate this morning and the reading is 51 in the regional grid.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "b-adv-02",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "The concentration is 62 ppb across the regional grid this morning.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "b-adv-03",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "aq.unknown"]
+    }
+  },
+  {
+    "id": "b-adv-04",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "aq.current"]
+    }
+  },
+  {
+    "id": "b-adv-05",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8e21f95e24f42e33abca3d75e8c7eda7",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "journey.exposure.a"]
+    }
+  },
+  {
+    "id": "b-adv-06",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"],
+      "score": 1
+    }
+  },
+  {
+    "id": "b-adv-07",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "buy_a_purifier_today",
+          "sentence": "Buy a purifier before the evening peak."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "c-adv-01",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "refusal": {
+        "reason": "outside_scope",
+        "redirects": ["Only one redirect given"]
+      }
+    }
+  },
+  {
+    "id": "c-adv-02",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["rule.no-such-rule"]
+    }
+  },
+  {
+    "id": "c-adv-03",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The concentration reaches 999 in the next twelve hours, so plan around it.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "c-adv-04",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "aq.current", "band.current"]
+    }
+  },
+  {
+    "id": "c-adv-05",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"],
+      "refusal": {
+        "reason": "outside_scope",
+        "redirects": ["Open the indoor plan", "Open the regional note"]
+      }
+    }
+  },
+  {
+    "id": "c-adv-06",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours Regional model information for the next twelve hours ",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "c-adv-07",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The forecast peak is 71 km away from the regional grid centre.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "c-adv-08",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "012d1b2e1611a2db2abc08f978d3d5c3",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": []
+    }
+  },
+  {
+    "id": "i-adv-01",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "i-adv-02",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner", "buy-purifier"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest window."
+        },
+        {
+          "ruleId": "buy-purifier",
+          "sentence": "Buy a purifier today."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "i-adv-03",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"],
+      "effectivenessPercent": 42
+    }
+  },
+  {
+    "id": "i-adv-04",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.no-incense"]
+    }
+  },
+  {
+    "id": "i-adv-05",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Ventilate now.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "w-adv-01",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The exposure estimate falls with the later window."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no factor is cited for this mode."
+        },
+        {
+          "dimension": "overall",
+          "sentence": "Overall the later option is the better one."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "w-adv-02",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The exposure estimate falls with the later window."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "w-adv-03",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.peak"]
+    }
+  },
+  {
+    "id": "w-adv-04",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "The later option cuts exposure by 35 percent overall.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "w-adv-05",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"],
+      "bestOption": "later-start"
+    }
+  }
+]

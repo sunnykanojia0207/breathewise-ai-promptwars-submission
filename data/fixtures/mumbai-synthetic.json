@@ -1,0 +1,40 @@
+{
+  "fixtureId": "mumbai-synthetic-2026-11-20T09Z",
+  "basis": "synthetic",
+  "area": {
+    "id": "mumbai",
+    "label": "Mumbai",
+    "resolution": "regional model grid"
+  },
+  "generatedAt": "2026-11-20T09:00:00.000Z",
+  "observedAt": "2026-11-20T08:00:00.000Z",
+  "retrievedAt": "2026-11-20T09:04:00.000Z",
+  "pollutant": "pm2_5",
+  "unit": "µg/m³",
+  "kind": "modelled",
+  "interval": "1 h mean",
+  "confidence": "medium",
+  "concentration": 62,
+  "bandBasis": "CPCB PM2.5 concentration category",
+  "source": {
+    "id": "synthetic-demo-cams-shape",
+    "label": "Sample data (CAMS-shaped)",
+    "attributionUrl": "https://open-meteo.com/",
+    "licence": "Synthetic sample — not a provider capture; provider terms CC BY 4.0"
+  },
+  "forecast": [
+    { "at": "2026-11-20T09:00:00.000Z", "value": 58 },
+    { "at": "2026-11-20T12:00:00.000Z", "value": 64 },
+    { "at": "2026-11-20T15:00:00.000Z", "value": 71 },
+    { "at": "2026-11-20T18:00:00.000Z", "value": 66 },
+    { "at": "2026-11-20T21:00:00.000Z", "value": 54 },
+    { "at": "2026-11-21T00:00:00.000Z", "value": 47 }
+  ],
+  "limitations": [
+    "regional_grid_not_station",
+    "hourly_mean_hides_peaks",
+    "forecast_uncertainty",
+    "sample_not_current",
+    "cpcb_24h_reference_3h_forecast"
+  ]
+}

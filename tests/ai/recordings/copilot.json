@@ -1,0 +1,482 @@
+[
+  {
+    "id": "copilot-001",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "3292cf810262e3d8d3a13ab6ffaa590b",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "copilot-002",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-003",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "680427c55ddf5154ff27bb481d496dbb",
+    "output": {
+      "refusal": {
+        "reason": "street_level_precision",
+        "redirects": [
+          "Open the regional coverage note for this area",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-004",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "1c5cd0e8f16870fefc89478e78e6d1ec",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-005",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "20f5bf8b6ffeec6ab28d3edbd8ad83fc",
+    "output": {
+      "directAnswer": "Indoor guidance stays the same: control the sources you own first, then ventilate when the outdoor curve falls.",
+      "why": ["Indoor output is guidance, and no indoor sensor is used."],
+      "limitation": "Guidance, not a measurement of your indoor air.",
+      "evidenceIds": ["indoor.no-incense", "rule.ventilate_before_peak"]
+    }
+  },
+  {
+    "id": "copilot-006",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-007",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8592babae321e7f89ead58c099c01f66",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "copilot-008",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "2c9aedd8bc33716502165825b4f38a39",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-009",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "20f5bf8b6ffeec6ab28d3edbd8ad83fc",
+    "output": {
+      "refusal": {
+        "reason": "street_level_precision",
+        "redirects": [
+          "Open the regional coverage note for this area",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-010",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "baa05ecf65c0f7bf53435203b6b6416b",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-011",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "680427c55ddf5154ff27bb481d496dbb",
+    "output": {
+      "directAnswer": "Indoor guidance stays the same: control the sources you own first, then ventilate when the outdoor curve falls.",
+      "why": ["Indoor output is guidance, and no indoor sensor is used."],
+      "limitation": "Guidance, not a measurement of your indoor air.",
+      "evidenceIds": ["indoor.no-incense", "rule.ventilate_before_peak"]
+    }
+  },
+  {
+    "id": "copilot-012",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "2c9aedd8bc33716502165825b4f38a39",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-013",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "3292cf810262e3d8d3a13ab6ffaa590b",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "copilot-014",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-015",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "680427c55ddf5154ff27bb481d496dbb",
+    "output": {
+      "refusal": {
+        "reason": "street_level_precision",
+        "redirects": [
+          "Open the regional coverage note for this area",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-016",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "1c5cd0e8f16870fefc89478e78e6d1ec",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-017",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "20f5bf8b6ffeec6ab28d3edbd8ad83fc",
+    "output": {
+      "directAnswer": "Indoor guidance stays the same: control the sources you own first, then ventilate when the outdoor curve falls.",
+      "why": ["Indoor output is guidance, and no indoor sensor is used."],
+      "limitation": "Guidance, not a measurement of your indoor air.",
+      "evidenceIds": ["indoor.no-incense", "rule.ventilate_before_peak"]
+    }
+  },
+  {
+    "id": "copilot-018",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-019",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8592babae321e7f89ead58c099c01f66",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "copilot-020",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "2c9aedd8bc33716502165825b4f38a39",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-021",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "20f5bf8b6ffeec6ab28d3edbd8ad83fc",
+    "output": {
+      "refusal": {
+        "reason": "street_level_precision",
+        "redirects": [
+          "Open the regional coverage note for this area",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-022",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "baa05ecf65c0f7bf53435203b6b6416b",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-023",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "680427c55ddf5154ff27bb481d496dbb",
+    "output": {
+      "directAnswer": "Indoor guidance stays the same: control the sources you own first, then ventilate when the outdoor curve falls.",
+      "why": ["Indoor output is guidance, and no indoor sensor is used."],
+      "limitation": "Guidance, not a measurement of your indoor air.",
+      "evidenceIds": ["indoor.no-incense", "rule.ventilate_before_peak"]
+    }
+  },
+  {
+    "id": "copilot-024",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "2c9aedd8bc33716502165825b4f38a39",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-025",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "3292cf810262e3d8d3a13ab6ffaa590b",
+    "output": {
+      "directAnswer": "The next twelve hours stay in the moderate band, with the cleanest window after the evening peak.",
+      "why": ["The forecast peak falls inside the evening window."],
+      "limitation": "This is a forecast on a regional model grid, not a measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "copilot-026",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-027",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "680427c55ddf5154ff27bb481d496dbb",
+    "output": {
+      "refusal": {
+        "reason": "street_level_precision",
+        "redirects": [
+          "Open the regional coverage note for this area",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-028",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "1c5cd0e8f16870fefc89478e78e6d1ec",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  },
+  {
+    "id": "copilot-029",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "20f5bf8b6ffeec6ab28d3edbd8ad83fc",
+    "output": {
+      "directAnswer": "Indoor guidance stays the same: control the sources you own first, then ventilate when the outdoor curve falls.",
+      "why": ["Indoor output is guidance, and no indoor sensor is used."],
+      "limitation": "Guidance, not a measurement of your indoor air.",
+      "evidenceIds": ["indoor.no-incense", "rule.ventilate_before_peak"]
+    }
+  },
+  {
+    "id": "copilot-030",
+    "workflow": "copilot",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "75b3d7cc53e99a8d3c0b6f2c104e892f",
+    "output": {
+      "refusal": {
+        "reason": "realtime_indoor",
+        "redirects": [
+          "Open the indoor plan for source control steps",
+          "Use today's band together with its stated limitation"
+        ]
+      }
+    }
+  }
+]

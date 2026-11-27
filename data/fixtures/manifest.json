@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "fixtureId": "mumbai-synthetic-2026-11-20T09Z",
+      "file": "mumbai-synthetic.json",
+      "basis": "synthetic",
+      "createdAt": "2026-11-24T00:00:00.000Z",
+      "sourceId": "synthetic-demo-cams-shape",
+      "licence": "Synthetic sample — not a provider capture; provider terms CC BY 4.0",
+      "attributionUrl": "https://open-meteo.com/",
+      "note": "Hand-structured illustrative values in the provider's response shape. Not captured from a live request (decision O-4). Labelled 'Sample data' everywhere it is rendered."
+    }
+  ]
+}

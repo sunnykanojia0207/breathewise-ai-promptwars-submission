@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" role="img" aria-labelledby="title desc">
+  <title>A family outdoors</title>
+  <desc>A family standing under trees with a distant city skyline, editorial flat illustration.</desc>
+  <path d="M0 232Q100 220 200 228T400 224" stroke="#6fae93" stroke-width="1.6" opacity="0.35"/>
+  <rect x="268" y="194" width="14" height="30" rx="1.5" fill="#237057" opacity="0.12"/>
+  <rect x="288" y="178" width="14" height="46" rx="1.5" fill="#237057" opacity="0.12"/>
+  <rect x="310" y="198" width="14" height="26" rx="1.5" fill="#237057" opacity="0.12"/>
+  <rect x="330" y="170" width="14" height="54" rx="1.5" fill="#237057" opacity="0.12"/>
+  <rect x="352" y="190" width="14" height="34" rx="1.5" fill="#237057" opacity="0.12"/>
+  <rect x="372" y="180" width="14" height="44" rx="1.5" fill="#237057" opacity="0.12"/>
+  <path d="M59.3 246L61.4 194L66.6 194L68.7 246Z" fill="#237057"/>
+  <path d="M64 198.2L47.3 181.5" stroke="#237057" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M64 198.2L79.5 179.4" stroke="#237057" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="64" cy="169" r="28.7" fill="#237057"/>
+  <circle cx="41.3" cy="179.4" r="22.1" fill="#6fae93"/>
+  <circle cx="87.9" cy="177.4" r="20.9" fill="#237057"/>
+  <circle cx="52" cy="188.8" r="17.9" fill="#6fae93"/>
+  <circle cx="74.8" cy="160.7" r="16.7" fill="#237057"/>
+  <path d="M332.3 250L334 209L338 209L339.7 250Z" fill="#237057"/>
+  <path d="M336 212.3L324.5 199.2" stroke="#237057" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M336 212.3L346.7 197.5" stroke="#237057" stroke-width="3.3" stroke-linecap="round"/>
+  <circle cx="336" cy="189.3" r="19.7" fill="#3e8c70"/>
+  <circle cx="320.4" cy="197.5" r="15.2" fill="#237057"/>
+  <circle cx="352.4" cy="195.9" r="14.3" fill="#3e8c70"/>
+  <circle cx="327.8" cy="204.9" r="12.3" fill="#237057"/>
+  <circle cx="343.4" cy="182.8" r="11.5" fill="#3e8c70"/>
+  <ellipse cx="132" cy="252" rx="30" ry="4.8" fill="#6fae93" opacity="0.18"/>
+  <ellipse cx="198" cy="252" rx="22" ry="3.5" fill="#6fae93" opacity="0.18"/>
+  <ellipse cx="254" cy="252" rx="30" ry="4.8" fill="#6fae93" opacity="0.18"/>
+  <path d="M133.1 186.7L135.8 220.6L140.8 252" stroke="#45524c" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.8 251h10" stroke="#2c3733" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M130.9 186.7L128.2 220.6L123.2 252" stroke="#45524c" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120.2 251h10" stroke="#2c3733" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M113.5 146.1Q132 141.8 150.5 146.1L147.9 186.7Q132 191.7 116.1 186.7Z" fill="#6fae93"/>
+  <path d="M115 147.8L115.1 180.1" stroke="#e8c4a2" stroke-width="6.4" stroke-linecap="round"/>
+  <path d="M149 147.8L155.7 180.1" stroke="#e8c4a2" stroke-width="6.4" stroke-linecap="round"/>
+  <circle cx="132" cy="125.5" r="13.5" fill="#e8c4a2"/>
+  <path d="M118 124.8a14 13.8 0 0 1 28.1 0q-4 -6.7 -28.1 0Z" fill="#4a382c"/>
+  <circle cx="137.7" cy="113.1" r="4.9" fill="#4a382c"/>
+  <path d="M199.1 208.8L201.8 231.2L206.8 252" stroke="#45524c" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203.8 251h10" stroke="#2c3733" stroke-width="3" stroke-linecap="round"/>
+  <path d="M196.9 208.8L194.2 231.2L189.2 252" stroke="#45524c" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M186.2 251h10" stroke="#2c3733" stroke-width="3" stroke-linecap="round"/>
+  <path d="M185.8 181.9Q198 179.1 210.2 181.9L208.5 208.8Q198 212 187.5 208.8Z" fill="#b4694a"/>
+  <path d="M186.8 183L187.9 204.4" stroke="#f0d3b8" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M209.2 183L214.8 204.4" stroke="#f0d3b8" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="198" cy="168.3" r="8.9" fill="#f0d3b8"/>
+  <path d="M188.7 167.4a9.3 8.9 0 0 1 18.6 0q-1.8 -5.5 -18.6 0Z" fill="#33261f"/>
+  <path d="M252.9 189.4L250.2 222L245.2 252" stroke="#2c3733" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M242.2 251h10" stroke="#2c3733" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M255.1 189.4L257.9 222L262.8 252" stroke="#2c3733" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M259.8 251h10" stroke="#2c3733" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M271.7 150.5Q254 146.5 236.3 150.5L238.8 189.4Q254 194.2 269.2 189.4Z" fill="#1b5c48"/>
+  <path d="M270.3 152.2L270.1 183.2" stroke="#c98d62" stroke-width="6.1" stroke-linecap="round"/>
+  <path d="M237.7 152.2L231.2 183.2" stroke="#c98d62" stroke-width="6.1" stroke-linecap="round"/>
+  <circle cx="254" cy="130.9" r="12.9" fill="#c98d62"/>
+  <path d="M267.4 130.2a13.4 13.2 0 0 1 26.9 0q-3.9 -6.5 -26.9 0Z" fill="#2c3733"/>
+  <circle cx="248.6" cy="119" r="4.7" fill="#2c3733"/>
+</svg>

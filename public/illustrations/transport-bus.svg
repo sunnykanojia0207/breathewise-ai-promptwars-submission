@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-labelledby="title desc">
+  <title>City bus</title>
+  <desc>A city bus in the shared transport style.</desc>
+  <path d="M16 100H224" stroke="#6fae93" stroke-width="1.4" opacity="0.4"/>
+  <rect x="34" y="38" width="172" height="46" rx="8" fill="#1b5c48"/>
+  <rect x="44" y="46" width="26" height="20" rx="3" fill="#a9cdba" opacity="0.85"/>
+  <rect x="78" y="46" width="26" height="20" rx="3" fill="#a9cdba" opacity="0.85"/>
+  <rect x="112" y="46" width="26" height="20" rx="3" fill="#a9cdba" opacity="0.85"/>
+  <rect x="146" y="46" width="26" height="20" rx="3" fill="#a9cdba" opacity="0.85"/>
+  <rect x="180" y="46" width="18" height="30" rx="3" fill="#d6e7de" opacity="0.7"/>
+  <rect x="34" y="70" width="172" height="6" fill="#237057"/>
+  <circle cx="72" cy="86" r="11" fill="#2c3733"/>
+  <circle cx="72" cy="86" r="4.6" fill="#fbf8f4"/>
+  <circle cx="170" cy="86" r="11" fill="#2c3733"/>
+  <circle cx="170" cy="86" r="4.6" fill="#fbf8f4"/>
+  <rect x="196" y="52" width="10" height="12" rx="2" fill="#2c3733" opacity="0.35"/>
+</svg>

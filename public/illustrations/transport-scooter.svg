@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-labelledby="title desc">
+  <title>Scooter</title>
+  <desc>A step-through scooter in the shared transport style.</desc>
+  <path d="M16 100H224" stroke="#6fae93" stroke-width="1.4" opacity="0.4"/>
+  <path d="M74 84q-4-26 14-30h34q20 2 24 22l4 8" stroke="#1b5c48" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M96 54q26-6 44 4l6 10h-30Z" fill="#1b5c48"/>
+  <path d="M142 52l10-14" stroke="#2c3733" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M150 36h12" stroke="#2c3733" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M86 44h16" stroke="#2c3733" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="86" cy="86" r="11" fill="#2c3733"/>
+  <circle cx="86" cy="86" r="4.6" fill="#fbf8f4"/>
+  <circle cx="158" cy="86" r="11" fill="#2c3733"/>
+  <circle cx="158" cy="86" r="4.6" fill="#fbf8f4"/>
+  <path d="M104 62h32" stroke="#a9cdba" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+</svg>

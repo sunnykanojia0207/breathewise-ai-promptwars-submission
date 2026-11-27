@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-labelledby="title desc">
+  <title>Bicycle</title>
+  <desc>A bicycle in the shared transport style.</desc>
+  <path d="M16 100H224" stroke="#6fae93" stroke-width="1.4" opacity="0.4"/>
+  <path d="M78 84L112 84L104 56Z" stroke="#1b5c48" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+  <path d="M104 56L146 52L112 84" stroke="#1b5c48" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+  <path d="M146 52L164 84" stroke="#1b5c48" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M112 84L78 84" stroke="#237057" stroke-width="2.2"/>
+  <path d="M96 54h16" stroke="#2c3733" stroke-width="4" stroke-linecap="round"/>
+  <path d="M140 48h16" stroke="#2c3733" stroke-width="4" stroke-linecap="round"/>
+  <path d="M146 48l-1 8" stroke="#2c3733" stroke-width="2.4"/>
+  <circle cx="78" cy="84" r="16" fill="none" stroke="#2c3733" stroke-width="3"/>
+  <circle cx="78" cy="84" r="15" fill="none" stroke="#6fae93" stroke-width="1" opacity="0.6"/>
+  <circle cx="78" cy="84" r="2.6" fill="#2c3733"/>
+  <path d="M64 84h28M78 70v28" stroke="#2c3733" stroke-width="0.9" opacity="0.35"/>
+  <circle cx="164" cy="84" r="16" fill="none" stroke="#2c3733" stroke-width="3"/>
+  <circle cx="164" cy="84" r="15" fill="none" stroke="#6fae93" stroke-width="1" opacity="0.6"/>
+  <circle cx="164" cy="84" r="2.6" fill="#2c3733"/>
+  <path d="M150 84h28M164 70v28" stroke="#2c3733" stroke-width="0.9" opacity="0.35"/>
+  <circle cx="112" cy="84" r="5.4" fill="none" stroke="#2c3733" stroke-width="2"/>
+  <path d="M112 84L78 84" stroke="#2c3733" stroke-width="1.2" opacity="0.55"/>
+  <path d="M40 84h12M188 84h12" stroke="#6fae93" stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
+</svg>

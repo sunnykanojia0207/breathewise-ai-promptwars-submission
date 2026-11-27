@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "domain": "community-air-actions",
+  "updatedAt": "2026-11-24",
+  "conventions": {
+    "scope": "Every action is regional or household guidance for the Mumbai area. None of them is a measurement, a forecast and none of them claims a reduction in a concentration.",
+    "tiers": "household -> community is this app's grouping: things a household does indoors, then things a household does with neighbours. It is not a ranking and not an effectiveness order.",
+    "season": "all-year actions are offered in every month; winter, summer and monsoon actions are seasonal prompts only. Season never changes a number, because no action here carries a number.",
+    "selection": "A reader chooses two or three actions for their own brief. The app does not recommend a combination, score it, or claim that choosing more is better.",
+    "sources": "Every action cites one published source and states in `basis` exactly what that source supports. Where the wording is this app's own framing, `basis` says so.",
+    "excluded": "Left out on purpose: neighbour reporting, complaints about a named person or business, anything framed as an accusation, waste-burning bylaws quoted without a citation, street-level pollution claims, and any 'percent cleaner' promise. The app has no report, post, comment or ranking feature."
+  },
+  "sources": [
+    {
+      "id": "who-2021-aqg",
+      "publisher": "World Health Organization",
+      "title": "WHO global air quality guidelines: particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide",
+      "url": "https://www.who.int/publications/i/item/9789240034228",
+      "retrievedAt": "2026-11-24"
+    },
+    {
+      "id": "epa-indoor-air",
+      "publisher": "U.S. Environmental Protection Agency",
+      "title": "Improving Indoor Air Quality",
+      "url": "https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality",
+      "retrievedAt": "2026-11-24"
+    },
+    {
+      "id": "epa-air-cleaners",
+      "publisher": "U.S. Environmental Protection Agency",
+      "title": "Guide to Air Cleaners in the Home",
+      "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
+      "retrievedAt": "2026-11-24"
+    }
+  ],
+  "actions": [
+    {
+      "id": "household/kitchen-exhaust-when-cooking",
+      "tier": "household",
+      "season": "all-year",
+      "titleKey": "community.action.kitchenExhaust.title",
+      "whyKey": "community.action.kitchenExhaust.why",
+      "sourceId": "epa-indoor-air",
+      "citation": "U.S. Environmental Protection Agency, Improving Indoor Air Quality. https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality",
+      "basis": "EPA's indoor air guidance lists source control and ventilation as the first steps, and names cooking as a source of indoor particles. This action repeats that advice; it adds no removal percentage and makes no claim about outdoor air.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "household/skip-incense-and-candles",
+      "tier": "household",
+      "season": "all-year",
+      "titleKey": "community.action.skipIncense.title",
+      "whyKey": "community.action.skipIncense.why",
+      "sourceId": "epa-indoor-air",
+      "citation": "U.S. Environmental Protection Agency, Improving Indoor Air Quality. https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality",
+      "basis": "EPA's guidance identifies burning candles or incense and tobacco smoke as indoor particle sources that source control can remove. The app does not say how much a household's air would change.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "household/hepa-cleaner-one-room",
+      "tier": "household",
+      "season": "winter",
+      "titleKey": "community.action.hepaCleaner.title",
+      "whyKey": "community.action.hepaCleaner.why",
+      "sourceId": "epa-air-cleaners",
+      "citation": "U.S. Environmental Protection Agency, Guide to Air Cleaners in the Home. https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
+      "basis": "EPA's air cleaner guide explains that a portable air cleaner with a HEPA filter reduces particles in the room where it runs, and that it is sized to the room. The app repeats that and does not recommend a brand, a CADR figure or an ozone generator.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "household/damp-clean-during-dust",
+      "tier": "household",
+      "season": "summer",
+      "titleKey": "community.action.dampClean.title",
+      "whyKey": "community.action.dampClean.why",
+      "sourceId": "epa-indoor-air",
+      "citation": "U.S. Environmental Protection Agency, Improving Indoor Air Quality. https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality",
+      "basis": "EPA's guidance recommends damp wiping and damp mopping rather than dry dusting, because dry methods put settled dust back into the air. The seasonal timing is this app's prompt, not an EPA recommendation.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "community/no-open-burning",
+      "tier": "community",
+      "season": "winter",
+      "titleKey": "community.action.noOpenBurning.title",
+      "whyKey": "community.action.noOpenBurning.why",
+      "sourceId": "who-2021-aqg",
+      "citation": "World Health Organization, WHO global air quality guidelines (2021). https://www.who.int/publications/i/item/9789240034228",
+      "basis": "The WHO guidelines describe fine particulate matter as coming largely from combustion, including waste and biomass burning. The action asks a household not to burn waste; it does not allege that a particular neighbour is burning anything.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "community/one-short-trip-without-a-car",
+      "tier": "community",
+      "season": "all-year",
+      "titleKey": "community.action.oneShortTrip.title",
+      "whyKey": "community.action.oneShortTrip.why",
+      "sourceId": "who-2021-aqg",
+      "citation": "World Health Organization, WHO global air quality guidelines (2021). https://www.who.int/publications/i/item/9789240034228",
+      "basis": "The WHO guidelines identify road transport as a source of outdoor particulate matter and nitrogen dioxide. The app does not estimate how much a single trip changes concentrations, and it gives no emissions figure (ADR-029: no verified per-kilometre factor).",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "community/share-the-school-run",
+      "tier": "community",
+      "season": "all-year",
+      "titleKey": "community.action.shareSchoolRun.title",
+      "whyKey": "community.action.shareSchoolRun.why",
+      "sourceId": "who-2021-aqg",
+      "citation": "World Health Organization, WHO global air quality guidelines (2021). https://www.who.int/publications/i/item/9789240034228",
+      "basis": "This is an application of the transport-source point above to a repeated short car trip. It is the app's suggestion, not a WHO instruction, and it makes no claim about the air at a school gate.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "community/walk-together-once-a-week",
+      "tier": "community",
+      "season": "monsoon",
+      "titleKey": "community.action.walkTogether.title",
+      "whyKey": "community.action.walkTogether.why",
+      "sourceId": "who-2021-aqg",
+      "citation": "World Health Organization, WHO global air quality guidelines (2021). https://www.who.int/publications/i/item/9789240034228",
+      "basis": "Replacing a short motor trip with walking is the same transport-source point, framed as a shared weekly habit. The app adds no health-outcome claim and no distance or time target, and the monsoon timing is this app's prompt.",
+      "verifiedAt": "2026-11-24"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" fill="none" role="img" aria-labelledby="title desc">
+  <title>Airflow</title>
+  <desc>Five flowing air-movement lines, used as a quiet atmospheric decoration.</desc>
+  <path d="M0 40C25 52 75 52 100 40C125 28 175 28 200 40C225 52 275 52 300 40C325 28 375 28 400 40" stroke="#a9cdba" stroke-width="1.7" opacity="0.3" stroke-linecap="round"/>
+  <path d="M0 68C25 48 75 48 100 68C125 88 175 88 200 68C225 48 275 48 300 68C325 88 375 88 400 68" stroke="#6fae93" stroke-width="1.5" opacity="0.42" stroke-linecap="round"/>
+  <path d="M0 96C25 111 75 111 100 96C125 81 175 81 200 96C225 111 275 111 300 96C325 81 375 81 400 96" stroke="#a9cdba" stroke-width="1.3" opacity="0.34" stroke-linecap="round"/>
+  <path d="M0 124C25 100 75 100 100 124C125 148 175 148 200 124C225 100 275 100 300 124C325 148 375 148 400 124" stroke="#6fae93" stroke-width="1.2" opacity="0.24" stroke-linecap="round"/>
+  <path d="M0 146C25 157 75 157 100 146C125 135 175 135 200 146C225 157 275 157 300 146C325 135 375 135 400 146" stroke="#a9cdba" stroke-width="1" opacity="0.16" stroke-linecap="round"/>
+</svg>

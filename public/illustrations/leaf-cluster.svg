@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" role="img" aria-labelledby="title desc">
+  <title>Leaf cluster</title>
+  <desc>A small sprig of three leaves for section corners and empty states.</desc>
+  <path d="M26 158Q92 136 118 92Q136 62 140 44" stroke="#6fae93" stroke-width="2.6" stroke-linecap="round" opacity="0.9" fill="none"/>
+  <path d="M69.6 76.6C74.7 116.8 92.7 133.2 122.4 139.4C121.4 109.2 108.4 88.5 69.6 76.6Z" fill="#237057"/>
+  <path d="M73.3 81L118.7 135" stroke="#d6e7de" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M132.1 22.5C120.3 53.3 126.2 72.6 143.9 89.5C154.7 67.6 153.7 47.4 132.1 22.5Z" fill="#1b5c48"/>
+  <path d="M132.9 27.2L143.1 84.8" stroke="#d6e7de" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M39.5 126.2C55.4 149.7 71.9 154.6 92.5 149.8C82.3 131.3 67.6 122.3 39.5 126.2Z" fill="#6fae93" opacity="0.75"/>
+  <path d="M43.2 127.9L88.8 148.1" stroke="#10382c" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+</svg>

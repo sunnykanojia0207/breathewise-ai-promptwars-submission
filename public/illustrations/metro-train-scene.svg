@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none" role="img" aria-labelledby="title desc">
+  <title>Metro train at a station</title>
+  <desc>A three-car metro train at a platform with a canopy and a waiting passenger.</desc>
+  <rect x="0" y="0" width="400" height="200" fill="#fbf8f4"/>
+  <rect x="0" y="150" width="400" height="50" fill="#d6e7de" opacity="0.5"/>
+  <path d="M20 44h360" stroke="#6fae93" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M56 44v96" stroke="#6fae93" stroke-width="2.4" opacity="0.5"/>
+  <path d="M200 44v96" stroke="#6fae93" stroke-width="2.4" opacity="0.5"/>
+  <path d="M344 44v96" stroke="#6fae93" stroke-width="2.4" opacity="0.5"/>
+  <path d="M20 44l24-18h312l24 18Z" fill="#a9cdba" opacity="0.45"/>
+  <path d="M32 70h300a20 20 0 0 1 20 20v54H32Z" fill="#1b5c48"/>
+  <path d="M32 70h300a20 20 0 0 1 20 20v6H32Z" fill="#237057"/>
+  <rect x="46" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="96" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="146" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="196" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="246" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="296" y="82" width="34" height="24" rx="3" fill="#a9cdba" opacity="0.9"/>
+  <rect x="126" y="82" width="12" height="46" rx="2" fill="#d6e7de" opacity="0.55"/>
+  <rect x="176" y="82" width="12" height="46" rx="2" fill="#d6e7de" opacity="0.55"/>
+  <rect x="226" y="82" width="12" height="46" rx="2" fill="#d6e7de" opacity="0.55"/>
+  <rect x="32" y="128" width="320" height="6" fill="#14706a" opacity="0.75"/>
+  <circle cx="96" cy="140" r="7" fill="#2c3733"/>
+  <circle cx="188" cy="140" r="7" fill="#2c3733"/>
+  <circle cx="280" cy="140" r="7" fill="#2c3733"/>
+  <path d="M0 150h400" stroke="#6fae93" stroke-width="2" opacity="0.8"/>
+  <path d="M0 160h400" stroke="#6fae93" stroke-width="1" opacity="0.35" stroke-dasharray="6 6"/>
+  <path d="M357.1 147.5L359.9 162.3L364.8 176" stroke="#2c3733" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M361.8 175h10" stroke="#2c3733" stroke-width="2" stroke-linecap="round"/>
+  <path d="M354.9 147.5L352.1 162.3L347.2 176" stroke="#2c3733" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344.2 175h10" stroke="#2c3733" stroke-width="2" stroke-linecap="round"/>
+  <path d="M347.9 129.7Q356 127.9 364.1 129.7L362.9 147.5Q356 149.6 349.1 147.5Z" fill="#3e6c58"/>
+  <path d="M348.6 130.5L350.5 144.6" stroke="#c98d62" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M363.4 130.5L368.2 144.6" stroke="#c98d62" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="356" cy="120.8" r="5.9" fill="#c98d62"/>
+  <path d="M349.9 120.5a6.1 6 0 0 1 12.3 0q-1.8 -2.9 -12.3 0Z" fill="#2c3733"/>
+  <circle cx="358.5" cy="115.4" r="2.1" fill="#2c3733"/>
+</svg>

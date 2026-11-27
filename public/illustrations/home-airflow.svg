@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" role="img" aria-labelledby="title desc">
+  <title>Air movement through a room</title>
+  <desc>Arrows show air moving from an open window across a room and out through a vent. A diagram, not a measurement.</desc>
+  <rect x="0" y="0" width="400" height="240" fill="#fbf8f4"/>
+  <path d="M24 196H376" stroke="#6fae93" stroke-width="1.6" opacity="0.5"/>
+  <rect x="32" y="52" width="86" height="96" rx="3" fill="#a9cdba" opacity="0.5"/>
+  <rect x="38" y="58" width="74" height="84" rx="2" fill="#fbf8f4"/>
+  <path d="M75 58v84" stroke="#6fae93" stroke-width="2" opacity="0.7"/>
+  <rect x="318" y="46" width="46" height="26" rx="4" fill="#d6e7de"/>
+  <path d="M324 52v14" stroke="#6fae93" stroke-width="1.6" opacity="0.7"/>
+  <path d="M334 52v14" stroke="#6fae93" stroke-width="1.6" opacity="0.7"/>
+  <path d="M344 52v14" stroke="#6fae93" stroke-width="1.6" opacity="0.7"/>
+  <path d="M354 52v14" stroke="#6fae93" stroke-width="1.6" opacity="0.7"/>
+  <path d="M24 196V40h352v156" stroke="#6fae93" stroke-width="1.2" opacity="0.35"/>
+  <path d="M126 104C190 88 236 122 300 98" stroke="#14706a" stroke-width="2" opacity="0.7" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M292 92l10 6-10 6" fill="none" stroke="#14706a" stroke-width="2" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 124C190 108 236 142 300 118" stroke="#14706a" stroke-width="2" opacity="0.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M292 112l10 6-10 6" fill="none" stroke="#14706a" stroke-width="2" opacity="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 144C190 128 236 162 300 138" stroke="#14706a" stroke-width="2" opacity="0.32" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M292 132l10 6-10 6" fill="none" stroke="#14706a" stroke-width="2" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 192v-26a8 8 0 0 1 8-8h64a8 8 0 0 1 8 8v26Z" fill="#1b5c48" opacity="0.85"/>
+  <rect x="246" y="186" width="88" height="12" rx="4" fill="#237057"/>
+  <rect x="262" y="164" width="22" height="18" rx="5" fill="#d6e7de" opacity="0.9"/>
+  <ellipse cx="160" cy="190" rx="14" ry="4" fill="#b4694a" opacity="0.9"/>
+  <path d="M151.9 147.7C150.4 166.6 156.4 176.8 168.1 184.3C170.4 170.6 166.8 159.2 151.9 147.7Z" fill="#237057"/>
+  <path d="M160 146C151 162.6 152.3 174.4 160 186C167.7 174.4 169 162.6 160 146Z" fill="#237057"/>
+  <path d="M168.1 147.7C153.2 159.2 149.6 170.6 151.9 184.3C163.6 176.8 169.6 166.6 168.1 147.7Z" fill="#237057"/>
+  <rect x="188" y="164" width="30" height="30" rx="7" fill="#fbf8f4" stroke="#d6e7de" stroke-width="1.2"/>
+  <path d="M192 172h22" stroke="#6fae93" stroke-width="1.2" opacity="0.6"/>
+  <path d="M192 179h22" stroke="#6fae93" stroke-width="1.2" opacity="0.6"/>
+  <path d="M192 186h22" stroke="#6fae93" stroke-width="1.2" opacity="0.6"/>
+</svg>

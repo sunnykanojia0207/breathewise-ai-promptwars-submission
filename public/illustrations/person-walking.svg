@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none" role="img" aria-labelledby="title desc">
+  <title>A person walking</title>
+  <desc>One person mid-stride in a calm editorial style, used beside guidance copy.</desc>
+  <path d="M20 250Q120 240 224 248" stroke="#6fae93" stroke-width="1.5" opacity="0.4"/>
+  <path d="M0 84C15 100 45 100 60 84C75 68 105 68 120 84C135 100 165 100 180 84C195 68 225 68 240 84" stroke="#14706f" stroke-width="1.6" opacity="0.42" stroke-linecap="round"/>
+  <path d="M0 108C15 128 45 128 60 108C75 88 105 88 120 108C135 128 165 128 180 108C195 88 225 88 240 108" stroke="#14706f" stroke-width="1.6" opacity="0.3" stroke-linecap="round"/>
+  <path d="M0 132C15 146 45 146 60 132C75 118 105 118 120 132C135 146 165 146 180 132C195 118 225 118 240 132" stroke="#14706f" stroke-width="1.6" opacity="0.2" stroke-linecap="round"/>
+  <ellipse cx="122" cy="252" rx="32" ry="5.1" fill="#6fae93" opacity="0.18"/>
+  <path d="M123.9 180.2L128.6 217.6L137 252" stroke="#3c4a44" stroke-width="9.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 251h10" stroke="#2c3733" stroke-width="5" stroke-linecap="round"/>
+  <path d="M121 180.2L117 217.6L112 252" stroke="#3c4a44" stroke-width="9.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 251h10" stroke="#2c3733" stroke-width="5" stroke-linecap="round"/>
+  <path d="M101.7 135.6Q122 130.9 142.3 135.6L139.4 180.2Q122 185.7 104.6 180.2Z" fill="#1b5c48"/>
+  <path d="M103.3 137.5L108.9 173.1" stroke="#e8c4a2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M140.7 137.5L136.7 173.1" stroke="#e8c4a2" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="122" cy="113" r="14.8" fill="#e8c4a2"/>
+  <path d="M106.6 112.3a15.4 15.1 0 0 1 30.8 0q-4.4 -7.4 -30.8 0Z" fill="#4a382c"/>
+  <circle cx="128.2" cy="99.4" r="5.3" fill="#4a382c"/>
+</svg>

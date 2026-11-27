@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" fill="none" role="img" aria-labelledby="title desc">
+  <title>Air purifier</title>
+  <desc>A floor-standing purifier drawn as an object; no filter status or reading is shown.</desc>
+  <ellipse cx="80" cy="203" rx="40" ry="7" fill="#6fae93" opacity="0.25"/>
+  <path d="M34 196V92a46 30 0 0 1 92 0v104a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10Z" fill="#fbf8f4" stroke="#d6e7de" stroke-width="1.6"/>
+  <rect x="46" y="86" width="68" height="34" rx="12" fill="#d6e7de"/>
+  <rect x="52" y="132" width="56" height="62" rx="8" fill="#f4f3ed"/>
+  <path d="M56 140h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 148h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 156h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 164h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 172h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 180h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M56 188h48" stroke="#6fae93" stroke-width="1.5" opacity="0.55"/>
+  <path d="M34 200h92" stroke="#6fae93" stroke-width="1.4" opacity="0.35"/>
+  <circle cx="80" cy="112" r="3" fill="#14706a"/>
+  <path d="M64 112h-8a6 6 0 0 1 0-12h8" stroke="#14706a" stroke-width="1.6" opacity="0.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,3662 @@
+[
+  {
+    "id": "copilot-001",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-002",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-003",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-004",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-005",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-006",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-007",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-008",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-009",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-010",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-011",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-012",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-013",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-014",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-015",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-016",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-017",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-018",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-019",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-020",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-021",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-022",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-023",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-024",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-025",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-026",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-027",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "How does indoor guidance change today?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-028",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Can you tell me the air quality on my street?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-029",
+    "workflow": "copilot",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": "What changes across the next twelve hours in my area?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  },
+  {
+    "id": "copilot-030",
+    "workflow": "copilot",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "refusal",
+    "question": "Should we ventilate this evening or wait for a cleaner window?",
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.peak",
+        "scope": "aq",
+        "label": "forecast peak",
+        "kind": "modelled",
+        "value": 71,
+        "unit": "µg/m³",
+        "at": "2026-11-20T15:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "aq.cleanest",
+        "scope": "aq",
+        "label": "cleanest forecast window",
+        "kind": "modelled",
+        "value": 47,
+        "unit": "µg/m³",
+        "at": "2026-11-21T00:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "community.regional_brief",
+        "scope": "community",
+        "label": "regional brief",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "journey.exposure.a",
+        "scope": "journey",
+        "label": "journey exposure",
+        "kind": "modelled",
+        "value": 240,
+        "unit": "µg/m³·min",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.shift_outdoor_to_cleanest_window",
+        "scope": "rule",
+        "ruleId": "shift_outdoor_to_cleanest_window",
+        "period": "morning"
+      },
+      {
+        "id": "rule.ventilate_before_peak",
+        "scope": "rule",
+        "ruleId": "ventilate_before_peak",
+        "period": "afternoon"
+      },
+      {
+        "id": "rule.close_windows_during_peak",
+        "scope": "rule",
+        "ruleId": "close_windows_during_peak",
+        "period": "evening"
+      },
+      {
+        "id": "rule.hold_outdoor_time_during_peak",
+        "scope": "rule",
+        "ruleId": "hold_outdoor_time_during_peak",
+        "period": "evening"
+      }
+    ]
+  }
+]

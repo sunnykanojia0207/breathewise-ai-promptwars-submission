@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" role="img" aria-labelledby="title desc">
+  <title>Indoor plants</title>
+  <desc>Potted plants drawn as objects. Plants are not a substitute for ventilation or filtration.</desc>
+  <ellipse cx="100" cy="204" rx="48" ry="7" fill="#6fae93" opacity="0.28"/>
+  <path d="M40 208h120" stroke="#6fae93" stroke-width="1.2" opacity="0.3"/>
+  <path d="M62 202l8-58h60l8 58Z" fill="#b4694a"/>
+  <path d="M62 202l8-58h60l8 58" stroke="#8f5238" stroke-width="1.4" opacity="0.5"/>
+  <rect x="66" y="136" width="68" height="9" rx="4" fill="#b4694a" opacity="0.85"/>
+  <path d="M100 54C80 88.9 83 113.6 100 138C117 113.6 120 88.9 100 54Z" fill="#237057" opacity="0.95"/>
+  <path d="M55.5 80.6C58.4 111.7 71.2 126.6 92.5 135.4C92.3 112.4 83.3 95 55.5 80.6Z" fill="#6fae93" opacity="0.95"/>
+  <path d="M141.9 80.6C116.8 94.3 109.2 110.4 110.1 131.4C129.4 123 140.6 109.1 141.9 80.6Z" fill="#6fae93" opacity="0.95"/>
+  <path d="M97.3 34.1C87.6 56.9 91 71.9 102.7 85.9C111.3 69.8 111.5 54.3 97.3 34.1Z" fill="#a9cdba" opacity="0.7"/>
+  <path d="M65 117.4C74.3 133.8 85.1 138.9 99 138.6C93.2 126 83.9 118.6 65 117.4Z" fill="#1b5c48" opacity="0.95"/>
+  <path d="M100 136V74" stroke="#1b5c48" stroke-width="1.6" opacity="0.5"/>
+</svg>

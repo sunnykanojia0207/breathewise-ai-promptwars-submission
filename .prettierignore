@@ -1,0 +1,10 @@
+.cache
+.next
+node_modules
+coverage
+playwright-report
+test-results
+ref
+DESIGN.md
+AGENTS.md
+package-lock.json

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" role="img" aria-labelledby="title desc">
+  <title>A neighbourhood</title>
+  <desc>Low-rise homes around a shared courtyard with trees. Not a map and not a monitoring site.</desc>
+  <rect x="0" y="0" width="400" height="240" fill="#fbf8f4"/>
+  <path d="M0 196h400" stroke="#6fae93" stroke-width="1.6" opacity="0.45"/>
+  <rect x="20" y="120" width="54" height="76" rx="2" fill="#237057" opacity="0.22"/>
+  <rect x="86" y="138" width="44" height="58" rx="2" fill="#237057" opacity="0.22"/>
+  <rect x="142" y="104" width="62" height="92" rx="2" fill="#237057" opacity="0.22"/>
+  <rect x="292" y="126" width="58" height="70" rx="2" fill="#237057" opacity="0.22"/>
+  <rect x="356" y="144" width="40" height="52" rx="2" fill="#237057" opacity="0.22"/>
+  <rect x="34" y="100" width="74" height="96" rx="3" fill="#1b5c48" opacity="0.3"/>
+  <rect x="31" y="95" width="80" height="6" rx="2" fill="#237057" opacity="0.6"/>
+  <rect x="46" y="118" width="14.8" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="79.6" y="118" width="14.8" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="46" y="144" width="14.8" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="79.6" y="144" width="14.8" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="128" y="122" width="58" height="74" rx="3" fill="#1b5c48" opacity="0.35"/>
+  <rect x="125" y="117" width="64" height="6" rx="2" fill="#237057" opacity="0.6"/>
+  <rect x="140" y="140" width="11.6" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="166.4" y="140" width="11.6" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="140" y="166" width="11.6" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="166.4" y="166" width="11.6" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="206" y="110" width="66" height="86" rx="3" fill="#1b5c48" opacity="0.4"/>
+  <rect x="203" y="105" width="72" height="6" rx="2" fill="#237057" opacity="0.6"/>
+  <rect x="218" y="128" width="13.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="248" y="128" width="13.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="218" y="154" width="13.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="248" y="154" width="13.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="300" y="96" width="76" height="100" rx="3" fill="#1b5c48" opacity="0.45"/>
+  <rect x="297" y="91" width="82" height="6" rx="2" fill="#237057" opacity="0.6"/>
+  <rect x="312" y="114" width="15.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="346.5" y="114" width="15.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="312" y="140" width="15.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <rect x="346.5" y="140" width="15.2" height="14" rx="1.6" fill="#a9cdba" opacity="0.65"/>
+  <path d="M107.5 200L108.6 172L111.4 172L112.5 200Z" fill="#c8a17a"/>
+  <path d="M110 174.2L102.2 165.3" stroke="#c8a17a" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M110 174.2L117.3 164.2" stroke="#c8a17a" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="110" cy="158.6" r="13.4" fill="#237057"/>
+  <circle cx="99.4" cy="164.2" r="10.4" fill="#6fae93"/>
+  <circle cx="121.2" cy="163" r="9.8" fill="#237057"/>
+  <circle cx="104.4" cy="169.2" r="8.4" fill="#6fae93"/>
+  <circle cx="115" cy="154.1" r="7.8" fill="#237057"/>
+  <path d="M185.9 200L186.9 177L189.1 177L190.1 200Z" fill="#c8a17a"/>
+  <path d="M188 178.8L181.6 171.5" stroke="#c8a17a" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M188 178.8L194 170.6" stroke="#c8a17a" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="188" cy="166" r="11" fill="#237057"/>
+  <circle cx="179.3" cy="170.6" r="8.5" fill="#6fae93"/>
+  <circle cx="197.2" cy="169.6" r="8" fill="#237057"/>
+  <circle cx="183.4" cy="174.7" r="6.9" fill="#6fae93"/>
+  <circle cx="192.1" cy="162.3" r="6.4" fill="#237057"/>
+  <path d="M279.7 200L280.7 174L283.3 174L284.3 200Z" fill="#c8a17a"/>
+  <path d="M282 176.1L274.7 167.8" stroke="#c8a17a" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M282 176.1L288.8 166.7" stroke="#c8a17a" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="282" cy="161.5" r="12.5" fill="#237057"/>
+  <circle cx="272.1" cy="166.7" r="9.6" fill="#6fae93"/>
+  <circle cx="292.4" cy="165.7" r="9.1" fill="#237057"/>
+  <circle cx="276.8" cy="171.4" r="7.8" fill="#6fae93"/>
+  <circle cx="286.7" cy="157.4" r="7.3" fill="#237057"/>
+  <path d="M390 200L390.9 178L393.1 178L394 200Z" fill="#c8a17a"/>
+  <path d="M392 179.8L385.8 172.7" stroke="#c8a17a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M392 179.8L397.7 171.8" stroke="#c8a17a" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="392" cy="167.4" r="10.6" fill="#237057"/>
+  <circle cx="383.6" cy="171.8" r="8.1" fill="#6fae93"/>
+  <circle cx="400.8" cy="171" r="7.7" fill="#237057"/>
+  <circle cx="387.6" cy="175.8" r="6.6" fill="#6fae93"/>
+  <circle cx="396" cy="163.9" r="6.2" fill="#237057"/>
+  <path d="M0 216h400" stroke="#6fae93" stroke-width="1" opacity="0.18"/>
+</svg>

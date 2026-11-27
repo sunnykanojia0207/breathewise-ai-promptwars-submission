@@ -1,0 +1,180 @@
+/* ==========================================================================
+   BreatheWise AI — design tokens (DESIGN.md §3)
+   Source of truth for every colour, radius, shadow and motion value.
+   Components consume role tokens only, never raw ramps.
+   ========================================================================== */
+
+:root {
+  /* --- Forest: brand, primary action, dark surfaces ---------------------- */
+  --forest-950: #081f19;
+  --forest-900: #0c2a22;
+  --forest-800: #10382c;
+  --forest-700: #154a3a;
+  --forest-600: #1b5c48;
+  --forest-500: #237057;
+  --forest-400: #3e8c70;
+  --forest-300: #6fae93;
+  --forest-200: #a9cdba;
+  --forest-100: #d6e7de;
+  --forest-50: #edf4f0;
+
+  /* --- Ivory + ink: paper and type -------------------------------------- */
+  --ivory-50: #fbfaf6;
+  --ivory-100: #f4f3ed;
+  --ivory-200: #e9e8e0;
+  --ink-900: #121915;
+  --ink-700: #2c3733;
+  --ink-600: #45524c;
+  --ink-500: #62706a;
+  --ink-300: #a8b3ae;
+  --ink-200: #cbd3cf;
+  --ink-100: #e4e8e5;
+  --white: #ffffff;
+
+  /* --- Teal: AI Mist (ADR-005) ------------------------------------------ */
+  --teal-700: #0e5a5b;
+  --teal-600: #14706f;
+  --teal-100: #daebea;
+  --teal-50: #eff6f5;
+
+  /* --- Semantic families ------------------------------------------------ */
+  --emerald-600: #177e4e;
+  --emerald-100: #ddf2e5;
+  --amber-700: #7e5210;
+  --amber-600: #9a6412;
+  --amber-100: #f8ebce;
+  --amber-50: #fcf6e8;
+  --clay-700: #7c3626;
+  --clay-600: #9a4230;
+  --clay-100: #f7e4dd;
+
+  /* --- Air-quality bands (CPCB PM2.5 concentration categories) --------- */
+  --band-1-fg: #0f6b45;
+  --band-1-bg: #e3f2e8;
+  --band-2-fg: #3f6b1f;
+  --band-2-bg: #edf3e1;
+  --band-3-fg: #7e5210;
+  --band-3-bg: #fbf0d6;
+  --band-4-fg: #8a4420;
+  --band-4-bg: #fae7d9;
+  --band-5-fg: #8b3527;
+  --band-5-bg: #f9e2dc;
+  --band-6-fg: #6e1f16;
+  --band-6-bg: #f5d7d0;
+
+  /* --- Role tokens (light theme, shipped default) ----------------------- */
+  --bg-canvas: var(--ivory-100);
+  --bg-surface: var(--white);
+  --bg-raised: var(--white);
+  --bg-sunken: var(--ivory-100);
+  --bg-inverse: var(--forest-900);
+  --surface-ai: var(--teal-50);
+  --surface-caution: var(--amber-50);
+  --surface-danger: var(--clay-100);
+
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-inverse: var(--ivory-50);
+  --text-inverse-muted: var(--forest-200);
+
+  --border-hairline: var(--ink-100);
+  --border-strong: var(--ink-200);
+  --border-ai: var(--teal-100);
+  --border-focus: var(--forest-600);
+
+  --action-primary-bg: var(--forest-600);
+  --action-primary-fg: var(--ivory-50);
+  --action-primary-hover: var(--forest-500);
+  --action-primary-pressed: var(--forest-700);
+  --action-secondary-bg: transparent;
+  --action-secondary-fg: var(--forest-700);
+  --action-ghost-hover: var(--forest-50);
+
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--forest-600);
+
+  /* --- Radii ------------------------------------------------------------ */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* --- Elevation: restrained, warm, never glassy ------------------------ */
+  --shadow-raised: 0 1px 2px rgb(18 25 21 / 0.04), 0 8px 24px -12px rgb(18 25 21 / 0.1);
+  --shadow-overlay: 0 24px 64px -24px rgb(18 25 21 / 0.28);
+
+  /* --- Spacing scale (4 px base) ---------------------------------------- */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 96px;
+
+  /* --- Motion (CSS only in Phase 1, ADR-019) ---------------------------- */
+  --motion-fast: 90ms;
+  --motion-base: 140ms;
+  --motion-enter: 200ms;
+  --motion-large: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Layout ----------------------------------------------------------- */
+  --sidebar-desktop: 248px;
+  --sidebar-tablet: 76px;
+  --content-max: 1200px;
+  --reading-measure: 680px;
+  --tabbar-height: 56px;
+}
+
+/* Dark tokens are defined now and activated in Phase 4 (DESIGN.md §3.7).
+   `data-theme="dark"` is inert until then: no auto-switch, no half-finished mode. */
+[data-theme="dark"] {
+  --bg-canvas: #0a1512;
+  --bg-surface: #101f19;
+  --bg-raised: #16281f;
+  --border-hairline: #21332c;
+  --border-strong: #2c423a;
+  --text-primary: #e8efea;
+  --text-secondary: #b3c4bc;
+  --text-muted: #8fa39a;
+  --surface-ai: #122622;
+  --border-ai: #1e3b35;
+  --action-primary-bg: #2a8465;
+  --action-primary-fg: #06120e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 1ms;
+    --motion-base: 1ms;
+    --motion-enter: 1ms;
+    --motion-large: 1ms;
+  }
+
+  /*
+   * The token switch above only reaches components that use the motion variables.
+   * Tailwind utility durations are literal values, so a reduced-motion reader would
+   * still see those animations. This is the standard global fallback: every
+   * transition and animation becomes instantaneous, and nothing is hidden — the UI
+   * simply stops moving (Phase 3.10 accessibility fix).
+   */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

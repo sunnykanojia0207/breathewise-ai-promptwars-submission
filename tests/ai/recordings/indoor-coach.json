@@ -1,0 +1,362 @@
+[
+  {
+    "id": "indoor-coach-001",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "b63a8ec2e0a54e44a2700488a880c4ba",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-002",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "85e81e1ca90012d0db72539b0ac6d9db",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-003",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-004",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "b49b47f4f38c1617b68ac2833b6ea009",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-005",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-006",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "85e81e1ca90012d0db72539b0ac6d9db",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-007",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "b63a8ec2e0a54e44a2700488a880c4ba",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-008",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "85e81e1ca90012d0db72539b0ac6d9db",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-009",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-010",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "b49b47f4f38c1617b68ac2833b6ea009",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-011",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-012",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "85e81e1ca90012d0db72539b0ac6d9db",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-013",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "b63a8ec2e0a54e44a2700488a880c4ba",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-014",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "85e81e1ca90012d0db72539b0ac6d9db",
+    "output": {
+      "opening": "पहले उन स्रोतों को घटाएँ जो आपके नियंत्रण में हैं, फिर बाहर की हवा साफ़ होने पर हवादारी करें।",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "आज शाम अगरबत्ती छोड़ें; वह सीधे कण जोड़ती है।"
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "सबसे साफ़ पूर्वानुमान खिड़की में खिड़कियाँ खोलें।"
+        }
+      ],
+      "limitation": "केवल मार्गदर्शन: कोई इनडोर सेंसर रीडिंग उपयोग नहीं हुई।",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  },
+  {
+    "id": "indoor-coach-015",
+    "workflow": "indoor-coach",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "f1296fa87e26813b450477c67bbd350a",
+    "output": {
+      "opening": "Start with the sources you control indoors, then ventilate when the outdoor curve falls.",
+      "priorityOrder": ["no-incense", "ventilate-when-cleaner"],
+      "steps": [
+        {
+          "ruleId": "no-incense",
+          "sentence": "Skip incense this evening; it adds particles directly."
+        },
+        {
+          "ruleId": "ventilate-when-cleaner",
+          "sentence": "Open the windows in the cleanest forecast window."
+        }
+      ],
+      "limitation": "Guidance only: no indoor sensor reading is used.",
+      "evidenceIds": ["indoor.no-incense", "indoor.ventilate-when-cleaner"]
+    }
+  }
+]

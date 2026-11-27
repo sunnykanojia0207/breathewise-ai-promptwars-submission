@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" role="img" aria-labelledby="title desc">
+  <title>AI Mist</title>
+  <desc>Layered teal mist bands with a four-point sparkle; the visual language of the assistant.</desc>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#14706a" stop-opacity="0.3"/><stop offset="1" stop-color="#14706a" stop-opacity="0.02"/></linearGradient>
+  </defs>
+  <path d="M0 240h400V0H0Z" fill="url(#g1)"/>
+  <path d="M0 72C25 100 75 100 100 72C125 44 175 44 200 72C225 100 275 100 300 72C325 44 375 44 400 72" stroke="#14706a" stroke-width="3" opacity="0.65" stroke-linecap="round"/>
+  <path d="M0 108C25 72 75 72 100 108C125 144 175 144 200 108C225 72 275 72 300 108C325 144 375 144 400 108" stroke="#14706a" stroke-width="2.6" opacity="0.5" stroke-linecap="round"/>
+  <path d="M0 146C25 172 75 172 100 146C125 120 175 120 200 146C225 172 275 172 300 146C325 120 375 120 400 146" stroke="#14706a" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+  <path d="M0 184C25 152 75 152 100 184C125 216 175 216 200 184C225 152 275 152 300 184C325 216 375 216 400 184" stroke="#14706a" stroke-width="1.8" opacity="0.28" stroke-linecap="round"/>
+  <path d="M292 46l8 25 25 8-25 8-8 25-8-25-25-8 25-8Z" fill="#14706a" opacity="0.85"/>
+  <path d="M96 44l5 16 16 5-16 5-5 16-5-16-16-5 16-5Z" fill="#14706a" opacity="0.55"/>
+  <path d="M188 150l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#14706a" opacity="0.35"/>
+  <circle cx="356" cy="120" r="6" fill="#14706a" opacity="0.4"/>
+</svg>

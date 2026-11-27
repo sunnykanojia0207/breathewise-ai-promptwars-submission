@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "../src/styles/tokens.css";
+
+/* Tailwind surface for the token layer. Utilities map to role tokens, so a
+   component can write `bg-surface` / `text-muted` instead of raw hex values. */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-inverse: var(--bg-inverse);
+  --color-ai: var(--surface-ai);
+  --color-caution: var(--surface-caution);
+  --color-danger: var(--surface-danger);
+
+  --color-ink: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-inverse-fg: var(--text-inverse);
+
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-ai-border: var(--border-ai);
+
+  --color-primary: var(--action-primary-bg);
+  --color-primary-fg: var(--action-primary-fg);
+  --color-primary-hover: var(--action-primary-hover);
+  --color-brand: var(--forest-600);
+  --color-brand-soft: var(--forest-50);
+  --color-teal: var(--teal-600);
+  --color-teal-deep: var(--teal-700);
+  --color-amber: var(--amber-700);
+  --color-clay: var(--clay-700);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-raised: var(--shadow-raised);
+  --shadow-overlay: var(--shadow-overlay);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out: var(--ease-out);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-ligatures: common-ligatures;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--forest-100);
+    color: var(--forest-950);
+  }
+
+  /* Numbers in tables, metrics and provenance never shift width. */
+  .tnum,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@layer components {
+  /* --- Typography scale (DESIGN.md §4.1) ------------------------------- */
+  .t-display {
+    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.024em;
+  }
+
+  .t-h1 {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .t-h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .t-h3 {
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .t-body-lg {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .t-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .t-caption {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+  }
+
+  .t-micro {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .t-metric-xl {
+    font-size: clamp(2.75rem, 2rem + 3vw, 3.5rem);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-metric {
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Reading measure for prose and AI answers. */
+  .measure {
+    max-width: var(--reading-measure);
+  }
+
+  /* Skip link: visible only when focused. */
+  .skip-link {
+    position: absolute;
+    left: var(--space-5);
+    top: var(--space-5);
+    z-index: 100;
+    padding: var(--space-3) var(--space-5);
+    background: var(--action-primary-bg);
+    color: var(--action-primary-fg);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bw-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* The forecast line draws once on mount; reduced motion renders it instantly. */
+@keyframes bw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .hairline {
+    border: 1px solid var(--border-hairline);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}

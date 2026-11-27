@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "domain": "indoor-air-actions",
+  "updatedAt": "2026-11-24",
+  "conventions": {
+    "tiers": "free -> low-cost -> equipment is this app's prioritisation of effort and spend. It is not a regulation and not a measurement.",
+    "priority": "Within a tier a higher priority is shown first. It is a product ordering, not an effectiveness ranking.",
+    "minutes": "A duration is given only where an action is a timed instruction. It is not a measured clearance time for particles.",
+    "sources": "Every action cites one published source and states, in `basis`, exactly what that source supports. Where an action generalises beyond the source, or where this app adds a caveat, `basis` says which is which.",
+    "eligibility": "An action is offered only when the household fact it needs is known: a kitchen exhaust for the cooking actions, a compatible ducted heating or cooling system for the filter action, a purifier for its maintenance action. A fact can reorder a tier; it can never add an action the fact does not support.",
+    "excluded": "Actions considered and left out: air fresheners, scented candles, ozone generators (EPA advises against ozone generators), indoor plants presented as air cleaners, and any 'effectiveness percentage'. None can be supported without inventing an effect size."
+  },
+  "actions": [
+    {
+      "id": "free/exhaust-every-cook",
+      "tier": "free",
+      "titleKey": "indoors.action.exhaustEveryCook.title",
+      "whyKey": "indoors.action.exhaustEveryCook.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 60,
+      "source": {
+        "id": "epa-cooking-strategies",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Strategies for Improving Indoor Air Quality While Cooking",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/strategies-improving-indoor-air-quality-while-cooking-infographic",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA's cooking guidance says that if you have a range hood that vents to the outdoors you should turn it on whenever you cook, leave it on for 10-20 minutes after cooking, and cook on the back burners where possible. This action is only offered to a household that says it has a kitchen exhaust; the app adds no effectiveness figure and does not claim the hood removes all pollutants.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "free/reduce-indoor-burning",
+      "tier": "free",
+      "titleKey": "indoors.action.reduceIndoorBurning.title",
+      "whyKey": "indoors.action.reduceIndoorBurning.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 50,
+      "source": {
+        "id": "epa-pm-sources",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Sources of Indoor Particulate Matter (PM)",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-indoor-particulate-matter-pm",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA lists burning candles, fireplaces, unvented space heaters and smoking among indoor sources of particulate matter, and advises reducing or removing a source where possible. EPA does not name incense, dhoop or mosquito coils: this app applies the same source-control principle to the burning its household question asks about and does not claim EPA tested those materials. Reducing or avoiding indoor burning is the point; moving it outdoors is one way to do that, not the only one.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "free/air-out-when-cleaner",
+      "tier": "free",
+      "titleKey": "indoors.action.airOut.title",
+      "whyKey": "indoors.action.airOut.why",
+      "effort": "low",
+      "minutes": 15,
+      "priority": 45,
+      "source": {
+        "id": "epa-iaq-strategies",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Improving Indoor Air Quality",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA states that opening windows and doors increases the outdoor ventilation rate and helps remove or dilute indoor pollutants; its cooking guidance adds the condition that outdoor air quality and weather must permit it and that it must be safe to do so. The 15-minute duration is this app's instruction and not an EPA figure. The condition on outdoor air comes from this app: when today's forecast is unavailable, synthetic or expired, this app does not name a cleanest hour and the reader decides.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "free/close-windows-when-outdoor-poor",
+      "tier": "free",
+      "titleKey": "indoors.action.closeWindows.title",
+      "whyKey": "indoors.action.closeWindows.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 40,
+      "source": {
+        "id": "epa-pm-sources",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Sources of Indoor Particulate Matter (PM)",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-indoor-particulate-matter-pm",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA lists outdoor air as an indoor particulate matter source and notes that it enters through open doors and windows and through small cracks and crevices. Closing up during a poor outdoor spell follows from that; this app does not claim a sealed room and does not quantify what a closed window prevents.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "free/keep-smoke-away-from-sleeper",
+      "tier": "free",
+      "titleKey": "indoors.action.smokeAwayFromSleeper.title",
+      "whyKey": "indoors.action.smokeAwayFromSleeper.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 30,
+      "source": {
+        "id": "who-household-air-pollution",
+        "publisher": "World Health Organization",
+        "title": "Household air pollution and health (fact sheet)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "WHO identifies household air pollution from burning fuels indoors as a major health risk and notes that women and young children are typically the most exposed. Keeping burning and smoke away from the room where someone sleeps is a general exposure precaution taken from that pattern. It is not a medical conclusion about any person, any condition, or every category of sensitive reader.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "free/smoke-outdoors",
+      "tier": "free",
+      "titleKey": "indoors.action.smokeOutdoors.title",
+      "whyKey": "indoors.action.smokeOutdoors.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 20,
+      "source": {
+        "id": "epa-pm-sources",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Sources of Indoor Particulate Matter (PM)",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/sources-indoor-particulate-matter-pm",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA lists tobacco and other smoking products among indoor sources of particulate matter and advises reducing or removing a source where possible. This action stays separate from the general indoor-burning action because the source and the advice differ.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "low-cost/hvac-filter",
+      "tier": "low-cost",
+      "titleKey": "indoors.action.hvacFilter.title",
+      "whyKey": "indoors.action.hvacFilter.why",
+      "effort": "medium",
+      "minutes": null,
+      "priority": 60,
+      "source": {
+        "id": "epa-cooking-strategies",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Strategies for Improving Indoor Air Quality While Cooking",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/strategies-improving-indoor-air-quality-while-cooking-infographic",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA's cooking guidance recommends, if you have a heating, ventilation and air-conditioning system, an air filter rated MERV 13 or as high as the system can accommodate; EPA's air cleaner guide adds that all filters need regular replacement and that a dirty, overloaded filter will not work well. Neither source covers window units, split units without a ducted filter, or whole-house systems with proprietary filters, so this action is only shown when the reader tells us a compatible system exists.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "low-cost/replace-cleaner-filter",
+      "tier": "low-cost",
+      "titleKey": "indoors.action.replaceCleanerFilter.title",
+      "whyKey": "indoors.action.replaceCleanerFilter.why",
+      "effort": "low",
+      "minutes": null,
+      "priority": 50,
+      "source": {
+        "id": "epa-air-cleaners",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Guide to Air Cleaners in the Home (2nd edition)",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA: all filters need regular replacement, a dirty and overloaded filter will not work well, and the manufacturer's maintenance instructions should be followed. No replacement interval is published there, so the interval stays with the device's own manual.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "low-cost/clean-exhaust-grille",
+      "tier": "low-cost",
+      "titleKey": "indoors.action.cleanExhaustGrille.title",
+      "whyKey": "indoors.action.cleanExhaustGrille.why",
+      "effort": "medium",
+      "minutes": null,
+      "priority": 40,
+      "source": {
+        "id": "epa-cooking-strategies",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Strategies for Improving Indoor Air Quality While Cooking",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/strategies-improving-indoor-air-quality-while-cooking-infographic",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA's cooking guidance, in its list for homes with a range hood that vents outdoors, says to routinely clean surfaces, cooking appliances and the range hood's grease filter. It gives no interval and no measured airflow effect; a greasy filter is a maintenance problem the manufacturer's instructions describe, so the schedule stays with those instructions.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "equipment/portable-air-cleaner",
+      "tier": "equipment",
+      "titleKey": "indoors.action.portableCleaner.title",
+      "whyKey": "indoors.action.portableCleaner.why",
+      "effort": "medium",
+      "minutes": null,
+      "priority": 60,
+      "source": {
+        "id": "epa-air-cleaners",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Guide to Air Cleaners in the Home (2nd edition)",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA: portable air cleaners are designed to filter the air in a single room; choose a clean air delivery rate (CADR) large enough for the room; air cleaning supplements source control and ventilation and does not replace them; no air cleaner removes all pollutants. This app adds no efficiency claim and makes no purchase recommendation beyond sizing.",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "equipment/outdoor-vented-exhaust",
+      "tier": "equipment",
+      "titleKey": "indoors.action.ventedExhaust.title",
+      "whyKey": "indoors.action.ventedExhaust.why",
+      "effort": "high",
+      "minutes": null,
+      "priority": 50,
+      "source": {
+        "id": "epa-cooking-strategies",
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "Strategies for Improving Indoor Air Quality While Cooking",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/strategies-improving-indoor-air-quality-while-cooking-infographic",
+        "retrievedAt": "2026-11-24"
+      },
+      "basis": "EPA's cooking guidance is addressed to homes that already have a range hood venting outdoors and advises consulting a professional when unsure how to apply it. Two caveats are this app's, not EPA's: fitting a vented hood is a professional installation job, and an exhaust fan can depressurise a room enough to pull combustion gases back down an open flue (backdrafting) from a gas water heater, fireplace or wood stove, so a qualified installer should check those appliances before and after fitting.",
+      "verifiedAt": "2026-11-24"
+    }
+  ],
+  "sizingSource": {
+    "id": "epa-air-cleaners",
+    "publisher": "U.S. Environmental Protection Agency",
+    "title": "Guide to Air Cleaners in the Home (2nd edition)",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
+    "retrievedAt": "2026-11-24"
+  },
+  "sizingBasis": "CADR (m3/h) = room volume (m3) x air changes per hour is arithmetic, not a measurement. The base rate of 4.9 ACH is this app's own rounded derivation, not an EPA target and not an exact AHAM value: EPA's Guide to Air Cleaners in the Home publishes minimum CADR by room area assuming an 8-foot ceiling, and 0.65 cfm per square foot at 8 feet works out to 0.65 x 60 / 8 = 4.875 air changes per hour, rounded here to 4.9. It is an assumption the reader can change, it is applied to one room, and the result is never an indoor air-quality reading."
+}

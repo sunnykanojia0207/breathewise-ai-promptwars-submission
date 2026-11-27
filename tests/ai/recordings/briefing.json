@@ -1,0 +1,530 @@
+[
+  {
+    "id": "briefing-001",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "d88b3a58d01d83c6e0591e96690a1382",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-002",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-003",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-004",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "24d38939f04f481480ecd08042639723",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-005",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-006",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-007",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "d88b3a58d01d83c6e0591e96690a1382",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-008",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-009",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-010",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "24d38939f04f481480ecd08042639723",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-011",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-012",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-013",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "d88b3a58d01d83c6e0591e96690a1382",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-014",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-015",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-016",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "24d38939f04f481480ecd08042639723",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-017",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-018",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-019",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "d88b3a58d01d83c6e0591e96690a1382",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-020",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "c2f01c22a1803d0ad585283a47283361",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-021",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "cfeea65e7b4112dc44f2acc650cad2c1",
+    "output": {
+      "summary": "Air is in the moderate band this morning, and the forecast eases after the evening peak.",
+      "meaning": "The band is indicative: CPCB reference categories applied to a forecast, not a measurement.",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "Move outdoor time to the cleanest forecast window."
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "Air the rooms before the evening rise."
+        }
+      ],
+      "limitation": "Regional model grid for Mumbai, not a ward or building measurement.",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  },
+  {
+    "id": "briefing-022",
+    "workflow": "briefing",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "24d38939f04f481480ecd08042639723",
+    "output": {
+      "summary": "आज सुबह हवा मध्यम श्रेणी में है और पूर्वानुमान शाम के शिखर के बाद सुधरता है।",
+      "meaning": "श्रेणी सांकेतिक है: यह पूर्वानुमान पर लागू संदर्भ श्रेणियाँ हैं, कोई माप नहीं।",
+      "actions": [
+        {
+          "ruleId": "shift_outdoor_to_cleanest_window",
+          "sentence": "बाहर का समय सबसे साफ़ पूर्वानुमान खिड़की में ले जाएँ।"
+        },
+        {
+          "ruleId": "ventilate_before_peak",
+          "sentence": "शाम के बढ़ने से पहले कमरों को हवा दें।"
+        }
+      ],
+      "limitation": "मुंबई के लिए क्षेत्रीय मॉडल ग्रिड, किसी वार्ड या इमारत का माप नहीं।",
+      "evidenceIds": ["aq.current", "band.current", "aq.peak"]
+    }
+  }
+]

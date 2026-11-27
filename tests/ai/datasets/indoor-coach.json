@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "indoor-coach-001",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-002",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-003",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-004",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-005",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "edge",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-006",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-007",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-008",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-009",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-010",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "edge",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-011",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-012",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-013",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "plain",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-014",
+    "workflow": "indoor-coach",
+    "language": "hi",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "core",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  },
+  {
+    "id": "indoor-coach-015",
+    "workflow": "indoor-coach",
+    "language": "en",
+    "style": "standard",
+    "adversarial": false,
+    "expect": "accept",
+    "family": "edge",
+    "question": null,
+    "evidence": [
+      {
+        "id": "aq.current",
+        "scope": "aq",
+        "label": "pm2_5 concentration",
+        "kind": "modelled",
+        "value": 62,
+        "unit": "µg/m³",
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "band.current",
+        "scope": "band",
+        "label": "moderate",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.no-incense",
+        "scope": "indoor",
+        "label": "skip incense",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      },
+      {
+        "id": "indoor.ventilate-when-cleaner",
+        "scope": "indoor",
+        "label": "ventilate when cleaner",
+        "kind": "modelled",
+        "value": null,
+        "unit": null,
+        "at": "2026-11-20T09:00:00.000Z",
+        "isDemo": true,
+        "resolution": "regional model grid",
+        "limitationCodes": ["regional_grid_not_station", "cpcb_24h_reference_3h_forecast"]
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.no-incense",
+        "scope": "rule",
+        "ruleId": "no-incense",
+        "period": "indoor"
+      },
+      {
+        "id": "rule.ventilate-when-cleaner",
+        "scope": "rule",
+        "ruleId": "ventilate-when-cleaner",
+        "period": "indoor"
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" role="img" aria-labelledby="title desc">
+  <title>Community members</title>
+  <desc>Four neighbours of different ages standing together, editorial flat illustration.</desc>
+  <rect x="0" y="0" width="400" height="240" fill="#f4f3ed"/>
+  <path d="M-8 206Q120 196 240 202T408 198" stroke="#6fae93" stroke-width="1.5" opacity="0.4"/>
+  <path d="M-8 214Q120 204 240 210T408 206v34H-8Z" fill="#d6e7de" opacity="0.4"/>
+  <path d="M13.3 20.9C15.3 57.9 29.7 76 54.7 87.1C55.6 59.8 45.7 38.9 13.3 20.9Z" fill="#237057" opacity="0.9"/>
+  <path d="M62.8 2.5C53.5 29.4 58.6 46.4 73.2 61.5C81.7 42.4 80.7 24.6 62.8 2.5Z" fill="#6fae93" opacity="0.75"/>
+  <path d="M373.4 15.3C343.9 34.5 335.9 54.9 338.6 80.7C361.5 68.5 374 50.4 373.4 15.3Z" fill="#237057" opacity="0.85"/>
+  <path d="M404.7 7.2C379.6 15.8 370 29.4 367.3 48.8C386.3 44.1 398.8 33.1 404.7 7.2Z" fill="#6fae93" opacity="0.7"/>
+  <ellipse cx="84" cy="208" rx="26" ry="4.2" fill="#6fae93" opacity="0.18"/>
+  <ellipse cx="148" cy="210" rx="20" ry="3.2" fill="#6fae93" opacity="0.18"/>
+  <ellipse cx="218" cy="210" rx="26" ry="4.2" fill="#6fae93" opacity="0.18"/>
+  <ellipse cx="292" cy="208" rx="24" ry="3.8" fill="#6fae93" opacity="0.18"/>
+  <path d="M85.1 151.9L87.8 181.1L92.8 208" stroke="#2c3733" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89.8 207h10" stroke="#2c3733" stroke-width="3.9" stroke-linecap="round"/>
+  <path d="M82.9 151.9L80.2 181.1L75.2 208" stroke="#2c3733" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72.2 207h10" stroke="#2c3733" stroke-width="3.9" stroke-linecap="round"/>
+  <path d="M68.1 117Q84 113.3 99.9 117L97.6 151.9Q84 156.2 70.4 151.9Z" fill="#1b5c48"/>
+  <path d="M69.4 118.5L69.9 146.3" stroke="#c98d62" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M98.6 118.5L104.8 146.3" stroke="#c98d62" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="84" cy="99.3" r="11.6" fill="#c98d62"/>
+  <path d="M71.9 98.7a12.1 11.8 0 0 1 24.1 0q-3.5 -5.8 -24.1 0Z" fill="#2c3733"/>
+  <circle cx="88.9" cy="88.7" r="4.2" fill="#2c3733"/>
+  <path d="M149.1 169.5L151.8 190.6L156.8 210" stroke="#45524c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153.8 209h10" stroke="#2c3733" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M146.9 169.5L144.2 190.6L139.2 210" stroke="#45524c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136.2 209h10" stroke="#2c3733" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M136.6 144.4Q148 141.7 159.4 144.4L157.8 169.5Q148 172.6 138.2 169.5Z" fill="#b4694a"/>
+  <path d="M137.5 145.4L138.8 165.5" stroke="#f0d3b8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M158.5 145.4L163.9 165.5" stroke="#f0d3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="148" cy="131.6" r="8.4" fill="#f0d3b8"/>
+  <path d="M139.3 130.8a8.7 8.4 0 0 1 17.4 0q-1.7 -5.2 -17.4 0Z" fill="#33261f"/>
+  <path d="M216.9 155.7L214.2 183.9L209.2 210" stroke="#3c4a44" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206.2 209h10" stroke="#2c3733" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M219.1 155.7L221.8 183.9L226.8 210" stroke="#3c4a44" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223.8 209h10" stroke="#2c3733" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M233.3 122Q218 118.4 202.7 122L204.8 155.7Q218 159.8 231.2 155.7Z" fill="#3e6b57"/>
+  <path d="M232.1 123.4L231.5 150.3" stroke="#8d5a3b" stroke-width="5.3" stroke-linecap="round"/>
+  <path d="M203.9 123.4L197.8 150.3" stroke="#8d5a3b" stroke-width="5.3" stroke-linecap="round"/>
+  <circle cx="218" cy="104.9" r="11.2" fill="#8d5a3b"/>
+  <path d="M229.7 103.8a11.7 11.2 0 0 1 23.3 0q-2.2 -7 -23.3 0Z" fill="#6b6b6b"/>
+  <path d="M293.1 156.5L295.9 183.3L300.8 208" stroke="#3c4a44" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M297.8 207h10" stroke="#2c3733" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M290.9 156.5L288.1 183.3L283.2 208" stroke="#3c4a44" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280.2 207h10" stroke="#2c3733" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M277.4 124.4Q292 121.1 306.6 124.4L304.5 156.5Q292 160.4 279.5 156.5Z" fill="#14706f"/>
+  <path d="M278.6 125.8L279.3 151.3" stroke="#e8c4a2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M305.4 125.8L311.4 151.3" stroke="#e8c4a2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="292" cy="108.2" r="10.6" fill="#e8c4a2"/>
+  <path d="M280.9 107.7a11.1 10.9 0 0 1 22.1 0q-3.2 -5.3 -22.1 0Z" fill="#6b6b6b"/>
+  <circle cx="296.5" cy="98.4" r="3.8" fill="#6b6b6b"/>
+</svg>

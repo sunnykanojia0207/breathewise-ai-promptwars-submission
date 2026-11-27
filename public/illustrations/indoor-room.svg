@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" role="img" aria-labelledby="title desc">
+  <title>A calm Indian living room</title>
+  <desc>A living room with an open window, plants, sofa and a purifier; furniture only, no air-quality reading is implied.</desc>
+  <rect x="0" y="0" width="400" height="300" fill="#fbf8f4"/>
+  <rect x="0" y="0" width="400" height="206" fill="#f4f3ed"/>
+  <rect x="0" y="206" width="400" height="94" fill="#d6e7de" opacity="0.55"/>
+  <path d="M0 206H400" stroke="#6fae93" stroke-width="1.4" opacity="0.5"/>
+  <rect x="44" y="42" width="132" height="120" rx="4" fill="#a9cdba" opacity="0.55"/>
+  <rect x="52" y="50" width="116" height="104" rx="2" fill="#fbf8f4"/>
+  <path d="M110 50v104M52 102h116" stroke="#6fae93" stroke-width="2.2" opacity="0.7"/>
+  <path d="M52 50l116 104" stroke="#6fae93" stroke-width="1" opacity="0.25"/>
+  <rect x="40" y="158" width="140" height="7" rx="2" fill="#c8a17a" opacity="0.9"/>
+  <path d="M86 158h22l-3-16H89Z" fill="#b4694a"/>
+  <path d="M89 115C89.3 130.8 95 139.2 105 145C105.7 133.5 101.9 124.1 89 115Z" fill="#237057"/>
+  <path d="M97 110C88.6 126.6 89.9 138.4 97 150C104.1 138.4 105.4 126.6 97 110Z" fill="#237057"/>
+  <path d="M104 115.6C92.2 124.6 88.9 133.5 90 144.4C99.2 138.5 104.2 130.5 104 115.6Z" fill="#237057"/>
+  <path d="M73 131.1C78.9 141.9 85.9 145.2 95 144.9C91.3 136.6 85.3 131.7 73 131.1Z" fill="#6fae93" opacity="0.8"/>
+  <path d="M119.7 128.9C108.4 130.4 103.2 135.2 100.3 143.1C108.7 142.7 114.9 139.3 119.7 128.9Z" fill="#6fae93" opacity="0.8"/>
+  <ellipse cx="236" cy="266" rx="128" ry="24" fill="#a9cdba" opacity="0.35"/>
+  <ellipse cx="236" cy="266" rx="92" ry="16" fill="none" stroke="#6fae93" stroke-width="1.2" opacity="0.4"/>
+  <path d="M186 206v-38a10 10 0 0 1 10-10h96a10 10 0 0 1 10 10v38Z" fill="#1b5c48"/>
+  <rect x="182" y="196" width="118" height="18" rx="6" fill="#237057"/>
+  <rect x="190" y="210" width="6" height="16" rx="2" fill="#c8a17a"/>
+  <rect x="286" y="210" width="6" height="16" rx="2" fill="#c8a17a"/>
+  <rect x="232" y="164" width="34" height="26" rx="7" fill="#d6e7de" opacity="0.85"/>
+  <rect x="252" y="170" width="26" height="22" rx="6" fill="#6fae93" opacity="0.6"/>
+  <rect x="322" y="196" width="52" height="6" rx="2" fill="#c8a17a"/>
+  <rect x="344" y="202" width="6" height="20" rx="2" fill="#c8a17a"/>
+  <ellipse cx="348" cy="188" rx="16" ry="5" fill="#b4694a"/>
+  <path d="M345.1 126.2C334.6 150.6 338.2 166.9 350.9 181.8C360.2 164.5 360.4 147.9 345.1 126.2Z" fill="#237057"/>
+  <path d="M316.6 151.1C321 169.5 329.9 177.4 343.4 180.9C341.3 167.1 334.4 157.5 316.6 151.1Z" fill="#6fae93" opacity="0.85"/>
+  <path d="M376.2 149.4C359.6 156.1 353.3 165.5 351.8 178.6C364.4 174.8 372.6 167 376.2 149.4Z" fill="#6fae93" opacity="0.85"/>
+  <path d="M154 226v-64" stroke="#2c3733" stroke-width="2" opacity="0.6"/>
+  <path d="M136 162h36l-8-26h-20Z" fill="#a9cdba" opacity="0.8"/>
+  <ellipse cx="154" cy="228" rx="12" ry="3" fill="#2c3733" opacity="0.4"/>
+  <rect x="20" y="196" width="44" height="58" rx="10" fill="#fbf8f4"/>
+  <rect x="26" y="204" width="32" height="26" rx="6" fill="#d6e7de"/>
+  <path d="M28 236h28" stroke="#6fae93" stroke-width="1.4" opacity="0.6"/>
+  <path d="M28 240h28" stroke="#6fae93" stroke-width="1.4" opacity="0.6"/>
+  <path d="M28 244h28" stroke="#6fae93" stroke-width="1.4" opacity="0.6"/>
+  <path d="M28 248h28" stroke="#6fae93" stroke-width="1.4" opacity="0.6"/>
+  <circle cx="42" cy="246" r="2.6" fill="#14706a"/>
+</svg>

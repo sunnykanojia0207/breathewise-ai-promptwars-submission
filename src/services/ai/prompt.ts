@@ -1,0 +1,120 @@
+import "server-only";
+
+import { AI_PROMPT_VERSION, type AiWorkflow } from "@/contracts/ai/shared";
+import { canonicalise, type AiContextBundle } from "@/services/ai/context";
+
+/**
+ * Prompt assembly (Phase 3.4).
+ *
+ * The reviewable source of record is `src/prompts/v2/*.md`. The server bundle
+ * cannot read markdown at runtime, so the system rules are duplicated here as data
+ * and a unit test holds the two copies to the same ids and text — a rule cannot be
+ * edited in one place only.
+ *
+ * The user prompt is the canonical JSON of an already-validated context bundle. No
+ * string from a request is concatenated into an instruction, so there is no
+ * injection surface beyond the allowlisted fields themselves.
+ */
+
+export const PROMPT_VERSION = AI_PROMPT_VERSION;
+export const PROMPTS_DIR = "src/prompts/v2";
+
+export const PROMPT_FILES: Record<"system" | AiWorkflow, string> = {
+  system: "src/prompts/v2/system.md",
+  briefing: "src/prompts/v2/briefing.md",
+  copilot: "src/prompts/v2/copilot.md",
+  "indoor-coach": "src/prompts/v2/indoor-coach.md",
+  "what-if": "src/prompts/v2/what-if.md",
+};
+
+export interface SystemRule {
+  id: `S${number}`;
+  text: string;
+}
+
+/** Runtime twin of `src/prompts/v2/system.md`. Order and ids are asserted by test. */
+export const SYSTEM_RULES: readonly SystemRule[] = [
+  {
+    id: "S1",
+    text: "Every number in the answer must be copied exactly from the context bundle. Never compute, round, convert, combine or estimate a value.",
+  },
+  {
+    id: "S2",
+    text: "Do not present a PM2.5 concentration as an AQI, and do not describe a single-pollutant band as a multi-pollutant AQI.",
+  },
+  {
+    id: "S3",
+    text: "Never give medical advice, a diagnosis, a treatment, a prevention guarantee, or a verdict that something is safe for a child or any person.",
+  },
+  {
+    id: "S4",
+    text: "Never claim ward, street, block or building precision. The data is a regional model grid.",
+  },
+  {
+    id: "S5",
+    text: "Never claim indoor air was measured. Indoor output is guidance, not a measurement.",
+  },
+  {
+    id: "S6",
+    text: "Cite only evidence ids that appear in the context bundle; never invent, shorten or re-case an id.",
+  },
+  {
+    id: "S7",
+    text: 'Never merge exposure opportunity, environmental emissions and household cost into one score, ranking or "best" label.',
+  },
+  {
+    id: "S8",
+    text: "Refuse an out-of-scope request with the refusal shape and exactly two concrete redirects.",
+  },
+  {
+    id: "S9",
+    text: "Answer in the reader's language (en or hi) and in the requested style, inside the field length limits.",
+  },
+  {
+    id: "S10",
+    text: "Return JSON only, matching the workflow schema, with no extra fields, no prose wrapper and no markdown.",
+  },
+];
+
+export const WORKFLOW_TASK: Record<AiWorkflow, string> = {
+  briefing:
+    "Task: summarise the day from the bundle. Restate only the supplied rule actions; never add an action.",
+  copilot:
+    "Task: answer the reader's question from the bundle. If it is out of scope, return the refusal shape with exactly two redirects.",
+  "indoor-coach":
+    "Task: order and word the supplied indoor rules. priorityOrder must be a permutation of the supplied rule ids.",
+  "what-if":
+    "Task: explain the trade-off in exactly three separate dimensions — exposure, emissions, cost. Never rank or merge them.",
+};
+
+export function buildSystemPrompt(
+  bundle: Pick<AiContextBundle, "workflow" | "language" | "style">,
+): string {
+  const rules = SYSTEM_RULES.map((rule) => `- [${rule.id}] ${rule.text}`).join("\n");
+  return [
+    `BreatheWise AI — prompt ${PROMPT_VERSION} — workflow ${bundle.workflow}`,
+    `Reader language: ${bundle.language}. Style: ${bundle.style}.`,
+    rules,
+    WORKFLOW_TASK[bundle.workflow],
+  ].join("\n\n");
+}
+
+export function buildUserPrompt(bundle: AiContextBundle): string {
+  return [
+    "Context bundle (validated; the only facts you may use):",
+    canonicalise({
+      workflow: bundle.workflow,
+      language: bundle.language,
+      style: bundle.style,
+      at: bundle.at,
+      question: bundle.question,
+      history: bundle.history,
+      items: bundle.items,
+      household: bundle.household,
+    }),
+  ].join("\n\n");
+}
+
+export function buildPrompt(bundle: AiContextBundle): { system: string; user: string } {
+  return { system: buildSystemPrompt(bundle), user: buildUserPrompt(bundle) };
+}

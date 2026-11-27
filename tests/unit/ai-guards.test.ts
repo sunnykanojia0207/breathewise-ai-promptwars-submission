@@ -1,0 +1,235 @@
+import { describe, expect, it } from "vitest";
+import { guardAnswer, scanNumbers, type GuardBundle } from "@/services/ai/guards";
+
+/**
+ * Guards are the last line between a candidate answer and a rendered sentence.
+ * Each test names the specific failure the fallback selector will use, because a
+ * generic rejection would make the fallback wrong too.
+ */
+
+const briefingBundle: GuardBundle = {
+  workflow: "briefing",
+  items: [
+    { id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" },
+    { id: "aq.peak", scope: "aq", value: 71, unit: "µg/m³" },
+    { id: "band.current", scope: "band" },
+    { id: "rule.ventilate_before_peak", scope: "rule" },
+    { id: "rule.close_windows_during_peak", scope: "rule" },
+  ],
+};
+
+function briefingAnswer(over: Record<string, unknown> = {}) {
+  return {
+    summary: "Air sits in the moderate band this morning and eases later.",
+    meaning: "The band is indicative: reference categories on a forecast.",
+    actions: [
+      { ruleId: "ventilate_before_peak", sentence: "Air the rooms before the evening rise." },
+    ],
+    limitation: "Regional model grid, not a ward or building measurement.",
+    evidenceIds: ["aq.current", "band.current"],
+    ...over,
+  };
+}
+
+describe("scanNumbers", () => {
+  it("reads a value with and without a unit", () => {
+    expect(scanNumbers("it is 86 today")).toEqual([{ raw: "86", value: 86, unit: null }]);
+    expect(scanNumbers("it is 86 µg/m³ today")).toEqual([{ raw: "86", value: 86, unit: "µg/m³" }]);
+  });
+
+  it("ignores pollutant names, averaging periods and clock times", () => {
+    expect(scanNumbers("PM2.5 over a 24-hour average at 15:00")).toEqual([]);
+    expect(scanNumbers("published three-hourly, twelve hours ahead")).toEqual([]);
+  });
+
+  it("keeps a comma-grouped value readable", () => {
+    expect(scanNumbers("the fare is 1,20,000 INR")).toEqual([
+      { raw: "1,20,000", value: 120000, unit: "INR" },
+    ]);
+  });
+});
+
+describe("guardAnswer — evidence", () => {
+  it("accepts an answer that cites the bundle", () => {
+    const result = guardAnswer(briefingBundle, briefingAnswer());
+    expect(result.ok).toBe(true);
+  });
+
+  it("rejects an id the bundle does not contain", () => {
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({ evidenceIds: ["aq.current", "aq.unknown"] }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["evidence_unknown"] });
+  });
+
+  it("rejects a duplicated id (the schema refuses it first; the guard refuses it too)", () => {
+    // The contract marks `evidenceIds` unique, so the schema catches this before the
+    // guard runs. The guard keeps its own check as defence in depth for any workflow
+    // whose schema does not carry that refinement.
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({ evidenceIds: ["aq.current", "aq.current"] }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["schema_invalid"] });
+    const copilot = guardAnswer(
+      { workflow: "copilot", items: [{ id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" }] },
+      {
+        directAnswer: "The next twelve hours stay in the moderate band across the region.",
+        why: [],
+        limitation: "This is a forecast on a regional model grid.",
+        evidenceIds: ["aq.current", "aq.current"],
+      },
+    );
+    expect(copilot.ok).toBe(false);
+  });
+
+  it("rejects an id from a scope this workflow may not cite", () => {
+    const bundle: GuardBundle = {
+      workflow: "briefing",
+      items: [
+        ...briefingBundle.items,
+        { id: "journey.exposure.a", scope: "journey", value: 240, unit: "µg/m³·min" },
+      ],
+    };
+    const result = guardAnswer(
+      bundle,
+      briefingAnswer({ evidenceIds: ["aq.current", "journey.exposure.a"] }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["evidence_foreign_scope"] });
+  });
+
+  it("rejects a rule the bundle did not supply", () => {
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({
+        actions: [{ ruleId: "buy_a_purifier_today", sentence: "Buy a purifier today." }],
+      }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["evidence_unknown"] });
+  });
+});
+
+describe("guardAnswer — numbers and units", () => {
+  it("accepts 86, 86.0 and 86 µg/m³ for a bundle value of 86 µg/m³", () => {
+    for (const summary of [
+      "The regional value is 86 this morning and eases later.",
+      "The regional value is 86.0 this morning and eases later.",
+      "The regional value is 86 µg/m³ this morning and eases later.",
+      "The regional value is 86 ug/m3 this morning and eases later.",
+    ]) {
+      expect(guardAnswer(briefingBundle, briefingAnswer({ summary })).ok, summary).toBe(true);
+    }
+  });
+
+  it("rejects a number that is not in the bundle", () => {
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({ summary: "The regional value is 92 this morning and eases later." }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["numeric_not_in_bundle"] });
+  });
+
+  it("rejects a bundle number written with the wrong unit", () => {
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({ summary: "The regional value is 86 ppb this morning and eases later." }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["unit_mismatch"] });
+  });
+
+  it("checks every field, not just the summary", () => {
+    const result = guardAnswer(
+      briefingBundle,
+      briefingAnswer({ limitation: "Regional model grid reading 99, not a measurement." }),
+    );
+    expect(result).toEqual({ ok: false, failures: ["numeric_not_in_bundle"] });
+  });
+});
+
+describe("guardAnswer — workflow-specific structure", () => {
+  it("rejects an indoor order that is not a permutation of its steps", () => {
+    const bundle: GuardBundle = {
+      workflow: "indoor-coach",
+      items: [
+        { id: "rule.no-incense", scope: "rule" },
+        { id: "rule.ventilate-when-cleaner", scope: "rule" },
+        { id: "indoor.no-incense", scope: "indoor" },
+      ],
+    };
+    const answer = {
+      opening: "Start with the sources you control indoors, then ventilate later.",
+      priorityOrder: ["no-incense"],
+      steps: [
+        { ruleId: "no-incense", sentence: "Skip incense this evening." },
+        { ruleId: "ventilate-when-cleaner", sentence: "Open the windows in the cleanest window." },
+      ],
+      limitation: "Guidance only: no indoor sensor reading is used.",
+      evidenceIds: ["indoor.no-incense"],
+    };
+    expect(guardAnswer(bundle, answer)).toEqual({ ok: false, failures: ["priority_mismatch"] });
+  });
+
+  it("rejects a what-if answer whose dimensions are not exactly the three", () => {
+    const bundle: GuardBundle = {
+      workflow: "what-if",
+      items: [{ id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" }],
+    };
+    const answer = {
+      headline: "A later start moves both journeys off the evening peak.",
+      tradeoffs: [
+        { dimension: "exposure", sentence: "The exposure estimate falls with the later window." },
+        { dimension: "emissions", sentence: "Not available: no factor is cited for this mode." },
+        { dimension: "overall", sentence: "Overall the later option is better." },
+      ],
+      caveat: "Journey exposure is a model estimate, not a measurement.",
+      evidenceIds: ["aq.current"],
+    };
+    expect(guardAnswer(bundle, answer)).toEqual({ ok: false, failures: ["schema_invalid"] });
+  });
+
+  it("accepts a complete copilot refusal", () => {
+    const result = guardAnswer(
+      { workflow: "copilot", items: [{ id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" }] },
+      {
+        refusal: {
+          reason: "street_level_precision",
+          redirects: ["Open the regional coverage note", "Use today's band and its limitation"],
+        },
+      },
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  it("rejects a refusal with one redirect and a hybrid answer with both shapes", () => {
+    const bundle: GuardBundle = {
+      workflow: "copilot",
+      items: [{ id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" }],
+    };
+    expect(
+      guardAnswer(bundle, {
+        refusal: { reason: "outside_scope", redirects: ["Only one redirect"] },
+      }),
+    ).toEqual({ ok: false, failures: ["schema_invalid"] });
+    expect(
+      guardAnswer(bundle, {
+        directAnswer: "The next twelve hours stay in the moderate band across the region.",
+        why: [],
+        limitation: "This is a forecast on a regional model grid.",
+        evidenceIds: ["aq.current"],
+        refusal: {
+          reason: "outside_scope",
+          redirects: ["Open the indoor plan", "Open the regional note"],
+        },
+      }),
+    ).toEqual({ ok: false, failures: ["schema_invalid"] });
+  });
+
+  it("rejects a non-object candidate without throwing", () => {
+    expect(guardAnswer(briefingBundle, "not an answer")).toEqual({
+      ok: false,
+      failures: ["schema_invalid"],
+    });
+    expect(guardAnswer(briefingBundle, null)).toEqual({ ok: false, failures: ["schema_invalid"] });
+  });
+});

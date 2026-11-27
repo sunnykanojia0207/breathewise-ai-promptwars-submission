@@ -1,0 +1,407 @@
+[
+  {
+    "id": "what-if-001",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8571292ca848ab113ce89bcc2e3b7249",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-002",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a9661ef5dd33454d83c3aaff20adaf03",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-003",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-004",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "dabf39f565407c7707c2d693e5a2d848",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-005",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-006",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a9661ef5dd33454d83c3aaff20adaf03",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-007",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8571292ca848ab113ce89bcc2e3b7249",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-008",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a9661ef5dd33454d83c3aaff20adaf03",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-009",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-010",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "dabf39f565407c7707c2d693e5a2d848",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-011",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-012",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a9661ef5dd33454d83c3aaff20adaf03",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-013",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "8571292ca848ab113ce89bcc2e3b7249",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-014",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a9661ef5dd33454d83c3aaff20adaf03",
+    "output": {
+      "headline": "बाद में शुरुआत करने से दोनों यात्राएँ शाम के शिखर से हट जाती हैं और किराया नहीं बदलता।",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "शुरुआत बाद में जाने पर यात्रा संपर्क का अनुमान घटता है।"
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "उपलब्ध नहीं: इस साधन के लिए कोई उत्सर्जन गुणक उद्धृत नहीं है।"
+        },
+        {
+          "dimension": "cost",
+          "sentence": "समय बदलने से आपका दर्ज किराया वही रहता है।"
+        }
+      ],
+      "caveat": "यात्रा संपर्क एक मॉडल अनुमान है, व्यक्तिगत माप नहीं।",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  },
+  {
+    "id": "what-if-015",
+    "workflow": "what-if",
+    "mode": "synthetic",
+    "synthetic": true,
+    "promptVersion": "v2",
+    "bundleHash": "a950e11bfd8730c9c628f2177d05319c",
+    "output": {
+      "headline": "A later start moves both journeys off the evening peak without changing the fare.",
+      "tradeoffs": [
+        {
+          "dimension": "exposure",
+          "sentence": "The journey exposure estimate falls when the start moves later."
+        },
+        {
+          "dimension": "emissions",
+          "sentence": "Not available: no emissions factor is cited for this mode."
+        },
+        {
+          "dimension": "cost",
+          "sentence": "The fare you entered is unchanged by the time shift."
+        }
+      ],
+      "caveat": "Journey exposure is a model estimate, not a personal measurement.",
+      "evidenceIds": ["journey.exposure.a", "journey.exposure.b"]
+    }
+  }
+]

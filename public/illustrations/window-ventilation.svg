@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none" role="img" aria-labelledby="title desc">
+  <title>Open window ventilation</title>
+  <desc>An open window with curtains lifted by a breeze and airflow arrows.</desc>
+  <rect x="0" y="0" width="260" height="200" fill="#fbf8f4"/>
+  <rect x="54" y="26" width="152" height="132" rx="4" fill="#a9cdba" opacity="0.45"/>
+  <rect x="62" y="34" width="136" height="116" rx="2" fill="#f4f3ed"/>
+  <path d="M62 92h136" stroke="#6fae93" stroke-width="2" opacity="0.7"/>
+  <path d="M198 34l30 10v96l-30 10Z" fill="#a9cdba" opacity="0.55"/>
+  <path d="M198 34l30 10v96l-30 10" stroke="#6fae93" stroke-width="1.4" opacity="0.6"/>
+  <path d="M34 26h22q-8 26 0 52t-6 56H34Z" fill="#6fae93" opacity="0.32"/>
+  <path d="M48 26q-6 30 2 56t-2 52" stroke="#1b5c48" stroke-width="1" opacity="0.2"/>
+  <path d="M226 26h-22q8 26 0 52t6 56h22Z" fill="#6fae93" opacity="0.26"/>
+  <path d="M212 26q6 30-2 56t2 52" stroke="#1b5c48" stroke-width="1" opacity="0.18"/>
+  <rect x="48" y="158" width="164" height="6" rx="2" fill="#c8a17a" opacity="0.9"/>
+  <path d="M214 64c22 2 30 8 34 14" stroke="#14706a" stroke-width="1.8" opacity="0.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+  <path d="M242 72l7 6-9 3" fill="none" stroke="#14706a" stroke-width="1.8" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 96c22 2 30 8 34 14" stroke="#14706a" stroke-width="1.8" opacity="0.4" stroke-linecap="round" stroke-dasharray="1 6"/>
+  <path d="M242 104l7 6-9 3" fill="none" stroke="#14706a" stroke-width="1.8" opacity="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
