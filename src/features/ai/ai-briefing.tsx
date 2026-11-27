@@ -163,8 +163,14 @@ export function AiBriefing({ view, factsId }: { view: CurrentTodayView; factsId:
             ) : phase === "deterministic" ? (
               // Stated only while the deterministic text is the final answer: in the
               // loading and failure states it would describe a request that was made.
+              // Two honest reasons, because they are not the same fact: the build may
+              // have no model configured, or the reader may simply have AI narration
+              // switched off. Saying "not configured" in the second case would be a
+              // false statement about the deployment.
               <p className="t-caption text-[var(--text-muted)]" data-testid="briefing-provenance">
-                {t("today.briefing.aiNotConfigured")}
+                {configured
+                  ? t("today.briefing.aiOffByPreference")
+                  : t("today.briefing.aiNotConfigured")}
               </p>
             ) : null}
           </div>

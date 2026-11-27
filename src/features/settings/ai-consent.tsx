@@ -91,9 +91,15 @@ export function AiConsent() {
 
       <p
         data-testid="settings-ai-disabled-note"
-        className="t-sm max-w-[70ch] rounded-[var(--radius-sm)] border border-[var(--amber-100)] bg-[var(--surface-caution)] px-3 py-2 text-[var(--amber-700)]"
+        className={
+          configured
+            ? "t-sm max-w-[70ch] rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-secondary)]"
+            : "t-sm max-w-[70ch] rounded-[var(--radius-sm)] border border-[var(--amber-100)] bg-[var(--surface-caution)] px-3 py-2 text-[var(--amber-700)]"
+        }
       >
-        {t("settings.ai.statusDisabledExplain")}
+        {configured
+          ? t("settings.ai.statusEnabledExplain")
+          : t("settings.ai.statusDisabledExplain")}
       </p>
 
       <div className="grid gap-4 lg:grid-cols-2">
