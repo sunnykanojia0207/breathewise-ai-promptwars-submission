@@ -1,6 +1,10 @@
 import "server-only";
 
 import { AI_PROMPT_VERSION, type AiWorkflow } from "@/contracts/ai/shared";
+import { briefingAnswerJsonSchema } from "@/contracts/ai/briefing";
+import { copilotResponseJsonSchema } from "@/contracts/ai/copilot";
+import { indoorCoachAnswerJsonSchema } from "@/contracts/ai/indoor-coach";
+import { whatIfAnswerJsonSchema } from "@/contracts/ai/what-if";
 import { canonicalise, type AiContextBundle } from "@/services/ai/context";
 
 /**
@@ -115,6 +119,39 @@ export function buildUserPrompt(bundle: AiContextBundle): string {
   ].join("\n\n");
 }
 
-export function buildPrompt(bundle: AiContextBundle): { system: string; user: string } {
-  return { system: buildSystemPrompt(bundle), user: buildUserPrompt(bundle) };
+/**
+ * The JSON-Schema mirror the model is constrained to, per workflow (OD-3.5).
+ *
+ * These mirrors already existed for the structural harness and the parity tests, but
+ * the generation call only sent `responseMimeType: "application/json"` — a mime type
+ * without a shape. Gemini then returns *some* JSON, and a strict Zod `.strict()`
+ * parse rejects extra keys, so a fresh model that invents a field fails the whole
+ * answer. Passing the mirror is how Gemini's documented structured output works:
+ * the response is constrained to the schema before it reaches our parser.
+ *
+ * One source of truth: the mirror is the same object the parity test holds against
+ * the Zod contract, so the schema sent to the model cannot drift from the schema
+ * that validates the answer.
+ */
+export const WORKFLOW_JSON_SCHEMA: Record<AiWorkflow, object> = {
+  briefing: briefingAnswerJsonSchema,
+  copilot: copilotResponseJsonSchema,
+  "indoor-coach": indoorCoachAnswerJsonSchema,
+  "what-if": whatIfAnswerJsonSchema,
+};
+
+export function responseSchemaFor(workflow: AiWorkflow): object {
+  return WORKFLOW_JSON_SCHEMA[workflow];
+}
+
+export function buildPrompt(bundle: AiContextBundle): {
+  system: string;
+  user: string;
+  jsonSchema: object;
+} {
+  return {
+    system: buildSystemPrompt(bundle),
+    user: buildUserPrompt(bundle),
+    jsonSchema: responseSchemaFor(bundle.workflow),
+  };
 }

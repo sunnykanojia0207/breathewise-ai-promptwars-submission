@@ -89,7 +89,7 @@ export interface GenerationOutcome {
  * future refactor cannot quietly start a request.
  */
 export async function requestGeneration(
-  prompt: { system: string; user: string },
+  prompt: { system: string; user: string; jsonSchema?: object },
   now: () => number = () => Date.now(),
 ): Promise<GenerationOutcome> {
   const started = now();
@@ -109,7 +109,14 @@ export async function requestGeneration(
       state.client.models.generateContent({
         model: state.model,
         contents: prompt.user,
-        config: { systemInstruction: prompt.system, responseMimeType: "application/json" },
+        config: {
+          systemInstruction: prompt.system,
+          responseMimeType: "application/json",
+          // Constrains the model's JSON to the same schema the answer is validated
+          // against. Without it the mime type alone guarantees JSON syntax but no
+          // shape, and a strict parse rejects the answer (AI_INVALID_OUTPUT).
+          ...(prompt.jsonSchema === undefined ? {} : { responseJsonSchema: prompt.jsonSchema }),
+        },
       }),
       timeout,
     ]);

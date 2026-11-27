@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AI_WORKFLOWS } from "@/contracts/ai/shared";
+import { briefingAnswerJsonSchema } from "@/contracts/ai/briefing";
+import { copilotResponseJsonSchema } from "@/contracts/ai/copilot";
+import { indoorCoachAnswerJsonSchema } from "@/contracts/ai/indoor-coach";
+import { whatIfAnswerJsonSchema } from "@/contracts/ai/what-if";
 import {
   PROMPTS_DIR,
   PROMPT_FILES,
@@ -10,6 +14,7 @@ import {
   buildPrompt,
   buildSystemPrompt,
   buildUserPrompt,
+  responseSchemaFor,
 } from "@/services/ai/prompt";
 import { buildAiContext } from "@/services/ai/context";
 
@@ -125,8 +130,25 @@ describe("prompt assembly", () => {
     expect(again).toBe(user);
   });
 
-  it("returns both halves", () => {
+  it("returns both halves, plus the schema the answer is validated against", () => {
     const prompt = buildPrompt(bundle());
-    expect(Object.keys(prompt).sort()).toEqual(["system", "user"]);
+    expect(Object.keys(prompt).sort()).toEqual(["jsonSchema", "system", "user"]);
+  });
+
+  it("hands the model the same JSON schema the contract validates", () => {
+    // The mirror the model is constrained to must be the mirror the parity test
+    // holds against Zod; otherwise a drifting schema rejects every answer.
+    expect(responseSchemaFor("briefing")).toBe(briefingAnswerJsonSchema);
+    expect(responseSchemaFor("copilot")).toBe(copilotResponseJsonSchema);
+    expect(responseSchemaFor("indoor-coach")).toBe(indoorCoachAnswerJsonSchema);
+    expect(responseSchemaFor("what-if")).toBe(whatIfAnswerJsonSchema);
+  });
+
+  it("every workflow schema is a closed object, so a model cannot add a field", () => {
+    for (const workflow of AI_WORKFLOWS) {
+      const serialised = JSON.stringify(responseSchemaFor(workflow));
+      expect(serialised).toContain("additionalProperties");
+      expect(serialised).toContain("required");
+    }
   });
 });

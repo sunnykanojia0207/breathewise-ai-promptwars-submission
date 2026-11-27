@@ -94,7 +94,16 @@ describe("Gemini transport for gemini-3.5-flash-lite", () => {
     const answer = await state.client.models.generateContent({
       model: state.model,
       contents: JSON.stringify({ workflow: "briefing" }),
-      config: { systemInstruction: "You narrate facts.", responseMimeType: "application/json" },
+      config: {
+        systemInstruction: "You narrate facts.",
+        responseMimeType: "application/json",
+        responseJsonSchema: {
+          type: "object",
+          additionalProperties: false,
+          required: ["headline"],
+          properties: { headline: { type: "string", minLength: 20 } },
+        },
+      },
     });
 
     expect(captured).toHaveLength(1);
@@ -113,11 +122,13 @@ describe("Gemini transport for gemini-3.5-flash-lite", () => {
   it("sends only parameters gemini-3.5-flash-lite supports", async () => {
     const body = captured[0]!.body ?? {};
     const serialised = JSON.stringify(body);
+    const generation = (body["generationConfig"] ?? {}) as Record<string, unknown>;
 
     expect(body["systemInstruction"]).toBeDefined();
-    expect((body["generationConfig"] as Record<string, unknown>)["responseMimeType"]).toBe(
-      "application/json",
-    );
+    expect(generation["responseMimeType"]).toBe("application/json");
+    // The documented structured-output pair: a mime type *and* a schema.
+    expect(serialised).toContain("responseJsonSchema");
+    expect(serialised).toContain("additionalProperties");
     // 3.5 Flash-Lite ignores custom sampling values and throws on penalties.
     for (const banned of [
       "temperature",
