@@ -27,6 +27,11 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // The suite asserts fixed demo values, so it must run against the fixture
+    // provider: a live Open-Meteo response would change the numbers under test and
+    // make the suite depend on the network. The provider's own unit suite stubs
+    // `fetch` instead (tests/unit/open-meteo.test.ts).
+    env: { AIR_QUALITY_PROVIDER: "demo" },
   },
   projects: [
     {

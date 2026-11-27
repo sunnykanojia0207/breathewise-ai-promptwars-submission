@@ -41,6 +41,7 @@ const LIMITATION_KEY: Record<LimitationCode, MessageKey> = {
   forecast_uncertainty: "limitation.forecast_uncertainty",
   sample_not_current: "limitation.sample_not_current",
   cpcb_24h_reference_3h_forecast: "limitation.cpcb_24h_reference_3h_forecast",
+  cpcb_24h_reference_hourly_model: "limitation.cpcb_24h_reference_hourly_model",
 };
 
 /**

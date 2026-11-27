@@ -27,6 +27,15 @@ const NEUTRAL: Record<string, string> = {
   "topbar.languageEnglish": "the English endonym is the same word in both locales",
   "topbar.languageHindi": "the Hindi endonym is the same word in both locales",
   "community.coverage.modelRunValue": "a machine identifier shown verbatim",
+  // Chemical notation and index names are not translated: a formula has one form.
+  "live.pollutant.pm2_5": "chemical notation: PM2.5",
+  "live.pollutant.pm10": "chemical notation: PM10",
+  "live.pollutant.carbon_monoxide": "chemical notation: CO",
+  "live.pollutant.nitrogen_dioxide": "chemical notation: NO2",
+  "live.pollutant.sulphur_dioxide": "chemical notation: SO2",
+  "live.pollutant.ozone": "chemical notation: O3",
+  "live.index.us_aqi": "a provider index keeps its proper name in both locales",
+  "live.index.european_aqi": "a provider index keeps its proper name in both locales",
 };
 
 const PLACEHOLDER = /\{(\w+)\}/g;
@@ -53,7 +62,7 @@ describe("key sets", () => {
 });
 
 describe("deliberately neutral values", () => {
-  it("lists exactly the approved six, and each is genuinely identical", () => {
+  it("lists exactly the approved neutral values, and each is genuinely identical", () => {
     const identical = Object.keys(en)
       .filter((key) => en[key] === hi[key])
       .sort();

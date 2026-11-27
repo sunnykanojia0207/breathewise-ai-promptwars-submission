@@ -207,14 +207,32 @@ describe("provider selection", () => {
     );
   });
 
-  it("rejects a provider that has no enabled implementation", () => {
+  it("rejects an id that has no enabled implementation", () => {
+    // The env enum is the first gate; this is the registry's own guard, reached
+    // only if an id without an adapter were ever allowed through.
     expect(() =>
-      resolveAirQualityProvider({ env: { ...env, AIR_QUALITY_PROVIDER: "open-meteo" } }),
+      resolveAirQualityProvider({
+        env: { ...env, AIR_QUALITY_PROVIDER: "openaq" as typeof env.AIR_QUALITY_PROVIDER },
+      }),
     ).toThrow(ProviderSelectionError);
   });
 
-  it("only serves providers with no network access in this build", () => {
-    expect(resolveAirQualityProvider({ env }).networkAccess).toBe(false);
+  it("selects the live adapter only when it is configured, and keeps the demo path offline", () => {
+    const demo = resolveAirQualityProvider({ env: { ...env, AIR_QUALITY_PROVIDER: "demo" } });
+    expect(demo.networkAccess).toBe(false);
+    expect(demo.id).toBe("fixture-demo");
+
+    const live = resolveAirQualityProvider({ env: { ...env, AIR_QUALITY_PROVIDER: "open-meteo" } });
+    expect(live.networkAccess).toBe(true);
+    expect(live.id).toBe("open-meteo");
+    expect(live.clockMode).toBe("real");
+
+    // A development scenario always resolves to the fixture, never to the network.
+    const scenario = resolveAirQualityProvider({
+      env: { ...env, AIR_QUALITY_PROVIDER: "open-meteo" },
+      scenario: "stale",
+    });
+    expect(scenario.networkAccess).toBe(false);
     expect(resolveAirQualityProvider({ env, scenario: "unavailable" }).networkAccess).toBe(false);
   });
 });

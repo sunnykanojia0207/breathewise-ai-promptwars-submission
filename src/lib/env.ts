@@ -7,7 +7,8 @@ import { z } from "zod";
  * Rules encoded here, not just documented:
  *  - nothing is `NEXT_PUBLIC_*` except the version string, so no key can leak to the client;
  *  - no coordinate, address or child detail is configurable;
- *  - a live air-quality provider is rejected until O-4 approval exists;
+ *  - the air-quality provider is a closed enum, so no unapproved adapter can be
+ *    selected by an environment variable;
  *  - an AI-enabled deploy must carry a model id from the allowlist (ADR-010).
  */
 
@@ -30,7 +31,12 @@ export const envSchema = z.object({
     .regex(/^\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$/i, "must be a semver string")
     .default("0.1.0"),
 
-  AIR_QUALITY_PROVIDER: z.enum(PROVIDERS).default("demo"),
+  /**
+   * `open-meteo` is the live model provider (owner-approved for this build).
+   * `demo` forces the synthetic fixture and is used by the development scenario
+   * hooks and by any environment that must not make a network call.
+   */
+  AIR_QUALITY_PROVIDER: z.enum(PROVIDERS).default("open-meteo"),
   DEMO_AREA: z
     .string()
     .regex(/^[a-z][a-z0-9-]{1,30}$/, "must be a coarse area slug, never a coordinate")
@@ -45,12 +51,16 @@ export const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-/** Provider mode is rejected, not silently downgraded, so no request is ever "accidentally live". */
+/**
+ * Provider selection is a closed set: `demo` and `open-meteo` both have an
+ * implementation, and anything else fails Zod before this runs. Kept as a named
+ * check so a future provider cannot be added by an environment variable alone.
+ */
 export function assertProviderIsSafe(env: Env): void {
-  if (env.AIR_QUALITY_PROVIDER !== "demo") {
+  if (!PROVIDERS.includes(env.AIR_QUALITY_PROVIDER)) {
     throw new Error(
-      `AIR_QUALITY_PROVIDER="${env.AIR_QUALITY_PROVIDER}" is not enabled in this build: ` +
-        "live provider calls are unapproved (decision O-4). Use AIR_QUALITY_PROVIDER=demo.",
+      `AIR_QUALITY_PROVIDER="${env.AIR_QUALITY_PROVIDER}" has no enabled implementation. ` +
+        `Use one of: ${PROVIDERS.join(", ")}.`,
     );
   }
 }

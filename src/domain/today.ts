@@ -11,7 +11,14 @@ import {
   type FreshnessAssessment,
   type FreshnessState,
 } from "@/domain/freshness";
-import type { AbsenceReason, AbsentEvidence, PresentEvidence } from "@/domain/evidence";
+import {
+  isDemoMode,
+  type AbsenceReason,
+  type AbsentEvidence,
+  type DataMode,
+  type DemoProvenance,
+  type PresentEvidence,
+} from "@/domain/evidence";
 import { describeTrend, type TrendDirection } from "@/domain/forecast";
 import { derivePlan, findCleanestWindow, findPeakWindow, type PlanItem } from "@/domain/plan";
 
@@ -42,7 +49,8 @@ export interface TodayObservationInput {
   fixtureId: string;
   area: Fixture["area"];
   source: Fixture["source"];
-  basis: Fixture["basis"];
+  /** `live` = a provider response, never a fixture. */
+  basis: Fixture["basis"] | "live";
   kind: Fixture["kind"];
   interval: Fixture["interval"];
   confidence: Fixture["confidence"];
@@ -54,6 +62,54 @@ export interface TodayObservationInput {
   generatedAt: string;
   forecast: readonly { at: string; value: number }[];
   limitationCodes: readonly LimitationCode[];
+  /** Live-only additions; absent for the fixture path. */
+  location?: {
+    areaId: string;
+    latitude: number;
+    longitude: number;
+    timezone: string;
+    resolution: string;
+  };
+  pollutants?: readonly { code: string; value: number | null; unit: string; interval: string }[];
+  indices?: readonly {
+    code: string;
+    value: number | null;
+    unit: string;
+    standard: string;
+    authority: string;
+  }[];
+  forecastByPollutant?: Partial<Record<string, readonly { at: string; value: number }[]>>;
+  origin?: "live" | "cached";
+  cacheAgeMs?: number;
+}
+
+/**
+ * The live block the Today screen renders beside the PM2.5 hero.
+ *
+ * Every field here is provider-supplied and stays labelled as such: concentrations
+ * with their own units, the provider's two indices with their own standards, the
+ * coordinates the model answered for, and the attribution the licence requires.
+ */
+export interface TodayLiveExtras {
+  location: {
+    areaId: string;
+    latitude: number;
+    longitude: number;
+    timezone: string;
+    resolution: string;
+  };
+  pollutants: readonly { code: string; value: number | null; unit: string; interval: string }[];
+  indices: readonly {
+    code: string;
+    value: number | null;
+    unit: string;
+    standard: string;
+    authority: string;
+  }[];
+  pm10Forecast: readonly { at: string; value: number }[];
+  attribution: { label: string; url: string; termsUrl: string };
+  origin: "live" | "cached";
+  cacheAgeMs: number | null;
 }
 
 export interface TodayBriefing {
@@ -67,8 +123,13 @@ export interface TodayBriefing {
 
 interface TodayIdentity {
   fixtureId: string;
-  isDemo: true;
-  demoProvenance: "synthetic" | "recorded";
+  /** True only for the two demo modes; drives the sample-data badge everywhere. */
+  isDemo: boolean;
+  demoProvenance: DemoProvenance | null;
+  /** `live` | `cached` | `demo` | `demo_fallback` — never inferred by a component. */
+  dataMode: DataMode;
+  /** Provider block for live/cached data; `null` for demo data. */
+  live: TodayLiveExtras | null;
   generatedAt: string;
   observedAt: string;
   area: Fixture["area"];
@@ -98,7 +159,7 @@ export interface CurrentTodayView extends TodayIdentity {
     points: { at: string; value: number }[];
     unit: string;
     interval: Fixture["interval"];
-    isDemo: true;
+    isDemo: boolean;
   };
   plan: PlanItem[];
   planPeriods: ("morning" | "afternoon" | "evening")[];
@@ -143,8 +204,30 @@ export function buildTodayView(input: {
   observation: TodayObservationInput;
   freshness: FreshnessAssessment;
   clock: TodayClock;
+  /** Defaults to `demo` so every existing fixture caller keeps its meaning. */
+  dataMode?: DataMode;
 }): TodayView {
   const { observation: fixture, freshness, clock } = input;
+  const dataMode: DataMode = input.dataMode ?? (fixture.basis === "live" ? "live" : "demo");
+  const isDemo = isDemoMode(dataMode);
+
+  // Provider block, built once from the observation and never from the view.
+  const live: TodayLiveExtras | null =
+    fixture.basis === "live" && fixture.location && fixture.pollutants && fixture.indices
+      ? {
+          location: fixture.location,
+          pollutants: fixture.pollutants,
+          indices: fixture.indices,
+          pm10Forecast: fixture.forecastByPollutant?.pm10 ?? [],
+          attribution: {
+            label: fixture.source.label,
+            url: fixture.source.attributionUrl,
+            termsUrl: "https://open-meteo.com/en/terms",
+          },
+          origin: fixture.origin ?? "live",
+          cacheAgeMs: fixture.cacheAgeMs ?? null,
+        }
+      : null;
 
   const presentMeta = {
     sourceId: fixture.source.id,
@@ -154,16 +237,18 @@ export function buildTodayView(input: {
     resolution: fixture.area.resolution,
     interval: fixture.interval,
     confidence: fixture.confidence,
-    isDemo: true as const,
-    demoProvenance: fixture.basis,
+    isDemo,
+    demoProvenance: fixture.basis === "live" ? null : fixture.basis,
     limitations: [],
     limitationCodes: fixture.limitationCodes,
   };
 
   const identity: TodayIdentity = {
     fixtureId: fixture.fixtureId,
-    isDemo: true,
-    demoProvenance: fixture.basis,
+    isDemo,
+    demoProvenance: fixture.basis === "live" ? null : fixture.basis,
+    dataMode,
+    live,
     generatedAt: fixture.generatedAt,
     observedAt: fixture.observedAt,
     area: fixture.area,
@@ -219,7 +304,7 @@ export function buildTodayView(input: {
       points: fixture.forecast.map((point) => ({ at: point.at, value: point.value })),
       unit: fixture.unit,
       interval: fixture.interval,
-      isDemo: true,
+      isDemo,
     },
     plan,
     planPeriods: plan.map((item) => item.period),

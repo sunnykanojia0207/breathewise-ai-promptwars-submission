@@ -673,12 +673,39 @@ mode's fare.
 | O-4 | One live Open-Meteo request | **Not approved** — fixtures + mocked providers only; "regional model grid", no km figure |
 | O-5 | Git                         | **Local init approved** if absent; no commit, remote, push or deploy                     |
 
-Remaining owner-gated items: the Open-Meteo commercial/promotional-licence question (blocks any live use),
-the dependency list for the AI phase (`@google/genai`), and the **24 h expiry** introduced by ADR-025.
+Remaining owner-gated items: the Open-Meteo commercial/promotional-licence question (blocks any live use
+as of this 2026-11-24 record — see the 2026-11-27 superseding note below, which allows the implementation but
+not commercial use), the dependency list for the AI phase (`@google/genai`), and the **24 h expiry**
+introduced by ADR-025.
 
 Phase 2.3 required no new owner gate; ADR-026 is a design record of decisions the documents already bounded.
 Phase 2.4 required no new owner gate either; ADR-027 reconciles the 12 h retention with the Phase 0 draft and
 records the plan-identity decision. Owner review of that reconciliation is requested, not assumed.
+
+### Superseding note — O-4, dated 2026-11-27
+
+**History is kept, not rewritten.** The O-4 row and the sentence above are the record of the 2026-11-24
+position: at that point a live Open-Meteo request was declined and every phase read fixtures and mocked
+providers only. That is what those decisions say and they remain the correct description of the earlier
+builds.
+
+**What changed.** The owner subsequently approved implementing the Open-Meteo Air Quality API for the
+submission build. It is now the default provider (`src/services/air-quality/open-meteo/`,
+`AIR_QUALITY_PROVIDER=open-meteo`), with a closed coordinate list, Zod validation of the real payload, an
+8 s timeout, a 30-minute per-area cache and a labelled synthetic fallback.
+
+**Two approvals, only one given.** Implementation approval is not licensing approval, and neither of them
+is accuracy validation:
+
+| Question                                                    | State as of 2026-11-27                                                                                                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Implementing a live Open-Meteo request in this build        | **Approved** by the owner for the submission build                                                                                                                       |
+| Commercial or promotional use of Open-Meteo                 | **Not approved — outstanding.** The free API is CC BY 4.0 for non-commercial use with attribution; commercial use needs a separate licensing review or a commercial plan |
+| Validating provider values against CPCB monitoring stations | **Not done.** No accuracy claim is made; values are labelled model-based, never station measurements                                                                     |
+| Enabling Gemini / model inference                           | **Not approved.** `AI_ENABLED=false`; no model is called at runtime                                                                                                      |
+
+The Open-Meteo limitations that O-4 was protecting — coarse grid, "regional model grid", no kilometre
+figure, no station attribution — still hold in the shipped provider and are asserted by tests.
 
 **Owner acceptances confirmed during Phase 3.1-a (2026-11-24).** ADR-023 (hand-drawn SVG chart, Recharts not
 installed) is **accepted**, and the three ADR-026 departures — `sensitiveMember` in place of

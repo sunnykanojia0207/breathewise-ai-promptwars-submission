@@ -28,6 +28,25 @@ export type AbsenceReason =
 /** `recorded` = captured provider response; `synthetic` = illustrative demo data (ADR-021). */
 export type DemoProvenance = "recorded" | "synthetic";
 
+/**
+ * How a value came to be, for surfaces that must say so out loud.
+ *
+ *   `live`          — fetched from the provider for this request;
+ *   `cached`        — fetched earlier, served from the bounded server cache;
+ *   `demo`          — the synthetic fixture by configuration;
+ *   `demo_fallback` — the synthetic fixture, because the live provider failed.
+ *
+ * `demo` and `demo_fallback` are both demo data and must be badged as such; they
+ * are kept distinct because "this build shows samples" and "the provider is down"
+ * are different facts for the reader.
+ */
+export type DataMode = "live" | "cached" | "demo" | "demo_fallback";
+
+/** True for the two modes that must carry a sample-data badge. */
+export function isDemoMode(mode: DataMode): boolean {
+  return mode === "demo" || mode === "demo_fallback";
+}
+
 export type Confidence = "high" | "medium" | "low";
 
 /** Windowing of the observation, e.g. `1 h mean`. Never inferred by the UI. */

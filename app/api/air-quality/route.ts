@@ -3,10 +3,15 @@ import { z } from "zod";
 import { getEnv } from "@/lib/env";
 import { getTodayResult, SnapshotUnavailableError } from "@/services/today";
 import {
+  BAND_AVERAGING_DISCLOSURE,
+  BAND_AVERAGING_DISCLOSURE_LIVE,
   BAND_AVERAGING_LIMITATION,
+  BAND_AVERAGING_LIMITATION_LIVE,
   CONCENTRATION_BAND_BASIS,
   FORECAST_AVERAGING,
+  OPEN_METEO_ATTRIBUTION,
   PM25_REFERENCE_AVERAGING,
+  PROVIDER_INDEX_DISCLOSURE,
 } from "@/contracts/air-quality";
 import { classifyConcentration } from "@/domain/air-quality";
 import { DATA_SCENARIOS, type DataScenario } from "@/services/air-quality/scenarios";
@@ -116,17 +121,37 @@ export async function GET(request: Request) {
   const baseMeta = {
     generatedAt: view.generatedAt,
     dataKind: view.demoProvenance === "synthetic" ? "modelled" : (observation?.kind ?? "modelled"),
-    isDemo: true,
+    isDemo: view.isDemo,
     demoProvenance: view.demoProvenance,
+    /**
+     * How this response came to be. `live` and `cached` are provider responses;
+     * `demo` and `demo_fallback` are synthetic, and the latter says the live call
+     * failed. Never inferred by a client from `isDemo` alone.
+     */
+    dataMode: view.dataMode,
+    fallbackFrom: snapshot.fallbackFrom,
     fixtureId: view.fixtureId,
-    sources: [view.source.id, "cpcb-naqi"],
+    observationId: view.fixtureId,
+    sources: view.live ? [view.source.id, "cpcb-breakpoints"] : [view.source.id, "cpcb-naqi"],
     confidence: observation?.confidence ?? "low",
+    observedAt: view.observedAt,
+    retrievedAt: observation?.retrievedAt ?? null,
     provider: {
       id: provider.id,
       label: provider.label,
       clockMode: provider.clockMode,
-      isLive: false,
+      isLive: provider.live && (view.dataMode === "live" || view.dataMode === "cached"),
+      sourceLabel: view.source.label,
+      attribution: view.live
+        ? {
+            label: OPEN_METEO_ATTRIBUTION,
+            url: view.live.attribution.url,
+            termsUrl: view.live.attribution.termsUrl,
+            licence: view.source.licence,
+          }
+        : null,
     },
+    location: view.live?.location ?? null,
     freshness,
     clock,
     usableForCurrentGuidance: view.currency === "current",
@@ -143,6 +168,8 @@ export async function GET(request: Request) {
           concentration: view.concentration,
           band: null,
           forecast: [],
+          pollutants: view.live?.pollutants ?? [],
+          providerIndices: view.live?.indices ?? [],
           recordedSample: view.recordedValue
             ? {
                 state: "recorded",
@@ -161,6 +188,12 @@ export async function GET(request: Request) {
 
   const band = classifyConcentration(view.pollutant, view.concentration.value);
   const concentration: PresentEvidence<number> = view.concentration;
+  /**
+   * The averaging disclosure must describe the data that is actually on screen:
+   * a three-hourly fixture forecast and an hourly provider model are different
+   * datasets, and the CPCB breakpoints are a 24-hour average in both cases.
+   */
+  const liveAveraging = view.live !== null;
 
   return NextResponse.json(
     {
@@ -174,12 +207,39 @@ export async function GET(request: Request) {
           basis: CONCENTRATION_BAND_BASIS,
           /** The band is indicative only: see averagingDisclosure. */
           indicative: true,
-          averaging: {
-            reference: PM25_REFERENCE_AVERAGING,
-            forecast: FORECAST_AVERAGING,
-            limitationCode: BAND_AVERAGING_LIMITATION,
-          },
+          averaging: liveAveraging
+            ? {
+                reference: PM25_REFERENCE_AVERAGING,
+                forecast: "hourly model",
+                limitationCode: BAND_AVERAGING_LIMITATION_LIVE,
+                disclosure: BAND_AVERAGING_DISCLOSURE_LIVE,
+              }
+            : {
+                reference: PM25_REFERENCE_AVERAGING,
+                forecast: FORECAST_AVERAGING,
+                limitationCode: BAND_AVERAGING_LIMITATION,
+                disclosure: BAND_AVERAGING_DISCLOSURE,
+              },
         },
+        /**
+         * Provider-supplied concentrations, in the provider's own units, with
+         * nulls preserved. Never banded, scored or averaged with the values above.
+         */
+        pollutants: view.live?.pollutants ?? [],
+        /**
+         * Provider-supplied indices with their own standards. `isCpcb` is false by
+         * contract: neither is the Indian NAQI and neither is compared with a band.
+         */
+        providerIndices: view.live?.indices ?? [],
+        providerIndexDisclosure: view.live ? PROVIDER_INDEX_DISCLOSURE : null,
+        location: view.live?.location ?? null,
+        attribution: view.live
+          ? {
+              label: OPEN_METEO_ATTRIBUTION,
+              url: view.live.attribution.url,
+              termsUrl: view.live.attribution.termsUrl,
+            }
+          : null,
         forecast:
           parsed.data.window === "24h"
             ? view.forecast.points.map((point) => ({

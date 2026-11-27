@@ -109,16 +109,52 @@ kilometre figure (see `docs/DATA_SOURCES_AND_LICENSING.md` §3).
 **As built (Phase 2.1, `app/api/air-quality/route.ts`).** The route projects the same view model the Today
 page renders, so the screen and the API cannot disagree.
 
-| Behaviour         | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Data source       | The demo fixture only; `AIR_QUALITY_PROVIDER` still names just `demo`                                                                                                                                                                                                                                                                                                                                                                                        |
-| `area`            | `mumbai` only; anything else → `400 INVALID_INPUT` with the served id in `detail`                                                                                                                                                                                                                                                                                                                                                                            |
-| `window`          | `current` → `forecast: []`; `24h` → the fixture's six points                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Unknown query key | `400` (strict object; no silent ignore)                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `band`            | `{ ordinal, nameKey, basis: "CPCB PM2.5 concentration category", indicative: true, averaging: { reference: "24-hour", forecast: "three-hourly", limitationCode: "cpcb_24h_reference_3h_forecast" } }` — `ordinal` is a **category position 1–6**, not a NAQI index value; `nameKey` is a key, not English prose, so the client localises it. `indicative` and `averaging` state that CPCB's 24-hour breakpoints are applied to a three-hourly forecast value |
-| Cache             | `cache-control: no-store` on every response, success or error: a sample value must never be cached as a reading                                                                                                                                                                                                                                                                                                                                              |
-| Fixture failure   | `503 FIXTURE_UNAVAILABLE`, `retryable: false`, no fallback number                                                                                                                                                                                                                                                                                                                                                                                            |
-| `meta`            | `generatedAt`, `dataKind`, `isDemo: true`, `demoProvenance: "synthetic"`, `fixtureId`, `sources`, `confidence`, `provider`, `freshness`, `clock`, `usableForCurrentGuidance`                                                                                                                                                                                                                                                                                 |
+| Behaviour         | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data source       | `AIR_QUALITY_PROVIDER=open-meteo` (default) serves the live Open-Meteo model; `demo` forces the synthetic fixture; a development `?scenario=` always uses the fixture                                                                                                                                                                                                                                                                                                                                                     |
+| `area`            | `mumbai` only; anything else → `400 INVALID_INPUT` with the served id in `detail`                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `window`          | `current` → `forecast: []`; `24h` → the fixture's six points                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Unknown query key | `400` (strict object; no silent ignore)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `band`            | `{ ordinal, nameKey, basis: "CPCB PM2.5 concentration category", indicative: true, averaging: { reference, forecast, limitationCode, disclosure } }` — `ordinal` is a **category position 1–6**, not a NAQI index value; `nameKey` is a key, not English prose, so the client localises it. `averaging.forecast` is `"three-hourly"` for the fixture and `"hourly model"` for live data, with the matching limitation code (`cpcb_24h_reference_3h_forecast` / `cpcb_24h_reference_hourly_model`) and disclosure sentence |
+| Cache             | `cache-control: no-store` on every response, success or error: a sample value must never be cached as a reading                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Provider failure  | The synthetic fixture stands in as `dataMode: "demo_fallback"` with `meta.fallbackFrom = { providerId, reason }`; only if that also fails is `503 AIR_QUALITY_UNAVAILABLE` returned. A failed refresh is never reported as live                                                                                                                                                                                                                                                                                           |
+| `meta`            | `generatedAt`, `dataKind`, `isDemo`, `demoProvenance`, `dataMode`, `fallbackFrom`, `fixtureId`, `observationId`, `observedAt`, `retrievedAt`, `sources`, `confidence`, `provider`, `location`, `freshness`, `clock`, `usableForCurrentGuidance`                                                                                                                                                                                                                                                                           |
+
+#### Live provider fields (added with the Open-Meteo integration)
+
+`dataMode` is the transport fact and is never inferred by a client from `isDemo`:
+
+| `dataMode`      | Meaning                                                     |
+| --------------- | ----------------------------------------------------------- |
+| `live`          | Fetched from Open-Meteo for this request                    |
+| `cached`        | A provider response served from the 30-minute server cache  |
+| `demo`          | The synthetic fixture, by configuration                     |
+| `demo_fallback` | The synthetic fixture, **because** the live provider failed |
+
+When the provider answered, four extra groups appear in `data`. Each stays separate and none of them
+feeds the band or a recommendation:
+
+```jsonc
+"pollutants": [
+  { "code": "pm2_5", "value": 55.5, "unit": "μg/m³", "kind": "modelled", "interval": "1 h mean" }
+  // one entry per requested pollutant; `value: null` means the provider returned null
+],
+"providerIndices": [
+  { "code": "us_aqi", "value": 189, "unit": "USAQI", "standard": "United States Air Quality Index",
+    "authority": "US Environmental Protection Agency breakpoints", "isCpcb": false }
+  // european_aqi is a separate value with its own standard; never merged, never converted
+],
+"providerIndexDisclosure": "US AQI and European AQI are the provider's own indices … neither is the Indian CPCB National Air Quality Index …",
+"location": { "areaId": "mumbai", "latitude": 19.099998, "longitude": 72.90001,
+              "timezone": "Asia/Kolkata", "resolution": "model grid cell (city centre)" },
+"attribution": { "label": "Air-quality data by Open-Meteo", "url": "https://open-meteo.com/",
+                 "termsUrl": "https://open-meteo.com/en/terms" }
+```
+
+Units are the provider's own strings (`μg/m³` with U+03BC, `USAQI`, `EAQI`), preserved verbatim.
+Concentrations are never clamped, zero-filled, inferred from another pollutant, or scaled. `forecast`
+(`window=24h`) is the provider's **hourly** PM2.5 series and is distinct from the
+current model hour, which is carried by `observedAt`.
 
 ### 2.1 Freshness (Phase 2.2)
 

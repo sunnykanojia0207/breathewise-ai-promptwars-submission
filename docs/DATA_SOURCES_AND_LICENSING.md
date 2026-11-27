@@ -53,16 +53,32 @@ provider-independent adapter (`services/air-quality`) with a recorded-fixture de
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Attribution link next to any displayed location | `SourceChip` + footer link `Weather data by Open-Meteo.com` and a `Generated using Copernicus Atmosphere Monitoring Service information` line, present wherever a location is displayed (Today, Community, Copilot answers about location) |
 | Non-commercial use only                         | No ads, no subscriptions, no payment flow, no promotion of a paid product. If the project ever becomes commercial, the provider decision must be revisited before launch (risk R-2)                                                        |
-| Rate limits                                     | Server-side 15-minute cache + daily upstream counter + `/api/health/ready` exposure + a hard 9,000/day guard that disables live mode with a visible notice                                                                                 |
+| Rate limits                                     | One server-side response cache per area with a 30-minute TTL plus single-flight, so a burst of page views becomes one upstream request per warm process; request timeout 8 s; no daily counter is claimed as measured                      |
 | No redistribution of raw API as our own service | We expose normalised, attributable values for our own UI; `/api/air-quality` is not a general-purpose data resale API and sets no permissive CORS                                                                                          |
 | Accuracy disclaimer                             | "Regional model estimate; not a station reading" on every surface that shows a concentration                                                                                                                                               |
 
-### Live data — deferred condition (Phase 3.10)
+### Live data — implemented (owner-approved integration)
 
-This submission ships **synthetic demo data only**. No live Open-Meteo request is made, OpenAQ is
-not integrated, nothing is scraped, and no screen claims a real-time or licensed feed. Any live
-integration requires a separate post-submission licensing review and explicit authorisation; until
-then R-2 stays visible as a **deferred condition**, never as resolved.
+The live Open-Meteo Air Quality API is integrated behind
+`src/services/air-quality/open-meteo/` and is the default provider:
+
+| Detail              | Value                                                                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint            | `https://air-quality-api.open-meteo.com/v1/air-quality` (fixed host constant; no caller-supplied URL)                                                                                                     |
+| Location            | Mumbai, `19.0760, 72.8777`, `timezone=Asia/Kolkata`, `forecast_days=3` — a closed list in `src/services/air-quality/locations.ts`, never coordinates from a request                                       |
+| Requested           | `current`: `pm2_5`, `pm10`, `carbon_monoxide`, `nitrogen_dioxide`, `sulphur_dioxide`, `ozone`, `us_aqi`, `european_aqi`; `hourly`: `pm2_5`, `pm10`, `us_aqi`, `european_aqi`                              |
+| Key / account       | None. No credential exists for this provider anywhere in the build                                                                                                                                        |
+| Validation          | Zod schema over the real payload (`src/contracts/open-meteo.ts`); a body that fails validation is rejected, never partly rendered                                                                         |
+| Cache               | 30 minutes per area, in-process, with single-flight (`open-meteo/cache.ts`)                                                                                                                               |
+| Timeout / redirects | 8 s `AbortSignal.timeout`, `redirect: "error"`, host allowlist check on the response                                                                                                                      |
+| Failure             | Typed code (`timeout`, `rate_limited`, `http_server_error`, `http_client_error`, `invalid_json`, `invalid_payload`, `network`) → explicit `demo_fallback` with the synthetic fixture, badged as demo data |
+| Attribution         | "Air-quality data by Open-Meteo" with links to <https://open-meteo.com/> and <https://open-meteo.com/en/terms>, rendered beside the values and on `/methodology`                                          |
+
+OpenAQ is not integrated. Nothing is scraped. No monitoring-station reading is shown or implied.
+
+**Residual (R-2):** the free API is non-commercial with attribution; commercial use or a change of
+terms requires a fresh review. Provider accuracy against any CPCB station is **not measured**, so this
+build makes no accuracy claim.
 
 ### Spatial claim we may and may not make
 
@@ -118,8 +134,17 @@ Rules that follow from this and are enforced in `src/domain/air-quality.ts`:
    24-hour average. The published threshold numbers are used exactly as published. The source's `interval` field
    stays separate from the band basis, so the measurement period and the band are never conflated.
 
-We do **not** present Open-Meteo's precomputed `us_aqi` or `european_aqi` as an "AQI" to Indian users:
-that would be a category error, not just a labelling issue.
+Open-Meteo's precomputed `us_aqi` and `european_aqi` **are** returned by the provider and are shown on
+the Today screen — but only as _provider indices_, each with its full standard name (US EPA breakpoints,
+European Environment Agency bands), its provider unit (`USAQI`, `EAQI`), `isCpcb: false`, and a line
+stating that neither is the Indian CPCB National Air Quality Index and neither is comparable with the
+CPCB PM2.5 concentration categories. They are never converted into, compared with, or blended into a
+band, a score or a recommendation. Calling either one "AQI" without its authority would be a category
+error, not just a labelling issue.
+
+The live path publishes **hourly** model values, so the band carries the limitation code
+`cpcb_24h_reference_hourly_model` and the hourly-model averaging disclosure rather than the
+three-hourly one used by the synthetic fixture.
 
 ---
 
@@ -284,12 +309,12 @@ Demo builds additionally show: _"Recorded demonstration data captured on <date>.
 
 ## 10. Risks
 
-| #   | Risk                                                                                         | Mitigation                                                                                                                                                                                                                                                                                                     |
-| --- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R-2 | **DEFERRED for this submission.** The project has no resolved licence position for live data | Synthetic fixtures only: no live Open-Meteo request, no OpenAQ, no scraping, no real-time claim and no claim that licensing is resolved. Commercial use or live integration requires a separate licensing review and explicit owner authorisation after submission. Repeated in `README.md` and `/methodology` |
-| R-3 | Open-Meteo changes free-tier terms                                                           | Terms re-checked at each phase gate; the adapter boundary means a swap touches one module                                                                                                                                                                                                                      |
-| R-4 | A judge asks "is this real data?"                                                            | Demo mode is visibly labelled with capture date and the source. **Live mode is not available in this build** (R-2 deferred): there is no mode switch, no live request and no real-time claim. A live demonstration requires R-2 to be resolved first                                                           |
-| R-5 | Model-vs-station confusion in the UI                                                         | Every value carries `kind`; wording differs by kind; the evidence panel explains the difference                                                                                                                                                                                                                |
+| #   | Risk                                                                                         | Mitigation                                                                                                                                                                                                                                                                            |
+| --- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-2 | **Residual:** the free Open-Meteo tier is non-commercial and provider accuracy is unmeasured | Live integration is owner-approved and shipped with attribution and terms links. No accuracy or commercial-clearance claim is made; commercial use or a change of terms requires a fresh review before launch. Repeated in `README.md` and `/methodology`                             |
+| R-3 | Open-Meteo changes free-tier terms                                                           | Terms re-checked at each phase gate; the adapter boundary means a swap touches one module                                                                                                                                                                                             |
+| R-4 | A judge asks "is this real data?"                                                            | Every response carries `dataMode` (`live` / `cached` / `demo` / `demo_fallback`) and every value carries its `kind`. Live provider data is labelled model-based; fallback data is badged as demo with the reason. There is no mode switch in the UI and no claim of a station reading |
+| R-5 | Model-vs-station confusion in the UI                                                         | Every value carries `kind`; wording differs by kind; the evidence panel explains the difference                                                                                                                                                                                       |
 
 ### 8. Journey comparison (Phase 3.2-a)
 

@@ -141,6 +141,11 @@ export const ALLOWED: readonly AllowedNumber[] = [
     citation: "src/features/today/air-quality-hero.tsx",
   },
   {
+    token: "30",
+    reason: "Open-Meteo response cache window in minutes",
+    citation: "src/services/air-quality/open-meteo/cache.ts",
+  },
+  {
     token: "0",
     reason: "lower bound of a numeric field range",
     citation: "src/contracts/journey.ts",

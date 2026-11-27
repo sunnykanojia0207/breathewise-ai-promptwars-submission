@@ -6,6 +6,7 @@ import { AbsenceNote } from "@/components/ds/absence-note";
 import { BandMeter } from "@/components/ds/band-meter";
 import { DemoBadge } from "@/components/ds/demo-badge";
 import { EvidenceDisclosure } from "@/features/today/evidence-disclosure";
+import { ProviderModeBadge } from "@/features/today/provider-mode-badge";
 import { FreshnessBadge } from "@/features/today/freshness-badge";
 import { ScenarioNote } from "@/features/today/scenario-note";
 import type { CurrentTodayView, TodayView } from "@/domain/today";
@@ -69,7 +70,10 @@ export function AirQualityHero({ view }: { view: TodayView }) {
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <FreshnessBadge freshness={view.freshness} />
-          <DemoBadge provenance={view.demoProvenance} />
+          {view.demoProvenance ? <DemoBadge provenance={view.demoProvenance} /> : null}
+          {view.dataMode === "live" || view.dataMode === "cached" ? (
+            <ProviderModeBadge mode={view.dataMode} />
+          ) : null}
         </div>
       </div>
     </div>
@@ -145,6 +149,15 @@ export function AirQualityHero({ view }: { view: TodayView }) {
       className={CARD}
     >
       {header}
+
+      {view.dataMode === "demo_fallback" ? (
+        <p
+          data-testid="fallback-notice"
+          className="t-sm mt-4 rounded-[var(--radius-sm)] border border-[var(--amber-100)] bg-[var(--surface-caution)] px-3 py-2 text-[var(--text-secondary)]"
+        >
+          {t("live.mode.demoFallbackDetail")}
+        </p>
+      ) : null}
 
       <div className="mt-3">
         <p className="flex items-baseline gap-2">

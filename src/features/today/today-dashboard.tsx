@@ -1,6 +1,7 @@
 "use client";
 
 import { AirQualityHero } from "@/features/today/air-quality-hero";
+import { LiveAirPanel } from "@/features/today/live-air-panel";
 import { BriefingPreview } from "@/features/today/briefing-preview";
 import { ForecastChart } from "@/features/today/forecast-chart";
 import { PlanTimeline } from "@/features/today/plan-timeline";
@@ -41,6 +42,14 @@ export function TodayDashboard({
   return (
     <div className="space-y-6 sm:space-y-8" data-testid="today-dashboard" data-currency="current">
       <AirQualityHero view={view} />
+      {view.live ? (
+        <LiveAirPanel
+          live={view.live}
+          observedAt={view.observedAt}
+          retrievedAt={view.concentration.retrievedAt}
+          freshness={view.freshness}
+        />
+      ) : null}
       <HouseholdSummary />
       <ForecastChart view={view} />
       <PlanTimeline view={view} />

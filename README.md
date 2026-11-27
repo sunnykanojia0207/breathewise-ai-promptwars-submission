@@ -14,11 +14,13 @@ The demonstration location is Mumbai.
 
 > [!IMPORTANT]
 > **This is a demonstration build, and the README says so everywhere it matters.**
-> Air-quality values are **synthetic demo fixtures**, not live readings. AI narration is
-> **disabled** (`AI_ENABLED=false`) and **no model is called at runtime** — every AI-facing surface
-> renders a deterministic fallback that is labelled as such. Live-data integration (R-2) and
-> AI answer-quality measurement remain deferred. This is **not** production software, not a medical
-> or regulatory tool, and it makes no real-time, street-level or health claim.
+> Air-quality values come from the **Open-Meteo model** at one coarse Mumbai grid cell, and are
+> labelled model-based everywhere they appear — never a CPCB station reading. If the provider is
+> unavailable the app falls back to the **synthetic demo fixture**, clearly badged as demo data.
+> AI narration is **disabled** (`AI_ENABLED=false`) and **no model is called at runtime** — every
+> AI-facing surface renders a deterministic fallback that is labelled as such. AI answer-quality
+> measurement remains deferred. This is **not** production software, not a medical or regulatory
+> tool, and it makes no real-time, street-level or health claim.
 
 ---
 
@@ -253,18 +255,18 @@ Full design, failure matrix and prompt versions: [`docs/AI_ARCHITECTURE.md`](doc
 
 ## 7. Data sources and assumptions
 
-| Topic                     | What is true in this build                                                                                                                                       |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Air-quality values**    | Synthetic demo fixtures in `data/fixtures/mumbai-synthetic.json`, shaped like a regional forecast. **Not** a provider capture and **not** a live reading         |
-| **Live integration**      | **None.** No Open-Meteo request, no OpenAQ request, no scraping, no polling. R-2 remains deferred pending a licensing decision                                   |
-| **Classification**        | CPCB PM2.5 **concentration** categories (Good 0–30, Satisfactory 31–60, Moderate 61–90, Poor 91–120, Very Poor 121–250, Severe >250 µg/m³), retrieved 2026-11-24 |
-| **Threshold application** | The CPCB 24-hour reference is applied **indicatively** to three-hourly forecast points. These values are **not official CPCB AQI readings**                      |
-| **Spatial resolution**    | One coarse regional model grid cell for Mumbai. No ward, street, block or building claim is made anywhere                                                        |
-| **Emissions**             | **No verified India-specific emissions factor is available**, so emissions are a qualitative class and no kg figure is invented                                  |
-| **Cost**                  | Only from numbers the household supplies. No default fare table, no assumed income                                                                               |
-| **Indoor values**         | Derived from room inputs the user types (session only) and always labelled "guidance, not a measurement"                                                         |
-| **Storage**               | No database, no accounts, no analytics. Household answers live in `localStorage` under `bw.v1.*` and never leave the browser unless both AI preferences are on   |
-| **Labelling**             | A "Sample data" badge appears on screen, and the sample is explained on `/methodology` and carried into copy/share text                                          |
+| Topic                     | What is true in this build                                                                                                                                                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Air-quality values**    | Live **Open-Meteo model** values for one coarse Mumbai grid cell (`19.0760, 72.8777`, `Asia/Kolkata`), validated on arrival and labelled model-based. The synthetic fixture in `data/fixtures/mumbai-synthetic.json` remains as the explicit demo fallback                         |
+| **Live integration**      | **Open-Meteo Air Quality API** only, server-side, no key, no account: `current` PM2.5, PM10, CO, NO₂, SO₂, O₃, `us_aqi`, `european_aqi` plus an hourly PM2.5/PM10/indices forecast. Responses are cached server-side for 30 minutes and every failure degrades to badged demo data |
+| **Classification**        | CPCB PM2.5 **concentration** categories (Good 0–30, Satisfactory 31–60, Moderate 61–90, Poor 91–120, Very Poor 121–250, Severe >250 µg/m³), retrieved 2026-11-24                                                                                                                   |
+| **Threshold application** | The CPCB 24-hour reference is applied **indicatively** to three-hourly forecast points. These values are **not official CPCB AQI readings**                                                                                                                                        |
+| **Spatial resolution**    | One coarse regional model grid cell for Mumbai. No ward, street, block or building claim is made anywhere                                                                                                                                                                          |
+| **Emissions**             | **No verified India-specific emissions factor is available**, so emissions are a qualitative class and no kg figure is invented                                                                                                                                                    |
+| **Cost**                  | Only from numbers the household supplies. No default fare table, no assumed income                                                                                                                                                                                                 |
+| **Indoor values**         | Derived from room inputs the user types (session only) and always labelled "guidance, not a measurement"                                                                                                                                                                           |
+| **Storage**               | No database, no accounts, no analytics. Household answers live in `localStorage` under `bw.v1.*` and never leave the browser unless both AI preferences are on                                                                                                                     |
+| **Labelling**             | A "Sample data" badge appears on screen, and the sample is explained on `/methodology` and carried into copy/share text                                                                                                                                                            |
 
 Citations, retrieval dates and attribution requirements are recorded in
 [`docs/DATA_SOURCES_AND_LICENSING.md`](docs/DATA_SOURCES_AND_LICENSING.md).
@@ -328,18 +330,18 @@ data/                  synthetic fixtures and the cited action libraries
 messages/{en,hi}.json  English and Hindi message catalogues
 ```
 
-| Layer             | Choice                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------- |
-| Framework         | Next.js 16.4.6 (App Router, server components)                                               |
-| Language          | TypeScript 5.9.3, strict, with `exactOptionalPropertyTypes`                                  |
-| UI                | React 19.3.1, Tailwind CSS v4, shadcn/ui primitives on **Base UI** (not Radix)               |
-| Icons / motion    | `lucide-react`; CSS motion tokens with a reduced-motion fallback                             |
-| Validation        | Zod 4.6.7 at every boundary — requests, fixtures, AI answers                                 |
-| Data              | Local fixtures only; no live provider, no database, no ORM                                   |
-| Storage           | `localStorage` under `bw.v1.*`; no accounts                                                  |
-| AI (never called) | `@google/genai` 3.6.1 behind a server-only client that refuses to build while AI is disabled |
-| Tests             | Vitest 5.1.1 (unit + integration), Playwright 1.65.1 (five viewport projects), axe-core      |
-| Quality           | ESLint 10.15.0, Prettier 3.10.1, `tsc --noEmit`                                              |
+| Layer             | Choice                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| Framework         | Next.js 16.4.6 (App Router, server components)                                                                 |
+| Language          | TypeScript 5.9.3, strict, with `exactOptionalPropertyTypes`                                                    |
+| UI                | React 19.3.1, Tailwind CSS v4, shadcn/ui primitives on **Base UI** (not Radix)                                 |
+| Icons / motion    | `lucide-react`; CSS motion tokens with a reduced-motion fallback                                               |
+| Validation        | Zod 4.6.7 at every boundary — requests, fixtures, AI answers                                                   |
+| Data              | Open-Meteo model API (server-side, cached 30 min); synthetic fixture as the demo fallback; no database, no ORM |
+| Storage           | `localStorage` under `bw.v1.*`; no accounts                                                                    |
+| AI (never called) | `@google/genai` 3.6.1 behind a server-only client that refuses to build while AI is disabled                   |
+| Tests             | Vitest 5.1.1 (unit + integration), Playwright 1.65.1 (five viewport projects), axe-core                        |
+| Quality           | ESLint 10.15.0, Prettier 3.10.1, `tsc --noEmit`                                                                |
 
 **Twelve runtime dependencies in total.** No charting library, no animation library, no state
 library, no ORM.
@@ -496,24 +498,24 @@ Design, threat notes and the verification checklist: [`docs/SECURITY.md`](docs/S
 
 ### Open risks carried in this build
 
-| ID       | What                                                                                                                    | Status                                                                                                                                                             |
-| -------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **R-2**  | Live air-quality data — Open-Meteo commercial/promotional licensing unresolved                                          | **Deferred.** Synthetic fixtures only. No live request, no real-time claim, no claim that licensing is resolved                                                    |
-| **R-63** | Automatic AI upgrade on visit for the Daily Briefing                                                                    | **Unresolved.** The briefing requests only when narration consent is on and a narrator is configured; in this build nothing is configured, so nothing is requested |
-| **R-37** | Implied ranking in a What-if answer — the single-"better" verdict gate is a keyword heuristic, not a semantic validator | **Open.** Bounded by a forbidden-word scan in E2E and by the deterministic fallback, but a subtly ranked sentence without a listed word could still pass           |
-| **R-52** | Page overflow below ~310 px                                                                                             | **Deferred.** 360 px is the narrowest supported width                                                                                                              |
-| **R-6**  | ESLint 10.15.0 sits outside the peer range (`^9`) of the plugins bundled with `eslint-config-next 16.4.6`               | **Accepted.** Rules were proven to fire with a probe import; revisit when the peer range widens                                                                    |
+| ID       | What                                                                                                                    | Status                                                                                                                                                                                                                                           |
+| -------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **R-2**  | Live air-quality data — Open-Meteo commercial/promotional licensing                                                     | **Owner-approved for this build.** Live Open-Meteo model integration shipped with attribution and terms links. Provider accuracy against any station is **not measured**, and no commercial-use clearance is claimed beyond the free API's terms |
+| **R-63** | Automatic AI upgrade on visit for the Daily Briefing                                                                    | **Unresolved.** The briefing requests only when narration consent is on and a narrator is configured; in this build nothing is configured, so nothing is requested                                                                               |
+| **R-37** | Implied ranking in a What-if answer — the single-"better" verdict gate is a keyword heuristic, not a semantic validator | **Open.** Bounded by a forbidden-word scan in E2E and by the deterministic fallback, but a subtly ranked sentence without a listed word could still pass                                                                                         |
+| **R-52** | Page overflow below ~310 px                                                                                             | **Deferred.** 360 px is the narrowest supported width                                                                                                                                                                                            |
+| **R-6**  | ESLint 10.15.0 sits outside the peer range (`^9`) of the plugins bundled with `eslint-config-next 16.4.6`               | **Accepted.** Rules were proven to fire with a probe import; revisit when the peer range widens                                                                                                                                                  |
 
 ### Not built, on purpose
 
-- **No live data provider.** Adding one requires a licensing decision and explicit authorisation.
+- **No second data provider, no station network.** Open-Meteo is the only live source; no monitoring-station feed is integrated, so no station reading is shown or implied.
 - **No model activation.** No key, no provider request, no spend, no captured model output.
 - **No accounts, database or sync.** The product is a single-browser experience by design.
 - **No business features, no charts library, no analytics.**
 
 ### Roadmap, in dependency order
 
-1. Resolve R-2 licensing, then add a live provider adapter behind the existing `EvidenceValue` contract.
+1. Measure Open-Meteo accuracy against a CPCB station (R-2 residual) and record the result before making any accuracy claim.
 2. Authorise AI activation, run the evaluation suite against real model output, and publish measured quality gates.
 3. Close R-37 by replacing the What-if keyword verdict gate with a semantic check.
 4. Resolve R-52 for sub-310 px viewports.
@@ -580,12 +582,30 @@ The following sources are used as reference constants, data shapes or guidance, 
 [`docs/DATA_SOURCES_AND_LICENSING.md`](docs/DATA_SOURCES_AND_LICENSING.md) and in the product's own
 attribution blocks:
 
+- **Open-Meteo** — the live air-quality model this build requests (attribution:
+  <https://open-meteo.com/>, terms: <https://open-meteo.com/en/terms>).
 - **Open-Meteo / Copernicus Atmosphere Monitoring Service** — the regional forecast data shape the
-  synthetic fixture imitates. No Open-Meteo data is fetched by this build.
+  synthetic fallback fixture imitates.
 - **Central Pollution Control Board (CPCB), India** — PM2.5 concentration category thresholds, from
   _About AQI_, retrieved 2026-11-24.
 - **World Health Organization** — air-quality reference values used for context.
 - **US Environmental Protection Agency (EPA)** — indoor air guidance that informs the action library.
+
+### Licensing of provider data
+
+**Open-Meteo.** Open-Meteo's free API is available for **non-commercial** use with attribution under
+**CC BY 4.0**. This submission is a non-commercial showcase. Commercial use requires separate licensing
+review or an appropriate commercial plan. Terms:
+<https://open-meteo.com/en/terms> · Attribution: <https://open-meteo.com/>.
+
+The application displays "Air-quality data by Open-Meteo" with a link to those terms beside the provider
+values on Today and in the `/methodology` section, which is the attribution the licence requires. No
+commercial-use clearance is claimed, no paid plan is in place, and no credential for any provider exists
+in this repository.
+
+**CPCB thresholds.** The PM2.5 concentration categories are the published CPCB breakpoints
+(<https://airquality.cpcb.gov.in/ccr_docs/About_AQI.pdf>), used as reference constants for an indicative
+band. They are not an official CPCB AQI value and not a monitoring-station measurement.
 
 Third-party component licences are those of their respective packages (`next`, `react`, `zod`,
 `@base-ui/react`, `lucide-react`, `tailwindcss`, `sonner`, `geist`, `clsx`,

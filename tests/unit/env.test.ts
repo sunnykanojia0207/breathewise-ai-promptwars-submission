@@ -2,18 +2,21 @@ import { describe, expect, it } from "vitest";
 import { MODEL_ALLOWLIST, getPublicConfig, parseEnv } from "@/lib/env";
 
 describe("environment contract", () => {
-  it("defaults to demo mode with no AI configured", () => {
+  it("defaults to the live Open-Meteo provider with no AI configured", () => {
     const env = parseEnv({});
-    expect(env.AIR_QUALITY_PROVIDER).toBe("demo");
+    expect(env.AIR_QUALITY_PROVIDER).toBe("open-meteo");
     expect(env.AI_ENABLED).toBe(false);
     expect(env.GEMINI_MODEL).toBe("gemini-3.8-flash");
     expect(getPublicConfig(env).aiConfigured).toBe(false);
   });
 
-  it("refuses a live provider: O-4 has not approved external calls", () => {
-    expect(() => parseEnv({ AIR_QUALITY_PROVIDER: "open-meteo" })).toThrow(
-      /not enabled in this build/i,
+  it("accepts both implemented providers and refuses anything else", () => {
+    expect(parseEnv({ AIR_QUALITY_PROVIDER: "open-meteo" }).AIR_QUALITY_PROVIDER).toBe(
+      "open-meteo",
     );
+    expect(parseEnv({ AIR_QUALITY_PROVIDER: "demo" }).AIR_QUALITY_PROVIDER).toBe("demo");
+    // An unapproved provider cannot be selected by an environment variable.
+    expect(() => parseEnv({ AIR_QUALITY_PROVIDER: "openaq" })).toThrow(/Invalid environment/i);
   });
 
   it("refuses a model id outside the stable allowlist", () => {

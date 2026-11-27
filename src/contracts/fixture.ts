@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { BAND_AVERAGING_LIMITATION, CONCENTRATION_BAND_BASIS } from "@/contracts/air-quality";
+import {
+  BAND_AVERAGING_LIMITATION,
+  BAND_AVERAGING_LIMITATION_LIVE,
+  CONCENTRATION_BAND_BASIS,
+} from "@/contracts/air-quality";
 
 /**
  * Fixture contract (docs/API.md §1, docs/ARCHITECTURE.md §5).
@@ -36,6 +40,8 @@ export const LIMITATION_CODES = [
   "sample_not_current",
   /** CPCB breakpoints are 24-hour averages; this forecast is three-hourly. */
   BAND_AVERAGING_LIMITATION,
+  /** The same mismatch, for the hourly model value the live provider returns. */
+  BAND_AVERAGING_LIMITATION_LIVE,
 ] as const;
 export type LimitationCode = (typeof LIMITATION_CODES)[number];
 

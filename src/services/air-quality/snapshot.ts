@@ -16,8 +16,20 @@ import { scenarioOffsetMs, type DataScenario } from "@/services/air-quality/scen
 
 export type { ClockInfo };
 
+/**
+ * How the value on screen came to be. Four states, never merged:
+ *
+ *   - `live`          — a provider response fetched for this request;
+ *   - `cached`        — a provider response served from the bounded server cache;
+ *   - `demo`          — the synthetic fixture, by configuration or by scenario;
+ *   - `demo_fallback` — the synthetic fixture, used **because** the live provider
+ *                       failed. Always carries `fallbackFrom` and is labelled as
+ *                       demo wherever it appears (AGENTS.md §5.7).
+ */
+export type DataMode = "live" | "cached" | "demo" | "demo_fallback";
+
 export interface AirQualitySnapshot {
-  provider: { id: string; label: string; clockMode: "scenario" | "real"; live: false };
+  provider: { id: string; label: string; clockMode: "scenario" | "real"; live: boolean };
   area: ProviderObservation["area"] | null;
   observation: ProviderObservation | null;
   failure: ProviderFailure | null;
@@ -25,6 +37,9 @@ export interface AirQualitySnapshot {
   clock: ClockInfo;
   /** `synthetic`/`recorded` even when the provider failed; `null` for a live source. */
   demoProvenance: "synthetic" | "recorded" | null;
+  dataMode: DataMode;
+  /** Present only when the live provider failed and the fixture stood in. */
+  fallbackFrom: { providerId: string; reason: string } | null;
 }
 
 function realClock(now: Date): ClockInfo {
@@ -76,11 +91,14 @@ export async function getAirQualitySnapshot({
   provider,
   requestedNow,
   scenario,
+  fallbackFrom = null,
 }: {
   area: string;
   provider: AirQualityProvider;
   requestedNow: Date;
   scenario?: DataScenario | undefined;
+  /** Set by the service when this snapshot is a demo stand-in for a failed live provider. */
+  fallbackFrom?: { providerId: string; reason: string } | null;
 }): Promise<AirQualitySnapshot> {
   const result = await provider.fetchObservation({ area, now: requestedNow });
 
@@ -88,7 +106,7 @@ export async function getAirQualitySnapshot({
     id: provider.id,
     label: provider.label,
     clockMode: provider.clockMode,
-    live: false as const,
+    live: provider.networkAccess,
   };
 
   if (isProviderFailure(result)) {
@@ -98,7 +116,9 @@ export async function getAirQualitySnapshot({
       area: null,
       observation: null,
       failure: result,
-      demoProvenance: provider.dataBasis,
+      demoProvenance: provider.dataBasis === "live" ? null : provider.dataBasis,
+      dataMode: provider.dataBasis === "live" ? "live" : "demo",
+      fallbackFrom,
       freshness: assessFreshness({
         observedAt: null,
         effectiveAt: new Date(clock.effectiveAt),
@@ -121,7 +141,15 @@ export async function getAirQualitySnapshot({
     area: result.observation.area,
     observation: result.observation,
     failure: null,
-    demoProvenance: result.observation.basis,
+    demoProvenance: result.observation.basis === "live" ? null : result.observation.basis,
+    dataMode: fallbackFrom
+      ? "demo_fallback"
+      : provider.networkAccess
+        ? result.observation.origin === "cached"
+          ? "cached"
+          : "live"
+        : "demo",
+    fallbackFrom,
     freshness,
     clock,
   };
