@@ -75,10 +75,18 @@ export function assertProviderIsSafe(env: Env): void {
   }
 }
 
-export function assertAiConfigIsComplete(env: Env): void {
-  if (env.AI_ENABLED && !env.GEMINI_API_KEY) {
-    throw new Error("AI_ENABLED=true requires GEMINI_API_KEY. No AI call can start without it.");
-  }
+/**
+ * AI is optional, and a missing key is a **disabled** state, not a broken build.
+ *
+ * This used to throw, which meant a deployment that had `AI_ENABLED=true` but no
+ * `GEMINI_API_KEY` (the window between two saves in a hosting dashboard, or a key
+ * removed after an incident) returned 503 on every page. The product rule is
+ * "keep Gemini disabled if the key is missing or invalid": fall back to the
+ * deterministic text and say so, never take the app down for an absent optional
+ * credential. Returns whether a model call is genuinely possible.
+ */
+export function assertAiConfigIsComplete(env: Env): boolean {
+  return env.AI_ENABLED && Boolean(env.GEMINI_API_KEY);
 }
 
 export function parseEnv(source: Record<string, string | undefined>): Env {
@@ -120,7 +128,7 @@ export function getPublicConfig(env: Env): {
   model: string | null;
   version: string;
 } {
-  const aiConfigured = env.AI_ENABLED && Boolean(env.GEMINI_API_KEY);
+  const aiConfigured = assertAiConfigIsComplete(env);
   return {
     area: env.DEMO_AREA,
     provider: env.AIR_QUALITY_PROVIDER,

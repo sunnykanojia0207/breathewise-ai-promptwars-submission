@@ -40,13 +40,17 @@ describe("environment contract", () => {
   });
 
   it("never advertises a model when the flag is on but no key exists", () => {
-    expect(() => parseEnv({ AI_ENABLED: "true" })).toThrow(/GEMINI_API_KEY/);
+    const env = parseEnv({ AI_ENABLED: "true" });
+    expect(getPublicConfig(env).model).toBeNull();
+    expect(getPublicConfig(env).aiConfigured).toBe(false);
   });
 
-  it("requires a key when AI is enabled", () => {
-    expect(() => parseEnv({ AI_ENABLED: "true" })).toThrow(/GEMINI_API_KEY/);
-    const env = parseEnv({ AI_ENABLED: "true", GEMINI_API_KEY: "k".repeat(24) });
-    expect(getPublicConfig(env).aiConfigured).toBe(true);
+  it("keeps AI disabled — never broken — when the flag is on but no key exists", () => {
+    // A half-configured deployment must serve the deterministic fallback, not 503.
+    const env = parseEnv({ AI_ENABLED: "true" });
+    expect(env.AI_ENABLED).toBe(true);
+    expect(getPublicConfig(env).aiConfigured).toBe(false);
+    expect(getPublicConfig(env).model).toBeNull();
   });
 
   it("rejects a coordinate-shaped area", () => {

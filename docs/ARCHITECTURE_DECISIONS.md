@@ -1029,8 +1029,10 @@ data provider is now the live Open-Meteo model, so the evidence bundle has to ca
    turn. The client already sent only `systemInstruction` and `generationConfig.responseMimeType`, and the prompt is one
    `user` turn, so no configuration changes were needed — the constraints are now asserted on the wire instead
    (`tests/integration/gemini-transport.test.ts`).
-3. **Activation is environment-only and fails closed.** `AI_ENABLED=true` without `GEMINI_API_KEY` is refused by the
-   schema, so a half-configured deployment fails at boot rather than degrading silently; a key that Google rejects
+3. **Activation is environment-only and fails closed, without failing the app.** `AI_ENABLED=true` without
+   `GEMINI_API_KEY` is a _disabled_ state, not a boot failure: the app serves the deterministic fallback and readiness
+   reports `ai.configured: false`, because taking every page down over an absent optional credential is the worse
+   failure mode for a live demo (the first draft threw, and was corrected). A key that Google rejects
    (`API_KEY_INVALID`) is converted to `PROVIDER_UNAVAILABLE` and the deterministic fallback, never to a 500 and never
    to a partial answer. `/api/health/ready` reports `ai.configured`, the model id and `provider: "google"` only when a
    call is genuinely possible, and it carries no credential.

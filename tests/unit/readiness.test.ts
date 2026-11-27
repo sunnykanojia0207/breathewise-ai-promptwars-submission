@@ -85,13 +85,11 @@ describe("readiness report", () => {
     expect(serialised).toContain("gemini-3.5-flash-lite");
   });
 
-  it("keeps the model id null when the flag is on but the key is absent at runtime", () => {
-    // `parseEnv` refuses this combination, so it can only be reached by a runtime
-    // object — the case a future refactor could introduce.
-    const e = { ...env({}), AI_ENABLED: true, GEMINI_API_KEY: undefined } as Env;
-    const report = buildReadiness(e);
+  it("keeps the model id null when the flag is on but the key is absent", () => {
+    const report = buildReadiness(env({ AI_ENABLED: "true" }));
 
     expect(report.ai.configured).toBe(false);
     expect(report.ai.model).toBeNull();
+    expect(report.ai.provider).toBeNull();
   });
 });

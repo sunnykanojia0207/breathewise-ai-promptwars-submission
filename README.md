@@ -386,7 +386,7 @@ To enable Gemini narration, set three variables in the deployment (never in Git)
 
 | Variable         | Value                   | Notes                                                    |
 | ---------------- | ----------------------- | -------------------------------------------------------- |
-| `AI_ENABLED`     | `true`                  | Refused without a key, so a half-config fails at boot    |
+| `AI_ENABLED`     | `true`                  | Without a key the app stays up and reports AI disabled   |
 | `GEMINI_API_KEY` | your key                | Server-only; never `NEXT_PUBLIC_*`, never in a response  |
 | `GEMINI_MODEL`   | `gemini-3.5-flash-lite` | Must be on `MODEL_ALLOWLIST`; never silently substituted |
 

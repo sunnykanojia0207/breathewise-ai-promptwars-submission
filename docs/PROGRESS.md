@@ -1856,14 +1856,16 @@ no change to the numerical contract. ADR-039 records the decisions.
 
 **Built.**
 
-| Area       | Change                                                                                                                                                                              |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model      | `gemini-3.5-flash-lite` added to `MODEL_ALLOWLIST` and made the default (`DEFAULT_GEMINI_MODEL`); no id is ever substituted                                                         |
-| Evidence   | `src/services/ai/evidence-from-observation.ts` maps live PM10/CO/NO2/SO2/O3 and the US/European indices into `aq` evidence, nulls dropped, `provider_index_not_cpcb` on every index |
-| Provenance | `evidenceFromTodayView` takes `{ observation, dataMode }`; `isDemo` now follows the snapshot instead of being hardcoded `true`                                                      |
-| Wiring     | Briefing and Copilot routes pass `snapshot.observation` and `snapshot.dataMode` through their services                                                                              |
-| Readiness  | `/api/health/ready` derives provider mode, `liveCalls` and `dataSource.kind` from the provider registry; `getPublicConfig` reports a model only when a call is possible             |
-| Docs       | README §6/§Environment, `docs/AI_ARCHITECTURE.md` §2/§2.1 (model constraints), `.env.example`                                                                                       |
+| Area       | Change                                                                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Model      | `gemini-3.5-flash-lite` added to `MODEL_ALLOWLIST` and made the default (`DEFAULT_GEMINI_MODEL`); no id is ever substituted                                                                                                                |
+| Evidence   | `src/services/ai/evidence-from-observation.ts` maps live PM10/CO/NO2/SO2/O3 and the US/European indices into `aq` evidence, nulls dropped, `provider_index_not_cpcb` on every index                                                        |
+| Provenance | `evidenceFromTodayView` takes `{ observation, dataMode }`; `isDemo` now follows the snapshot instead of being hardcoded `true`                                                                                                             |
+| Wiring     | Briefing and Copilot routes pass `snapshot.observation` and `snapshot.dataMode` through their services                                                                                                                                     |
+| Readiness  | `/api/health/ready` derives provider mode, `liveCalls` and `dataSource.kind` from the provider registry; `getPublicConfig` reports a model only when a call is possible                                                                    |
+| Docs       | README §6/§Environment, `docs/AI_ARCHITECTURE.md` §2/§2.1 (model constraints), `.env.example`                                                                                                                                              |
+| Fail-safe  | `AI_ENABLED=true` with no key is a disabled state, not a boot failure: the app serves the fallback and readiness reports `ai.configured: false`                                                                                            |
+| UI honesty | the deterministic Today briefing and the Settings AI card no longer say "not configured" when the real reason is "narration is switched off here"; both briefing strings also drop the fixture-era "sample file" phrase, EN + HI at parity |
 
 **Verified locally.** `npx tsc --noEmit` 0 errors; `npx eslint .` 0 errors; `npx prettier --check .` clean; `npx vitest run`
 **1021 tests / 71 files pass**; honesty gate PASS (104 files); `scripts/ai-eval.ts` 107/107 structural, 25/25 adversarial,
