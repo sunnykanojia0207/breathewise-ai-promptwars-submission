@@ -139,18 +139,34 @@ describe("POST /api/ai/briefing — the disabled runtime", () => {
 });
 
 describe("POST /api/ai/briefing — facts identity", () => {
-  it("rejects a factsId from another day with 400 and narrates nothing", async () => {
+  it("rejects a factsId from another observation with 400 and narrates nothing", async () => {
     const view = await currentView();
-    const otherDay = briefingFactsId({
+    // The id is keyed to the observation instant, which is what "these facts"
+    // means. A request built against a different observation describes a screen
+    // this answer would not be about.
+    const otherObservation = briefingFactsId({
       ...view,
-      clock: { ...view.clock, effectiveAt: "2026-11-19T09:00:00.000Z" },
+      concentration: { ...view.concentration, observedAt: "2026-11-19T09:00:00.000Z" },
     });
-    const { response, json } = await post({ factsId: otherDay, language: "en" });
+    const { response, json } = await post({ factsId: otherObservation, language: "en" });
     expect(response.status).toBe(400);
     expect(json.code).toBe("INVALID_INPUT");
     expect(json.detail).toMatch(/factsId/);
     expect(json.answer).toBeUndefined();
     expect(json.fallback).toBeUndefined();
+  });
+
+  it("is stable across the wall clock, so a real page and its request agree", async () => {
+    // Regression: hashing `clock.effectiveAt` (a millisecond timestamp) meant the
+    // server's recomputation could never match the id the page rendered, and every
+    // real briefing request answered 400.
+    const view = await currentView();
+    const rendered = briefingFactsId(view);
+    const requested = briefingFactsId({
+      ...view,
+      clock: { ...view.clock, effectiveAt: new Date(Date.now() + 7_000).toISOString() },
+    });
+    expect(requested).toBe(rendered);
   });
 
   it("rejects a factsId from another area with 400", async () => {

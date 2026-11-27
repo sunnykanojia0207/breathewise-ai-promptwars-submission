@@ -28,13 +28,20 @@ import { evidenceFromTodayView } from "@/services/ai/evidence-from-view";
  * The route recomputes this from its own view, so a request built for another day,
  * area or observation is rejected with `400` rather than narrated. It hashes facts
  * only — never a question, a consent value or a household answer.
+ *
+ * The instant hashed is the **observation time**, not the wall clock. Hashing
+ * `clock.effectiveAt` made the id change every millisecond, so the server's own
+ * recomputation never matched the id the page had rendered and every real briefing
+ * request answered `400`. The provider's `observedAt` is the true "these facts"
+ * boundary: it is identical for every request served from the same observation and
+ * changes the moment a new one arrives.
  */
 export function briefingFactsId(view: CurrentTodayView): string {
   return contentId({
     v: 1,
     fixtureId: view.fixtureId,
     area: view.area,
-    at: view.clock.effectiveAt,
+    at: view.concentration.observedAt,
     pollutant: view.pollutant,
     unit: view.concentration.unit,
     value: view.concentration.value,
