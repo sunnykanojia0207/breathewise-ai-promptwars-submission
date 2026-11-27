@@ -32,7 +32,13 @@ describe("AI telemetry", () => {
     expect(Object.keys(event).sort()).toEqual(
       [...AI_TELEMETRY_ALLOWED_KEYS]
         .sort()
-        .filter((key) => key !== "model" && key !== "guardFailure" && key !== "issuePaths"),
+        .filter(
+          (key) =>
+            key !== "model" &&
+            key !== "guardFailure" &&
+            key !== "issuePaths" &&
+            key !== "numberToken",
+        ),
     );
   });
 

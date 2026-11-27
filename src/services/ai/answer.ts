@@ -12,6 +12,7 @@ import { getAiClient, requestGeneration } from "@/services/ai/client";
 import { answerCacheKey, getCachedAnswer, setCachedAnswer } from "@/services/ai/cache";
 import { buildFallback, type FallbackAnswer } from "@/services/ai/fallback";
 import {
+  firstUnmatchedNumber,
   guardAnswer,
   schemaIssuePaths,
   type GuardBundle,
@@ -286,11 +287,20 @@ export async function answerWithAi(
     const code = GUARD_TO_FAILURE[guarded.failures[0] ?? "schema_invalid"];
     // Field names only (never a value), so a production rejection is diagnosable
     // without logging anything the model wrote.
-    const anonymous =
-      guarded.failures.includes("schema_invalid") || guarded.failures.includes("identifier_leak");
-    const diagnostics = anonymous
-      ? { issuePaths: schemaIssuePaths(guardBundle, candidate).join(",") || "(none)" }
-      : {};
+    // Field names and, for an unmatched number, the token itself: both are the
+    // model's own output, never the reader's words. Enough to fix a prompt without
+    // logging a prompt, a question or a household answer.
+    const diagnostics: Record<string, string> = {};
+    if (
+      guarded.failures.includes("schema_invalid") ||
+      guarded.failures.includes("identifier_leak")
+    ) {
+      diagnostics["issuePaths"] = schemaIssuePaths(guardBundle, candidate).join(",") || "(none)";
+    }
+    if (guarded.failures.includes("numeric_not_in_bundle")) {
+      const stray = firstUnmatchedNumber(guardBundle, candidate);
+      if (stray) diagnostics["numberToken"] = stray.unit ? `${stray.raw} ${stray.unit}` : stray.raw;
+    }
     return finishWith(code, guarded.failures, diagnostics);
   }
 

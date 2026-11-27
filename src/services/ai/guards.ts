@@ -211,6 +211,28 @@ export function schemaIssuePaths(bundle: GuardBundle, candidate: unknown): strin
   );
 }
 
+/**
+ * The first number in the prose that no bundle item carries, e.g. "52" or "18%".
+ *
+ * A model-written value, never user content — used only to make a production
+ * rejection diagnosable. Returns null when every number matched.
+ */
+export function firstUnmatchedNumber(
+  bundle: GuardBundle,
+  candidate: unknown,
+): { raw: string; unit: string | null } | null {
+  const parsed = SCHEMAS[bundle.workflow].safeParse(candidate);
+  if (!parsed.success) return null;
+  for (const text of collectStrings(parsed.data)) {
+    for (const scanned of scanNumbers(text)) {
+      if (bundle.items.every((item) => !matchesBundleValue(item, scanned.value))) {
+        return { raw: scanned.raw.slice(0, 16), unit: scanned.unit };
+      }
+    }
+  }
+  return null;
+}
+
 export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResult {
   const failures: GuardFailure[] = [];
   const schema = SCHEMAS[bundle.workflow];

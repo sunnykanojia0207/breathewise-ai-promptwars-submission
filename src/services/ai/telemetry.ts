@@ -25,6 +25,8 @@ export const AI_TELEMETRY_ALLOWED_KEYS = [
   "evidenceCount",
   /** Field names of a schema rejection — never a value from the model. */
   "issuePaths",
+  /** A number the model wrote that no bundle item carries, e.g. "52" or "18%". */
+  "numberToken",
   "durationMs",
 ] as const;
 
