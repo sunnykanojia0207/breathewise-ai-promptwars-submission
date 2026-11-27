@@ -68,6 +68,8 @@ export const GUARD_FAILURES = [
   "priority_mismatch",
   /** Phase 3.9 (OD-3.24): a what-if answer asserted a universal verdict. */
   "universal_verdict",
+  /** The prose printed an internal evidence id (e.g. `aq.cleanest`) instead of words. */
+  "identifier_leak",
 ] as const;
 
 export type GuardFailure = (typeof GUARD_FAILURES)[number];
@@ -85,6 +87,7 @@ export const GUARD_TO_FAILURE: Record<GuardFailure, AiFailureCode> = {
   unit_mismatch: "AI_INVALID_OUTPUT",
   priority_mismatch: "AI_INVALID_OUTPUT",
   universal_verdict: "AI_INVALID_OUTPUT",
+  identifier_leak: "AI_INVALID_OUTPUT",
 };
 
 /**

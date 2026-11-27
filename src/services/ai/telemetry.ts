@@ -96,6 +96,13 @@ export function logAiEvent(input: Record<string, unknown>): AiTelemetryEvent {
   const event = redactAiEvent(input);
   ring.push(event);
   if (ring.length > RING_SIZE) ring.shift();
+  // Name-only diagnostics for the platform log (Phase 6). The payload has already
+  // been reduced to allowlisted keys — workflow, outcome, failure code, guard
+  // observation, counts, duration — so no prompt, question, household answer or key
+  // can appear. Emitted for rejections only, so a healthy request stays quiet.
+  if (process.env.NODE_ENV === "production" && event.outcome !== "ok") {
+    console.error(`[ai] ${JSON.stringify(event)}`);
+  }
   return event;
 }
 

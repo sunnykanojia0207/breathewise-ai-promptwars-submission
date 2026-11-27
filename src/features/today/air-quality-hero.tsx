@@ -1,6 +1,8 @@
 "use client";
 
 import { useLocale } from "@/components/providers/locale-provider";
+import { scopeKeyFor } from "@/lib/provenance-copy";
+import type { DataMode } from "@/contracts/air-quality";
 import { AirLedger } from "@/components/ds/air-ledger";
 import { AbsenceNote } from "@/components/ds/absence-note";
 import { BandMeter } from "@/components/ds/band-meter";
@@ -58,7 +60,13 @@ function agePhrase(t: Translate, bucket: AgeBucket | null): string | null {
   return t(key, { count: bucket.value });
 }
 
-export function AirQualityHero({ view }: { view: TodayView }) {
+export function AirQualityHero({
+  view,
+  dataMode,
+}: {
+  view: TodayView;
+  dataMode?: DataMode | undefined;
+}) {
   const { t, locale } = useLocale();
   const age = agePhrase(t, view.freshness.ageBucket);
 
@@ -183,7 +191,7 @@ export function AirQualityHero({ view }: { view: TodayView }) {
       </div>
 
       <p className="t-body-lg measure mt-4 text-[var(--text-secondary)]">
-        {t(MEANING_KEY[view.band.nameKey])}
+        {t(MEANING_KEY[view.band.nameKey], { scope: t(scopeKeyFor(dataMode)) })}
       </p>
 
       {notice ? (

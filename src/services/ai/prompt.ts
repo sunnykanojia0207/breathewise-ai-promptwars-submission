@@ -78,13 +78,21 @@ export const SYSTEM_RULES: readonly SystemRule[] = [
     id: "S10",
     text: "Return JSON only, matching the workflow schema, with no extra fields, no prose wrapper and no markdown.",
   },
+  {
+    id: "S11",
+    text: 'Never print an internal evidence identifier (such as `aq.cleanest`, `band.current` or `rule.shift_outdoor_to_cleanest_window`) in prose. Name the fact in the reader\'s words: "the cleanest forecast window", "the current reading", "the supplied rule".',
+  },
+  {
+    id: "S12",
+    text: "Use only the times present in the bundle. Never invent, round, shift or translate a timestamp, and never present a forecast point as an observation: the bundle's `at` is when the reading applies, while forecast points are predictions for later.",
+  },
 ];
 
 export const WORKFLOW_TASK: Record<AiWorkflow, string> = {
   briefing:
-    "Task: summarise the day from the bundle. Restate only the supplied rule actions; never add an action.",
+    "Task: summarise the day from the bundle in plain language. Restate only the supplied rules, using their ids only as `actions[].ruleId` — never inside a sentence. Describe the reading as a regional model estimate, never as a station measurement, and keep the observation time separate from the forecast times.",
   copilot:
-    "Task: answer the reader's question from the bundle. If it is out of scope, return the refusal shape with exactly two redirects.",
+    "Task: answer the reader's question from the bundle in plain language. Explaining what a pollutant is and what the supplied numbers mean generally is in scope, including when the reader says \"for me\"; predicting one person's health outcome, diagnosing or recommending treatment is not. If the request is out of scope, return the refusal shape with exactly two redirects.",
   "indoor-coach":
     "Task: order and word the supplied indoor rules. priorityOrder must be a permutation of the supplied rule ids.",
   "what-if":

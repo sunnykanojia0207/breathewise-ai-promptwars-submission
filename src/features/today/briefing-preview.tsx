@@ -5,6 +5,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Illustration } from "@/components/art/illustration";
 import { AiBriefing } from "@/features/ai/ai-briefing";
+import type { DataMode } from "@/contracts/air-quality";
 import { copilotHref } from "@/lib/navigation";
 import type { CurrentTodayView } from "@/domain/today";
 
@@ -20,7 +21,15 @@ import type { CurrentTodayView } from "@/domain/today";
  * briefing route recomputes it and rejects a mismatch with `400`, which is what
  * stops a request built for another day or area from being narrated.
  */
-export function BriefingPreview({ view, factsId }: { view: CurrentTodayView; factsId: string }) {
+export function BriefingPreview({
+  view,
+  dataMode,
+  factsId,
+}: {
+  view: CurrentTodayView;
+  dataMode?: DataMode | undefined;
+  factsId: string;
+}) {
   const { t } = useLocale();
 
   return (
@@ -39,7 +48,7 @@ export function BriefingPreview({ view, factsId }: { view: CurrentTodayView; fac
       </div>
 
       <div className="mt-3">
-        <AiBriefing view={view} factsId={factsId} />
+        <AiBriefing view={view} dataMode={dataMode} factsId={factsId} />
       </div>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">

@@ -2,6 +2,8 @@
 
 import { Clock, Info } from "lucide-react";
 import { useLocale } from "@/components/providers/locale-provider";
+import { scopeKeyFor } from "@/lib/provenance-copy";
+import type { DataMode } from "@/contracts/air-quality";
 import { Badge } from "@/components/ui/badge";
 import type { LimitationCode } from "@/contracts/fixture";
 import type { CurrentTodayView } from "@/domain/today";
@@ -50,7 +52,13 @@ const LIMITATION_KEY: Record<LimitationCode, MessageKey> = {
  * Each tile carries its own evidence point and its own limitation, so a reader can
  * disagree with the action without discarding the whole plan.
  */
-export function PlanTimeline({ view }: { view: CurrentTodayView }) {
+export function PlanTimeline({
+  view,
+  dataMode,
+}: {
+  view: CurrentTodayView;
+  dataMode?: DataMode | undefined;
+}) {
   const { t, locale } = useLocale();
   const { plan, personalised } = usePersonalisedPlan(view);
   const ledger = usePlanLedger(view.clock.effectiveAt);
@@ -89,6 +97,7 @@ export function PlanTimeline({ view }: { view: CurrentTodayView }) {
             const band = classifyConcentration(view.pollutant, item.evidence.value);
             const actionKey = `today.plan.rule.${item.ruleId}.action` as MessageKey;
             const reasonKey = `today.plan.rule.${item.ruleId}.reason` as MessageKey;
+            const scope = t(scopeKeyFor(dataMode));
             const time = formatTime(item.evidence.at, locale);
             const id = planItemId(item);
 
@@ -115,6 +124,7 @@ export function PlanTimeline({ view }: { view: CurrentTodayView }) {
                   {t(reasonKey, {
                     time,
                     value: item.evidence.value,
+                    scope,
                   })}
                 </p>
 

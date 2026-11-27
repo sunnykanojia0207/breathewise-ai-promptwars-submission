@@ -26,7 +26,8 @@ export type { ClockInfo };
  *                       failed. Always carries `fallbackFrom` and is labelled as
  *                       demo wherever it appears (AGENTS.md §5.7).
  */
-export type DataMode = "live" | "cached" | "demo" | "demo_fallback";
+export type { DataMode } from "@/contracts/air-quality";
+import type { DataMode } from "@/contracts/air-quality";
 
 export interface AirQualitySnapshot {
   provider: { id: string; label: string; clockMode: "scenario" | "real"; live: boolean };

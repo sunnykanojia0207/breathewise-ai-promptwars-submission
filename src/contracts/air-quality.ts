@@ -64,3 +64,13 @@ export const PROVIDER_INDEX_DISCLOSURE =
 
 /** Where every live value came from, quoted by the API, the UI and the docs. */
 export const OPEN_METEO_ATTRIBUTION = "Air-quality data by Open-Meteo" as const;
+
+/**
+ * Where a served value came from, as reported to the client (Phase 2.2).
+ *
+ * Declared in the contract layer rather than the provider service so UI code can
+ * name the four modes without importing a service module (the lint rule that keeps
+ * UI off `@/services/*` is deliberate). The service re-exports this type, so there
+ * is exactly one definition.
+ */
+export type DataMode = "live" | "cached" | "demo" | "demo_fallback";

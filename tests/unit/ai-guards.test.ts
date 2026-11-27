@@ -233,3 +233,72 @@ describe("guardAnswer — workflow-specific structure", () => {
     expect(guardAnswer(briefingBundle, null)).toEqual({ ok: false, failures: ["schema_invalid"] });
   });
 });
+
+describe("clock expressions are time, not concentrations (Phase 2A)", () => {
+  // A legitimate sentence about when to go outside was rejected because "5 am" was
+  // scanned as the number 5 and 5 is not in the bundle. Times are stripped; values
+  // are not.
+  const accepted = [
+    "Go out around 5 am, before the traffic rises.",
+    "Go out around 5 a.m. tomorrow.",
+    "Go out around 5 PM if you can.",
+    "The cleanest window is at 05:00.",
+    "The cleanest window is at 5:30.",
+    "Go out by 5 o'clock.",
+    "सुबह 5 बजे बाहर निकलें।",
+    "The forecast for 27 November looks calmer.",
+  ];
+
+  for (const sentence of accepted) {
+    it(`does not treat a time as a value: ${sentence}`, () => {
+      expect(scanNumbers(sentence)).toEqual([]);
+    });
+  }
+
+  it("still rejects an invented concentration in the same sentence", () => {
+    const answer = briefingAnswer({
+      summary: "Air is moderate at 5 am, well below 1234 µg/m³ later.",
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
+  });
+
+  it("accepts a bundle value written beside a clock time", () => {
+    const answer = briefingAnswer({
+      summary: "Air is 86 µg/m³ now and eases by 5 pm, before the evening rise.",
+    });
+    expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
+  });
+});
+
+describe("evidence identifiers stay out of prose (Phase 3)", () => {
+  it("rejects an answer whose sentence prints an evidence id", () => {
+    const answer = briefingAnswer({
+      meaning: "The cleanest window is modeled with an id of aq.peak inside the bundle.",
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("rejects a rule id printed in a sentence", () => {
+    const answer = briefingAnswer({
+      limitation: "See rule.ventilate_before_peak for the timing.",
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("accepts ids where they belong: evidenceIds and actions[].ruleId", () => {
+    expect(guardAnswer(briefingBundle, briefingAnswer()).ok).toBe(true);
+  });
+
+  it("does not mistake a pollutant name for an identifier", () => {
+    const answer = briefingAnswer({
+      meaning: "PM2.5 is the pollutant behind the band, and PM10 is reported beside it.",
+    });
+    expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
+  });
+});

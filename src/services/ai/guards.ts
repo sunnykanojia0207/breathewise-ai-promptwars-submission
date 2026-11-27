@@ -73,7 +73,16 @@ const CONSTANT_PATTERNS: readonly RegExp[] = [
   /\b\d{1,2}-hour(?:ly)?\b/gi,
   /\bthree-hourly\b/gi,
   /\b\d{4}-\d{2}-\d{2}T[\d:.]+Z?\b/g,
-  /\b\d{1,2}:\d{2}\b/g,
+  // Clock expressions are times, not concentrations. All of the accepted forms are
+  // stripped before scanning: "05:00", "5:00", "5 am", "5 a.m.", "5 PM",
+  // "5 p.m.", "5 o'clock", Hindi "5 बजे", and "27 November". Stripping them keeps
+  // the concentration check strict — every *value* still has to be in the bundle —
+  // while stopping a legitimate time from rejecting an otherwise correct answer.
+  /\b\d{1,2}:\d{2}(?::\d{2})?\b/g,
+  /\b\d{1,2}(?:[.:]\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)\b/gi,
+  /\b\d{1,2}\s?o'?clock\b/gi,
+  /\d{1,2}\s*बजे/g,
+  /\b\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/gi,
 ];
 
 const UNIT_ALIASES: readonly (readonly [RegExp, string])[] = [
@@ -141,6 +150,31 @@ function matchesBundleValue(item: GuardItem, value: number): boolean {
 }
 
 /** Every string in the answer, so numbers cannot hide in one field only. */
+/** Strings that are prose. Identifiers live in `evidenceIds`, not in sentences. */
+const PROSE_SKIP_KEYS = new Set(["evidenceIds", "priorityOrder", "ruleId", "dimension"]);
+
+/**
+ * An internal evidence id must never appear in user-facing prose.
+ *
+ * A live generation produced "…modeled with an id of aq.cleanest", which is true but
+ * unreadable. The prompt now forbids it and this check enforces it: the answer is
+ * rejected and the deterministic fallback is shown instead.
+ */
+const EVIDENCE_ID_IN_PROSE = /\b(?:aq|band|rule|indoor|journey|community|cov)\.[a-z0-9_-]+/;
+
+function collectProse(value: unknown, out: string[] = [], key?: string): string[] {
+  if (typeof value === "string") {
+    if (key === undefined || !PROSE_SKIP_KEYS.has(key)) out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const entry of value) collectProse(entry, out, key);
+  } else if (value !== null && typeof value === "object") {
+    for (const [entryKey, entry] of Object.entries(value as Record<string, unknown>)) {
+      collectProse(entry, out, entryKey);
+    }
+  }
+  return out;
+}
+
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
   else if (Array.isArray(value)) for (const entry of value) collectStrings(entry, out);
@@ -198,6 +232,15 @@ export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResul
           );
           if (!sameUnit) failures.push("unit_mismatch");
         }
+      }
+    }
+  }
+
+  if (failures.length === 0) {
+    for (const text of collectProse(answer)) {
+      if (EVIDENCE_ID_IN_PROSE.test(text)) {
+        failures.push("identifier_leak");
+        break;
       }
     }
   }

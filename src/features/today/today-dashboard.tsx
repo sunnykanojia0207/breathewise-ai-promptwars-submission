@@ -8,6 +8,7 @@ import { PlanTimeline } from "@/features/today/plan-timeline";
 import { QuickNav } from "@/features/today/quick-nav";
 import { HouseholdSummary } from "@/features/household/household-summary";
 import type { TodayView } from "@/domain/today";
+import type { DataMode } from "@/contracts/air-quality";
 
 /**
  * Screen order follows the questions a person actually asks, not the data model:
@@ -17,9 +18,12 @@ import type { TodayView } from "@/domain/today";
  */
 export function TodayDashboard({
   view,
+  dataMode,
   factsId,
 }: {
   view: TodayView;
+  /** Where these numbers came from, so copy can name it accurately (R-82). */
+  dataMode?: DataMode | undefined;
   /** Hash of the current facts, computed on the server; `null` when there are none. */
   factsId: string | null;
 }) {
@@ -33,7 +37,7 @@ export function TodayDashboard({
         data-testid="today-dashboard"
         data-currency={view.currency}
       >
-        <AirQualityHero view={view} />
+        <AirQualityHero view={view} dataMode={dataMode} />
         <QuickNav />
       </div>
     );
@@ -41,7 +45,7 @@ export function TodayDashboard({
 
   return (
     <div className="space-y-6 sm:space-y-8" data-testid="today-dashboard" data-currency="current">
-      <AirQualityHero view={view} />
+      <AirQualityHero view={view} dataMode={dataMode} />
       {view.live ? (
         <LiveAirPanel
           live={view.live}
@@ -52,8 +56,8 @@ export function TodayDashboard({
       ) : null}
       <HouseholdSummary />
       <ForecastChart view={view} />
-      <PlanTimeline view={view} />
-      <BriefingPreview view={view} factsId={factsId ?? ""} />
+      <PlanTimeline view={view} dataMode={dataMode} />
+      <BriefingPreview view={view} dataMode={dataMode} factsId={factsId ?? ""} />
       <QuickNav />
     </div>
   );

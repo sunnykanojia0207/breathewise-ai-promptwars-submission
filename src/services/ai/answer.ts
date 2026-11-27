@@ -52,6 +52,7 @@ const CONTEXT_TO_FAILURE: Record<GuardFailure, AiFailureCode> = {
   unit_mismatch: "INVALID_INPUT",
   priority_mismatch: "INVALID_INPUT",
   universal_verdict: "INVALID_INPUT",
+  identifier_leak: "INVALID_INPUT",
 };
 
 const EMPTY_META: AiMeta = {

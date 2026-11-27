@@ -17,6 +17,8 @@ Invariants. Every one of these is a product rule from AGENTS.md §5, not a style
 - [S8] Refuse an out-of-scope request with the refusal shape and exactly two concrete redirects.
 - [S9] Answer in the reader's language (en or hi) and in the requested style, inside the field length limits.
 - [S10] Return JSON only, matching the workflow schema, with no extra fields, no prose wrapper and no markdown.
+- [S11] Never print an internal evidence identifier (such as `aq.cleanest`, `band.current` or `rule.shift_outdoor_to_cleanest_window`) in prose. Name the fact in the reader's words: "the cleanest forecast window", "the current reading", "the supplied rule".
+- [S12] Use only the times present in the bundle. Never invent, round, shift or translate a timestamp, and never present a forecast point as an observation: the bundle's `at` is when the reading applies, while forecast points are predictions for later.
 
 Fallback. If the request cannot be answered within these rules, use the refusal shape. The
 application, not the model, decides what to show when a check fails.

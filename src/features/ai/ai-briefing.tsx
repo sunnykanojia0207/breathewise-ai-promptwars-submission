@@ -8,6 +8,8 @@ import { useAiStatus } from "@/features/ai/ai-status";
 import { useConsent } from "@/components/providers/consent-provider";
 import { useHousehold } from "@/components/providers/household-provider";
 import { useLocale } from "@/components/providers/locale-provider";
+import { scopeKeyFor } from "@/lib/provenance-copy";
+import type { DataMode } from "@/contracts/air-quality";
 import { usePersonalisedPlan } from "@/features/household/use-personalised-plan";
 import { briefingAnswerSchema, type BriefingAnswer } from "@/contracts/ai/briefing";
 import type { AiFailureCode } from "@/contracts/errors";
@@ -67,7 +69,15 @@ const RETRYABLE = new Set<AiFailureCode>([
 
 const RULE_IDS = new Set<string>(PLAN_RULES);
 
-export function AiBriefing({ view, factsId }: { view: CurrentTodayView; factsId: string }) {
+export function AiBriefing({
+  view,
+  dataMode,
+  factsId,
+}: {
+  view: CurrentTodayView;
+  dataMode?: DataMode | undefined;
+  factsId: string;
+}) {
   const { t, locale } = useLocale();
   const { snapshot } = useConsent();
   const { status: householdStatus, household, profile } = useHousehold();
@@ -181,6 +191,7 @@ export function AiBriefing({ view, factsId }: { view: CurrentTodayView; factsId:
             {written
               ? written.answer.summary
               : t("today.briefing.summary", {
+                  scope: t(scopeKeyFor(dataMode)),
                   band: t(local.summary.bandKey),
                   value: local.summary.value,
                   peak: local.summary.peak.value,

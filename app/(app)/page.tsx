@@ -5,7 +5,7 @@ import { getLocale } from "@/lib/locale";
 import { getTodayResult, SnapshotUnavailableError } from "@/services/today";
 import { briefingFactsId } from "@/services/ai/briefing";
 import type { TodayView } from "@/domain/today";
-import type { AirQualitySnapshot } from "@/services/air-quality/snapshot";
+import type { AirQualitySnapshot, DataMode } from "@/services/air-quality/snapshot";
 import { isDataScenario, type DataScenario } from "@/services/air-quality/scenarios";
 import { TodayDashboard } from "@/features/today/today-dashboard";
 import { TodayError, TodaySkeleton, TodayUnavailable } from "@/features/today/today-states";
@@ -49,11 +49,13 @@ function reasonFromSnapshot(snapshot: AirQualitySnapshot) {
 async function TodayData({ scenario }: { scenario?: DataScenario | undefined }) {
   let view: TodayView | null = null;
   let unavailable: AirQualitySnapshot | null = null;
+  let dataMode: DataMode | undefined;
   let detail: string | undefined;
 
   try {
     const result = await getTodayResult({ scenario });
     view = result.view;
+    dataMode = result.snapshot.dataMode;
   } catch (error) {
     if (error instanceof SnapshotUnavailableError) unavailable = error.snapshot;
     else detail = error instanceof Error ? error.message : "Unknown fixture error";
@@ -74,6 +76,7 @@ async function TodayData({ scenario }: { scenario?: DataScenario | undefined }) 
   return (
     <TodayDashboard
       view={view}
+      dataMode={dataMode}
       factsId={view.currency === "current" ? briefingFactsId(view) : null}
     />
   );

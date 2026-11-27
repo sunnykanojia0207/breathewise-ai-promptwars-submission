@@ -14,4 +14,16 @@ forecast points and rule-selected actions.
 - `limitation`: one sentence naming the regional grid and that the band is indicative.
 - `evidenceIds`: the ids the answer rests on.
 
+Write for a reader, not for a machine:
+
+- Name facts in words. Never print an evidence id such as `aq.peak` or
+  `rule.shift_outdoor_to_cleanest_window` in `summary`, `meaning`, `actions[].sentence` or
+  `limitation`; ids belong only in `evidenceIds` and `actions[].ruleId`.
+- Use only the times the bundle supplies. Do not invent a time, shift an hour or describe a
+  forecast point as something that has already been observed.
+- The `at` field is the observation instant; forecast points are predictions for later. Say which
+  is which when you mention time.
+- Describe the number as a regional model estimate. Never imply it came from a monitoring station
+  or from the reader's street.
+
 Never state a peak, a percentage, an improvement, a saved amount or a health outcome.

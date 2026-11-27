@@ -93,6 +93,8 @@ describe("prompt versions", () => {
       "S8",
       "S9",
       "S10",
+      "S11",
+      "S12",
     ]);
     const joined = SYSTEM_RULES.map((rule) => rule.text).join(" ");
     for (const phrase of [
