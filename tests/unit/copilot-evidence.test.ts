@@ -59,6 +59,15 @@ describe("evidenceFromTodayView", () => {
     expect(JSON.stringify(evidence)).not.toMatch(/\bAQI\b/);
   });
 
+  it("names the pollutant the way a reader reads it, not as a provider code", () => {
+    // A live answer said "a pm2_5 concentration of 50.8 µg/m³" because the label was
+    // the raw provider code. The label is what the model copies.
+    const { evidence } = evidenceFromTodayView(currentView());
+    const current = evidence.find((item) => item.id === "aq.current");
+    expect(current?.label).toBe("PM2.5 concentration");
+    expect(JSON.stringify(evidence)).not.toContain("pm2_5");
+  });
+
   it("has no indoor, journey or community id", () => {
     const { evidence, rules } = evidenceFromTodayView(currentView());
     for (const id of [...evidence.map((item) => item.id), ...rules.map((rule) => rule.id)]) {

@@ -19,6 +19,7 @@ import {
   type EvidenceScope,
 } from "@/contracts/ai/shared";
 import type { GuardFailure } from "@/contracts/errors";
+import { displayTime } from "@/services/ai/display-time";
 
 /**
  * The only way an AI context bundle is built (Phase 3.4, OD-3.5).
@@ -60,7 +61,11 @@ const evidenceItemSchema = z
     /** `null` for a categorical fact (a band name), never `0` as a stand-in. */
     value: z.number().finite().nullable(),
     unit: z.string().min(1).max(16).nullable(),
-    at: z.string().min(10).max(32),
+    /**
+     * A display time in IST, not an ISO timestamp: a live answer copied the raw
+     * value into prose, and the model can only copy what the bundle carries.
+     */
+    at: z.string().min(10).max(32).transform(displayTime),
     isDemo: z.boolean(),
     resolution: z.string().min(2).max(64).nullable(),
     limitationCodes: z.array(z.string().min(2).max(48)).max(6),
@@ -214,7 +219,7 @@ export function buildAiContext(input: AiContextInput): AiContextResult {
     language: language.data,
     style: style.data,
     promptVersion: AI_PROMPT_VERSION,
-    at: at.data,
+    at: displayTime(at.data),
     question,
     history,
     items,

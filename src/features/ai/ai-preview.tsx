@@ -16,7 +16,7 @@ import { ScopeChip } from "@/features/ai/scope-chip";
  * What is left is the honest part: the label says **Example — not generated
  * output**, the wording is the app's own, and the scope chip describes what a real
  * request would be allowed to see. Nothing here claims to be produced by a model,
- * because in this build no model is configured.
+ * because this panel makes no request.
  */
 export function AiPreview() {
   const { t } = useLocale();

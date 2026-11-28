@@ -65,7 +65,9 @@ export function AiMethodology() {
             ? t("methodology.ai.modelConfigured", { model })
             : t("methodology.ai.modelNotConfigured")}
         </p>
-        <p className="t-caption text-[var(--text-muted)]">{t("methodology.ai.disabledNote")}</p>
+        <p className="t-caption text-[var(--text-muted)]">
+          {configured ? t("methodology.ai.enabledNote") : t("methodology.ai.disabledNote")}
+        </p>
       </div>
 
       <dl className="grid gap-4 sm:grid-cols-2">

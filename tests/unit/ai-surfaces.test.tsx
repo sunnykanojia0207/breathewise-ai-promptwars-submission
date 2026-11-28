@@ -228,7 +228,7 @@ describe("AiDisclosure — the list matches the gate", () => {
     );
   });
 
-  it("always names what is never sent, and states that this build sends nothing", () => {
+  it("always names what is never sent, and says nothing has left when no model is configured", () => {
     wrap(<AiDisclosure />);
     const node = screen.getByTestId("ai-disclosure");
     for (const key of [
@@ -241,6 +241,16 @@ describe("AiDisclosure — the list matches the gate", () => {
     }
     expect(node).toHaveTextContent(DICTIONARIES.en["ai.disclosure.disabled"]);
     expect(node).toHaveTextContent("ai.google.dev/gemini-api/docs/pricing");
+  });
+
+  it("states that a request leaves only on Ask when a model is configured", async () => {
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) =>
+      String(input).includes("/api/health/ready") ? ready(true) : json({}, 404),
+    );
+    wrap(<AiDisclosure />);
+    const node = screen.getByTestId("ai-disclosure");
+    await waitFor(() => expect(node).toHaveTextContent(DICTIONARIES.en["ai.disclosure.live"]));
+    expect(node).not.toHaveTextContent(DICTIONARIES.en["ai.disclosure.disabled"]);
   });
 });
 

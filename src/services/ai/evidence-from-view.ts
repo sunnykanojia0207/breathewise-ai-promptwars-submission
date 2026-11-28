@@ -5,6 +5,15 @@ import type { ProviderObservation } from "@/services/air-quality/provider";
 import type { DataMode } from "@/services/air-quality/snapshot";
 import { evidenceFromObservation } from "@/services/ai/evidence-from-observation";
 import type { CurrentTodayView } from "@/domain/today";
+import type { Pollutant } from "@/contracts/fixture";
+
+/**
+ * The view carries a provider code (`pm2_5`); a reader reads "PM2.5". A live
+ * answer wrote "a pm2_5 concentration of 50.8 µg/m³" because the label was the
+ * raw code, so the label is now the reader's word. Exhaustive by type: a new
+ * pollutant cannot ship without a name.
+ */
+const POLLUTANT_LABEL: Record<Pollutant, string> = { pm2_5: "PM2.5" };
 
 export interface TodayEvidenceExtras {
   /** The provider observation the view was built from, when there is one. */
@@ -42,7 +51,7 @@ export function evidenceFromTodayView(
     {
       id: "aq.current",
       scope: "aq",
-      label: `${view.pollutant} concentration`,
+      label: `${POLLUTANT_LABEL[view.pollutant]} concentration`,
       kind: view.concentration.kind,
       value: view.concentration.value,
       unit: view.concentration.unit,

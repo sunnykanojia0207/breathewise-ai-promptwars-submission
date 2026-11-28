@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/providers/locale-provider";
+import { useAiStatus } from "@/features/ai/ai-status";
 import type { MessageKey } from "@/lib/i18n";
 
 /**
@@ -36,6 +37,11 @@ export function AiDisclosure({
   className?: string;
 }) {
   const { t } = useLocale();
+  // The status line was a fixture-era sentence ("none of this has left this
+  // browser"). It is only true in a build that cannot call a model, so it now
+  // follows the same probe the badge uses instead of asserting a state.
+  const runtime = useAiStatus();
+  const configured = runtime.state === "ready" && runtime.configured;
 
   return (
     <div data-testid="ai-disclosure" className={className}>
@@ -74,7 +80,7 @@ export function AiDisclosure({
       </div>
 
       <p className="t-caption mt-3 rounded-[var(--radius-sm)] bg-[var(--bg-sunken)] p-2 text-[var(--text-secondary)]">
-        {t("ai.disclosure.disabled")}
+        {t(configured ? "ai.disclosure.live" : "ai.disclosure.disabled")}
       </p>
 
       {showDataUse ? (

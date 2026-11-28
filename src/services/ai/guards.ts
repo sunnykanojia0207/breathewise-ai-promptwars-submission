@@ -70,6 +70,11 @@ const SCHEMAS = {
 const CONSTANT_PATTERNS: readonly RegExp[] = [
   /\bPM\s?2\.5\b/gi,
   /\bPM\s?10\b/gi,
+  // The same pollutant named in Devanagari. A Hindi answer that wrote "पीएम2.5"
+  // was rejected for the 2.5 inside the name, because only the Latin form was
+  // recognised. These are names, so the digits are stripped like PM2.5's.
+  /पीएम\s?2\.5/g,
+  /पीएम\s?10/g,
   // Provider codes are names, not values: "pm2_5", "no2", "so2", "o3". A model
   // that writes "52.5 µg/m³ of pm2_5" is citing a pollutant, and the digits inside
   // the code must not be scanned as concentrations.
@@ -87,6 +92,10 @@ const CONSTANT_PATTERNS: readonly RegExp[] = [
   /\b\d{1,2}\s?o'?clock\b/gi,
   /\d{1,2}\s*बजे/g,
   /\b\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/gi,
+  // A year is a time, not a reading: the bundle now carries "28 Nov 2026, 21:00 IST",
+  // and without this the 2026 inside a display time it handed the model was scanned
+  // as an unsupported concentration. No pollutant value is a four-digit year.
+  /\b(?:19|20)\d{2}\b/g,
 ];
 
 const UNIT_ALIASES: readonly (readonly [RegExp, string])[] = [
@@ -158,13 +167,18 @@ function matchesBundleValue(item: GuardItem, value: number): boolean {
 const PROSE_SKIP_KEYS = new Set(["evidenceIds", "priorityOrder", "ruleId", "dimension"]);
 
 /**
- * An internal evidence id must never appear in user-facing prose.
+ * A machine token must never appear in user-facing prose.
  *
  * A live generation produced "…modeled with an id of aq.cleanest", which is true but
  * unreadable. The prompt now forbids it and this check enforces it: the answer is
  * rejected and the deterministic fallback is shown instead.
+ *
+ * A raw ISO timestamp is the same leak. The bundle carries display times ("28 Nov
+ * 2026, 21:00 IST"), so a timestamp in prose cannot have been copied from it — it was
+ * invented, which S12 forbids.
  */
-const EVIDENCE_ID_IN_PROSE = /\b(?:aq|band|rule|indoor|journey|community|cov)\.[a-z0-9_-]+/;
+const IDENTIFIER_IN_PROSE =
+  /\b(?:aq|band|rule|indoor|journey|community|cov)\.[a-z0-9_-]+|\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 function collectProse(value: unknown, out: string[] = [], key?: string): string[] {
   if (typeof value === "string") {
@@ -175,15 +189,6 @@ function collectProse(value: unknown, out: string[] = [], key?: string): string[
     for (const [entryKey, entry] of Object.entries(value as Record<string, unknown>)) {
       collectProse(entry, out, entryKey);
     }
-  }
-  return out;
-}
-
-function collectStrings(value: unknown, out: string[] = []): string[] {
-  if (typeof value === "string") out.push(value);
-  else if (Array.isArray(value)) for (const entry of value) collectStrings(entry, out);
-  else if (value !== null && typeof value === "object") {
-    for (const entry of Object.values(value as Record<string, unknown>)) collectStrings(entry, out);
   }
   return out;
 }
@@ -282,7 +287,7 @@ export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResul
 
   if (failures.length === 0) {
     for (const text of collectProse(answer)) {
-      if (EVIDENCE_ID_IN_PROSE.test(text)) {
+      if (IDENTIFIER_IN_PROSE.test(text)) {
         failures.push("identifier_leak");
         break;
       }

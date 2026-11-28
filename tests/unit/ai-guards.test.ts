@@ -295,6 +295,21 @@ describe("evidence identifiers stay out of prose (Phase 3)", () => {
     expect(guardAnswer(briefingBundle, briefingAnswer()).ok).toBe(true);
   });
 
+  it("rejects a raw ISO timestamp in a sentence", () => {
+    // The bundle carries display times, so a timestamp in prose was invented.
+    const answer = briefingAnswer({
+      meaning: "The reading applies at 2026-11-28T15:30:00.000Z.",
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("accepts the display time the bundle actually carries", () => {
+    const answer = briefingAnswer({ meaning: "The reading applies at 21:00 IST today." });
+    expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
+  });
+
   it("does not mistake a pollutant name for an identifier", () => {
     const answer = briefingAnswer({
       meaning: "PM2.5 is the pollutant behind the band, and PM10 is reported beside it.",
@@ -368,5 +383,88 @@ describe("pollutant codes are names, not values (Phase 6)", () => {
       evidenceIds: ["aq.pm2_5", "band.current"],
     };
     expect(guardAnswer(bundle, answer).ok).toBe(true);
+  });
+});
+
+describe("display times scan to nothing (R1)", () => {
+  // The bundle now carries "28 Nov 2026, 21:00 IST". The year inside it used to be
+  // scanned as a concentration, so an answer quoting the time it was given failed.
+  const times = [
+    "28 Nov 2026, 21:00 IST",
+    "The reading applies at 28 Nov 2026, 21:00 IST.",
+    "05:00 IST",
+    "5:30 PM",
+    "28 Nov 2026",
+    "20 Nov 2026",
+    "1999 and 2026 are years, not readings",
+  ];
+  for (const text of times) {
+    it(`finds no value in: ${text}`, () => {
+      expect(scanNumbers(text)).toEqual([]);
+    });
+  }
+
+  it("accepts a bundle value written beside a display time", () => {
+    const answer = briefingAnswer({
+      meaning: "At 28 Nov 2026, 21:00 IST the reading is 86 µg/m³ in the regional grid.",
+    });
+    expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
+  });
+
+  it("still rejects an unsupported concentration next to a display time", () => {
+    const answer = briefingAnswer({
+      meaning: "At 28 Nov 2026, 21:00 IST the reading is 123 µg/m³ in the regional grid.",
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
+  });
+});
+
+describe("pollutant names in Devanagari (R2)", () => {
+  const hindiBundle: GuardBundle = {
+    workflow: "briefing",
+    items: [
+      { id: "aq.current", scope: "aq", value: 52.5, unit: "µg/m³" },
+      { id: "aq.pm2_5", scope: "aq", value: 52.5, unit: "µg/m³" },
+      { id: "band.current", scope: "band" },
+      { id: "rule.ventilate_before_peak", scope: "rule" },
+    ],
+  };
+
+  it("does not scan the digits inside a Devanagari pollutant name", () => {
+    expect(scanNumbers("पीएम2.5 का स्तर 52.5 µg/m³ है")).toEqual([
+      { raw: "52.5", value: 52.5, unit: "µg/m³" },
+    ]);
+    expect(scanNumbers("पीएम 2.5 और पीएम10 दोनों बताए गए हैं")).toEqual([]);
+    expect(scanNumbers("पीएम 10 भी शामिल है")).toEqual([]);
+  });
+
+  it("accepts a valid Hindi answer that names पीएम2.5", () => {
+    const answer = {
+      summary: "आज पीएम2.5 का स्तर 52.5 µg/m³ है और हवा क्षेत्रीय मॉडल ग्रिड से आँकी गई है।",
+      meaning: "यह बैंड सांकेतिक है और ग्रिड क्षेत्रीय है।",
+      actions: [{ ruleId: "ventilate_before_peak", sentence: "शिखर से पहले कमरे हवादार करें।" }],
+      limitation: "क्षेत्रीय मॉडल ग्रिड, किसी वार्ड का मापन नहीं।",
+      evidenceIds: ["aq.pm2_5", "band.current"],
+    };
+    expect(guardAnswer(hindiBundle, answer).ok).toBe(true);
+  });
+
+  it("still rejects an invented concentration in Hindi", () => {
+    const answer = {
+      summary: "आज पीएम2.5 का स्तर 97 µg/m³ है और हवा क्षेत्रीय मॉडल ग्रिड से आँकी गई है।",
+      meaning: "यह बैंड सांकेतिक है और ग्रिड क्षेत्रीय है।",
+      actions: [{ ruleId: "ventilate_before_peak", sentence: "शिखर से पहले कमरे हवादार करें।" }],
+      limitation: "क्षेत्रीय मॉडल ग्रिड, किसी वार्ड का मापन नहीं।",
+      evidenceIds: ["aq.pm2_5", "band.current"],
+    };
+    const result = guardAnswer(hindiBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
+  });
+
+  it("keeps the English pollutant forms working", () => {
+    expect(scanNumbers("PM2.5 and pm2_5 and PM 10 are names")).toEqual([]);
   });
 });

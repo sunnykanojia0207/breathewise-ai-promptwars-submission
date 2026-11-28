@@ -13,7 +13,7 @@ function evidence(over: Partial<AiEvidenceItem> = {}): AiEvidenceItem {
   return {
     id: "aq.current",
     scope: "aq",
-    label: "pm2_5 concentration",
+    label: "PM2.5 concentration",
     kind: "modelled",
     value: 62,
     unit: "µg/m³",
@@ -197,5 +197,22 @@ describe("buildAiContext — caps and identity", () => {
     if (!result.ok) return;
     expect(result.bundle.id).not.toContain("ventilate");
     expect(result.bundle.id).not.toContain(" ");
+  });
+});
+
+describe("bundle times", () => {
+  it("carries a display time, never the raw ISO timestamp", () => {
+    const result = buildAiContext(input());
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    // 09:00 UTC is 14:30 IST.
+    expect(result.bundle.at).toBe("20 Nov 2026, 14:30 IST");
+    expect(result.bundle.items[0]).toMatchObject({ at: "20 Nov 2026, 14:30 IST" });
+    expect(JSON.stringify(result.bundle)).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
+  });
+
+  it("leaves a value that is not a timestamp alone, so the schema still decides", () => {
+    const result = buildAiContext(input({ at: "not-a-time-at-all" }));
+    expect(result.ok && result.bundle.at).toBe("not-a-time-at-all");
   });
 });

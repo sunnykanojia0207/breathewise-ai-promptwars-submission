@@ -28,6 +28,10 @@ export function evidenceFromCommunityBrief(
   const at = brief.trend.state === "present" ? brief.trend.points[0]!.at : view.clock.effectiveAt;
   const limitations = [...brief.limitationCodes].slice(0, 6);
   const resolution = brief.coverage.resolution;
+  // The brief is a projection of the same view, so it carries the view's own demo
+  // flag. It used to say `true` unconditionally, which told the model that live
+  // model data was a recording.
+  const isDemo = base.evidence[0]?.isDemo ?? true;
 
   const community: AiEvidenceItem[] = [
     {
@@ -41,7 +45,7 @@ export function evidenceFromCommunityBrief(
       value: null,
       unit: null,
       at,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
@@ -53,7 +57,7 @@ export function evidenceFromCommunityBrief(
       value: brief.coverage.horizonHours,
       unit: "h",
       at: view.clock.effectiveAt,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
@@ -65,7 +69,7 @@ export function evidenceFromCommunityBrief(
       value: brief.coverage.stationsConfigured,
       unit: null,
       at: view.clock.effectiveAt,
-      isDemo: true,
+      isDemo,
       resolution,
       limitationCodes: limitations,
     },
