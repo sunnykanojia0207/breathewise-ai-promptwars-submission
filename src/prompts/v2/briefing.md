@@ -29,10 +29,12 @@ Write for a reader, not for a machine:
 - Describe the number as a regional model estimate. Never imply it came from a monitoring station
   or from the reader's street.
 
-Write in words first. Numbers are optional in this workflow and a wrong one discards the whole
-draft, so include one only when it is copied character-for-character from the bundle, with the same
-decimal places. Never approximate ("about 52"), never round (51.7 is not 52), never write a
-percentage, a count of hours, or any figure you derived.
+Write in words, and treat digits as a rare exception: a draft with any unexpected digit is
+discarded whole. Use a digit only for a value copied character-for-character from the bundle, with
+the same decimal places. No digits at all for anything else — no counts ("2 steps"), no ordinals
+("step 2"), no frequencies ("twice", "2 times"), no durations ("2 hours"), no percentages, and no
+approximation of a reading ("about 52", "roughly 70"). Times may be named in words ("this evening",
+"tomorrow morning") and never as a clock value or a timestamp.
 
 Stay inside the field limits, which are enforced: `summary` at most 480 characters (two sentences is
 enough), `meaning` at most 240, each `actions[].sentence` at most 200, `limitation` at most 200. A
