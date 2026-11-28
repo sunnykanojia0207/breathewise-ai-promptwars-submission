@@ -302,3 +302,42 @@ describe("evidence identifiers stay out of prose (Phase 3)", () => {
     expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
   });
 });
+
+describe("identifiers are not values (Phase 6)", () => {
+  // "aq.pm2_5" carries the digit 2 and "aq.o3" the digit 3. Scanning the whole
+  // answer object made citing a PM2.5 or ozone item fail numeric_not_in_bundle.
+  const bundle: GuardBundle = {
+    workflow: "briefing",
+    items: [
+      { id: "aq.current", scope: "aq", value: 86, unit: "µg/m³" },
+      { id: "aq.pm2_5", scope: "aq", value: 86, unit: "µg/m³" },
+      { id: "aq.o3", scope: "aq", value: 121, unit: "µg/m³" },
+      { id: "band.current", scope: "band" },
+      { id: "rule.ventilate_before_peak", scope: "rule" },
+    ],
+  };
+
+  it("accepts an answer that cites an id containing a digit", () => {
+    const answer = {
+      summary: "Fine particles and ozone are both described in the supplied evidence.",
+      meaning: "The band is indicative, and the grid is regional.",
+      actions: [{ ruleId: "ventilate_before_peak", sentence: "Air the rooms before the rise." }],
+      limitation: "Regional model grid, not a ward measurement.",
+      evidenceIds: ["aq.pm2_5", "aq.o3", "band.current"],
+    };
+    expect(guardAnswer(bundle, answer).ok).toBe(true);
+  });
+
+  it("still rejects a number in the prose", () => {
+    const answer = {
+      summary: "Fine particles sit near 92 µg/m³ this morning across the area.",
+      meaning: "The band is indicative, and the grid is regional.",
+      actions: [{ ruleId: "ventilate_before_peak", sentence: "Air the rooms before the rise." }],
+      limitation: "Regional model grid, not a ward measurement.",
+      evidenceIds: ["aq.pm2_5"],
+    };
+    const result = guardAnswer(bundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
+  });
+});

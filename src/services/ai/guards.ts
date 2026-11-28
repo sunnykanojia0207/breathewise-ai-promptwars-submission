@@ -223,7 +223,7 @@ export function firstUnmatchedNumber(
 ): { raw: string; unit: string | null } | null {
   const parsed = SCHEMAS[bundle.workflow].safeParse(candidate);
   if (!parsed.success) return null;
-  for (const text of collectStrings(parsed.data)) {
+  for (const text of collectProse(parsed.data)) {
     for (const scanned of scanNumbers(text)) {
       if (bundle.items.every((item) => !matchesBundleValue(item, scanned.value))) {
         return { raw: scanned.raw.slice(0, 16), unit: scanned.unit };
@@ -254,7 +254,10 @@ export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResul
   }
 
   if (failures.length === 0) {
-    for (const text of collectStrings(answer)) {
+    // Prose only. Scanning the whole object also scanned `evidenceIds`, so citing
+    // "aq.pm2_5" contributed the digit 2 and "aq.o3" the digit 3 — an identifier is
+    // not a value, and treating one as a value rejected correct answers.
+    for (const text of collectProse(answer)) {
       for (const scanned of scanNumbers(text)) {
         const sameValue = bundle.items.filter((item) => matchesBundleValue(item, scanned.value));
         if (sameValue.length === 0) {
