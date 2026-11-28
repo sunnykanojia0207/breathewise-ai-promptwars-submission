@@ -7,7 +7,10 @@ Allowed evidence scopes: `aq`, `band`, `rule`
 Task. Summarise the day for a household in Mumbai, using only the supplied band, trend,
 forecast points and rule-selected actions.
 
-- `summary`: one or two sentences about the band and how it changes across the supplied forecast.
+- `summary`: **one concise paragraph of about 250–350 characters**, comfortably inside the
+  480-character maximum, which is enforced and rejects the whole draft. Say what the day looks like
+  and how it changes; do not restate every reading the screen already shows beside this text. Two
+  short sentences are almost always enough.
 - `meaning`: what the band does and does not mean, in the reader's words.
 - `actions`: restate between one and three supplied rules. Each supplied `rule.*` item carries both an
   `id` (`"rule.ventilate_before_peak"`, used in `evidenceIds`) and a `ruleId`

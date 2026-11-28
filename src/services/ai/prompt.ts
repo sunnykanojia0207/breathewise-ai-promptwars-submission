@@ -1,6 +1,6 @@
 import "server-only";
 
-import { AI_PROMPT_VERSION, type AiWorkflow } from "@/contracts/ai/shared";
+import { AI_PROMPT_VERSION, type AiLanguage, type AiWorkflow } from "@/contracts/ai/shared";
 import { briefingAnswerJsonSchema } from "@/contracts/ai/briefing";
 import { copilotResponseJsonSchema } from "@/contracts/ai/copilot";
 import { indoorCoachAnswerJsonSchema } from "@/contracts/ai/indoor-coach";
@@ -94,9 +94,15 @@ export const WORKFLOW_TASK: Record<AiWorkflow, string> = {
   copilot:
     "Task: answer the reader's question from the bundle in plain language. Explaining what a pollutant is and what the supplied numbers mean generally is in scope, including when the reader says \"for me\"; predicting one person's health outcome, diagnosing or recommending treatment is not. If the request is out of scope, return the refusal shape with exactly two redirects.",
   "indoor-coach":
-    "Task: order and word the supplied indoor rules. priorityOrder must be a permutation of the supplied rule ids.",
+    "Task: order and word the supplied indoor rules. priorityOrder must be a permutation of the supplied rule ids. Ids, keys, field names and JSON paths are internal references: they belong only in priorityOrder, steps[].ruleId and evidenceIds, never in opening, a step sentence or limitation — a draft that prints one there is discarded.",
   "what-if":
     "Task: explain the trade-off in exactly three separate dimensions — exposure, emissions, cost. Never rank or merge them.",
+};
+
+/** How the requested language is named in the prompt. Closed, like the language enum. */
+export const LANGUAGE_INSTRUCTION: Record<AiLanguage, string> = {
+  en: "English",
+  hi: "Hindi written in Devanagari script (हिन्दी)",
 };
 
 export function buildSystemPrompt(
@@ -106,6 +112,10 @@ export function buildSystemPrompt(
   return [
     `BreatheWise AI — prompt ${PROMPT_VERSION} — workflow ${bundle.workflow}`,
     `Reader language: ${bundle.language}. Style: ${bundle.style}.`,
+    // S9 states the rule; this states what obeying it looks like, because a live
+    // Hindi briefing answered in English. The language comes from the validated
+    // request field, never from a browser locale guess.
+    `Write every user-facing string in ${LANGUAGE_INSTRUCTION[bundle.language]}. This applies to prose only: keep units (µg/m³), pollutant names (PM2.5, PM10, CO, NO2, SO2, O3), AQI standard names (US AQI, European AQI, CPCB), evidence-backed numbers and timestamps exactly as the bundle writes them — never translate, round or reformat them.`,
     rules,
     WORKFLOW_TASK[bundle.workflow],
   ].join("\n\n");

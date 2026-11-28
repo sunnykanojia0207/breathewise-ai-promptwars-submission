@@ -176,9 +176,14 @@ const PROSE_SKIP_KEYS = new Set(["evidenceIds", "priorityOrder", "ruleId", "dime
  * A raw ISO timestamp is the same leak. The bundle carries display times ("28 Nov
  * 2026, 21:00 IST"), so a timestamp in prose cannot have been copied from it — it was
  * invented, which S12 forbids.
+ *
+ * Schema field names and JSON paths ("priorityOrder", "ruleId", "steps[0].ruleId") are
+ * the same class: internal references a reader never needs. The Indoor Coach printed
+ * them often enough to fall back, so they are rejected here as well as forbidden in its
+ * prompt.
  */
 const IDENTIFIER_IN_PROSE =
-  /\b(?:aq|band|rule|indoor|journey|community|cov)\.[a-z0-9_-]+|\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+  /\b(?:aq|band|rule|indoor|journey|community|cov)\.[a-z0-9_-]+|\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}|\b(?:priorityOrder|evidenceIds|ruleId|bundleId|promptVersion)\b|\b[a-z]+\[\d+\]\./;
 
 function collectProse(value: unknown, out: string[] = [], key?: string): string[] {
   if (typeof value === "string") {
@@ -265,6 +270,15 @@ export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResul
   }
 
   if (failures.length === 0) {
+    for (const text of collectProse(answer)) {
+      if (IDENTIFIER_IN_PROSE.test(text)) {
+        failures.push("identifier_leak");
+        break;
+      }
+    }
+  }
+
+  if (failures.length === 0) {
     // Prose only. Scanning the whole object also scanned `evidenceIds`, so citing
     // "aq.pm2_5" contributed the digit 2 and "aq.o3" the digit 3 — an identifier is
     // not a value, and treating one as a value rejected correct answers.
@@ -281,15 +295,6 @@ export function guardAnswer(bundle: GuardBundle, candidate: unknown): GuardResul
           );
           if (!sameUnit) failures.push("unit_mismatch");
         }
-      }
-    }
-  }
-
-  if (failures.length === 0) {
-    for (const text of collectProse(answer)) {
-      if (IDENTIFIER_IN_PROSE.test(text)) {
-        failures.push("identifier_leak");
-        break;
       }
     }
   }

@@ -468,3 +468,92 @@ describe("pollutant names in Devanagari (R2)", () => {
     expect(scanNumbers("PM2.5 and pm2_5 and PM 10 are names")).toEqual([]);
   });
 });
+
+describe("Indoor Coach never prints internals (Fix B)", () => {
+  const coachBundle: GuardBundle = {
+    workflow: "indoor-coach",
+    items: [
+      { id: "indoor.ventilate_before_peak", scope: "indoor" },
+      { id: "rule.ventilate_before_peak", scope: "rule" },
+      { id: "band.current", scope: "band" },
+    ],
+  };
+  const ruleId = "ventilate_before_peak";
+
+  function coachAnswer(over: Record<string, unknown> = {}) {
+    return {
+      opening: "These steps are guidance for a room this app cannot measure.",
+      priorityOrder: [ruleId],
+      steps: [{ ruleId, sentence: "Open the windows on both sides before the evening rise." }],
+      limitation: "No indoor sensor was used, so nothing here is a measurement.",
+      evidenceIds: ["indoor.ventilate_before_peak", "band.current"],
+      ...over,
+    };
+  }
+
+  it("accepts a normal answer", () => {
+    expect(guardAnswer(coachBundle, coachAnswer()).ok).toBe(true);
+  });
+
+  it("rejects an evidence id printed in the prose", () => {
+    const result = guardAnswer(
+      coachBundle,
+      coachAnswer({ opening: "Apply indoor.ventilate_before_peak to this room today." }),
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("rejects a JSON path printed in the prose", () => {
+    const result = guardAnswer(
+      coachBundle,
+      coachAnswer({ limitation: "See steps[0].ruleId for the order this plan uses." }),
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("rejects a schema field name printed in the prose", () => {
+    const result = guardAnswer(
+      coachBundle,
+      coachAnswer({ opening: "The priorityOrder above follows the supplied tier order." }),
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("identifier_leak");
+  });
+
+  it("still rejects an unsupported numerical claim", () => {
+    const result = guardAnswer(
+      coachBundle,
+      coachAnswer({
+        steps: [{ ruleId, sentence: "Open the windows to cut exposure by 45 percent." }],
+      }),
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
+  });
+});
+
+describe("Briefing summary length (Fix C)", () => {
+  it("accepts a concise summary", () => {
+    const answer = briefingAnswer({ summary: "Air is moderate now and eases by the evening." });
+    expect(guardAnswer(briefingBundle, answer).ok).toBe(true);
+  });
+
+  it("rejects a summary over 480 characters, which the schema owns", () => {
+    const answer = briefingAnswer({
+      summary: `${"Air stays moderate across the supplied forecast window. ".repeat(12)}`,
+    });
+    const result = guardAnswer(briefingBundle, answer);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.failures).toContain("schema_invalid");
+  });
+
+  it("accepts exactly 480 characters and rejects 481", () => {
+    const at = (n: number) => "Air stays moderate today. ".repeat(30).slice(0, n);
+    expect(guardAnswer(briefingBundle, briefingAnswer({ summary: at(480) })).ok).toBe(true);
+    const over = guardAnswer(briefingBundle, briefingAnswer({ summary: at(481) }));
+    expect(over.ok).toBe(false);
+    if (!over.ok) expect(over.failures).toContain("schema_invalid");
+  });
+});

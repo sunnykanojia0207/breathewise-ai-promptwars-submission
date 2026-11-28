@@ -5,6 +5,7 @@ import { briefingAnswerJsonSchema } from "@/contracts/ai/briefing";
 import { copilotResponseJsonSchema } from "@/contracts/ai/copilot";
 import { indoorCoachAnswerJsonSchema } from "@/contracts/ai/indoor-coach";
 import { whatIfAnswerJsonSchema } from "@/contracts/ai/what-if";
+import { buildFallback } from "@/domain/ai-fallback";
 import {
   PROMPTS_DIR,
   PROMPT_FILES,
@@ -14,6 +15,7 @@ import {
   buildPrompt,
   buildSystemPrompt,
   buildUserPrompt,
+  LANGUAGE_INSTRUCTION,
   responseSchemaFor,
 } from "@/services/ai/prompt";
 import { buildAiContext } from "@/services/ai/context";
@@ -152,5 +154,51 @@ describe("prompt assembly", () => {
       expect(serialised).toContain("additionalProperties");
       expect(serialised).toContain("required");
     }
+  });
+});
+
+describe("language fidelity (Fix A)", () => {
+  it("names the requested language and what obeying it means", () => {
+    const hi = buildSystemPrompt({ workflow: "briefing", language: "hi", style: "plain" });
+    const en = buildSystemPrompt({ workflow: "briefing", language: "en", style: "plain" });
+
+    expect(hi).toContain("Reader language: hi");
+    expect(hi).toContain("Hindi written in Devanagari");
+    expect(hi).toContain("Write every user-facing string in");
+    expect(en).toContain("Reader language: en");
+    expect(en).toContain("English");
+    expect(en).not.toContain("Devanagari");
+  });
+
+  it("tells the model to keep units, pollutant names and values verbatim", () => {
+    const hi = buildSystemPrompt({ workflow: "copilot", language: "hi", style: "plain" });
+    expect(hi).toContain("µg/m³");
+    expect(hi).toContain("PM2.5");
+    expect(hi).toContain("US AQI");
+    expect(hi).toMatch(/never translate, round or reformat/i);
+  });
+
+  it("takes the language from the bundle, never from a locale guess", () => {
+    const hi = buildSystemPrompt({ workflow: "briefing", language: "hi", style: "plain" });
+    const en = buildSystemPrompt({ workflow: "briefing", language: "en", style: "plain" });
+    expect(hi).not.toBe(en);
+    expect(LANGUAGE_INSTRUCTION.hi).toContain("Devanagari");
+    expect(LANGUAGE_INSTRUCTION.en).toBe("English");
+  });
+
+  it("keeps the deterministic fallback in the requested language", () => {
+    const hi = buildFallback({ workflow: "briefing", code: "AI_TIMEOUT", language: "hi" });
+    const en = buildFallback({ workflow: "briefing", code: "AI_TIMEOUT", language: "en" });
+    expect(hi.language).toBe("hi");
+    expect(en.language).toBe("en");
+    // Devanagari in the Hindi text, and not the English string.
+    expect(/[\u0900-\u097F]/.test(hi.reason + hi.body)).toBe(true);
+    expect(hi.reason).not.toBe(en.reason);
+  });
+
+  it("carries the indoor identifier prohibition into the system prompt", () => {
+    const prompt = buildSystemPrompt({ workflow: "indoor-coach", language: "en", style: "plain" });
+    expect(prompt).toMatch(/internal references/i);
+    expect(prompt).toContain("evidenceIds");
   });
 });
