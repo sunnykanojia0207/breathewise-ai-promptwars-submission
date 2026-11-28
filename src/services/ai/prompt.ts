@@ -90,7 +90,7 @@ export const SYSTEM_RULES: readonly SystemRule[] = [
 
 export const WORKFLOW_TASK: Record<AiWorkflow, string> = {
   briefing:
-    'Task: summarise the day from the bundle in plain language. Restate only the supplied rules. Each `rule.*` bundle item has both `id` ("rule.ventilate_before_peak") and `ruleId` ("ventilate_before_peak"): copy the `ruleId` value into `actions[].ruleId` — no `rule.` prefix there — and never print either form inside a sentence. Describe the reading as a regional model estimate, never as a station measurement, and keep the observation time separate from the forecast times.',
+    'Task: summarise the day from the bundle in plain language. Prefer words over numbers: a number is allowed only when copied character-for-character from the bundle, never rounded, approximated or derived. Restate only the supplied rules. Each `rule.*` bundle item has both `id` ("rule.ventilate_before_peak") and `ruleId` ("ventilate_before_peak"): copy the `ruleId` value into `actions[].ruleId` — no `rule.` prefix there — and never print either form inside a sentence. Describe the reading as a regional model estimate, never as a station measurement, and keep the observation time separate from the forecast times.',
   copilot:
     "Task: answer the reader's question from the bundle in plain language. Explaining what a pollutant is and what the supplied numbers mean generally is in scope, including when the reader says \"for me\"; predicting one person's health outcome, diagnosing or recommending treatment is not. If the request is out of scope, return the refusal shape with exactly two redirects.",
   "indoor-coach":

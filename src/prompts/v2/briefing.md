@@ -29,6 +29,11 @@ Write for a reader, not for a machine:
 - Describe the number as a regional model estimate. Never imply it came from a monitoring station
   or from the reader's street.
 
+Write in words first. Numbers are optional in this workflow and a wrong one discards the whole
+draft, so include one only when it is copied character-for-character from the bundle, with the same
+decimal places. Never approximate ("about 52"), never round (51.7 is not 52), never write a
+percentage, a count of hours, or any figure you derived.
+
 Stay inside the field limits, which are enforced: `summary` at most 480 characters (two sentences is
 enough), `meaning` at most 240, each `actions[].sentence` at most 200, `limitation` at most 200. A
 draft that runs long is discarded.
