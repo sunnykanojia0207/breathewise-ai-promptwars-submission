@@ -61,6 +61,8 @@ const STRING_KEYS = new Set<AiTelemetryKey>([
   "model",
   "language",
   "promptVersion",
+  "issuePaths",
+  "numberToken",
 ]);
 const NUMBER_KEYS = new Set<AiTelemetryKey>(["evidenceCount", "durationMs"]);
 const BOOLEAN_KEYS = new Set<AiTelemetryKey>(["generated", "cacheHit"]);
