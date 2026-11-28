@@ -299,7 +299,13 @@ export async function answerWithAi(
     }
     if (guarded.failures.includes("numeric_not_in_bundle")) {
       const stray = firstUnmatchedNumber(guardBundle, candidate);
-      if (stray) diagnostics["numberToken"] = stray.unit ? `${stray.raw} ${stray.unit}` : stray.raw;
+      if (stray) {
+        diagnostics["numberToken"] = stray.unit ? `${stray.raw} ${stray.unit}` : stray.raw;
+        // Preview and development only: production logs stay name-only.
+        if (process.env.VERCEL_ENV !== "production") {
+          diagnostics["numberContext"] = stray.context.replace(/\s+/g, " ").slice(0, 42);
+        }
+      }
     }
     return finishWith(code, guarded.failures, diagnostics);
   }

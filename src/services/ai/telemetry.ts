@@ -27,6 +27,8 @@ export const AI_TELEMETRY_ALLOWED_KEYS = [
   "issuePaths",
   /** A number the model wrote that no bundle item carries, e.g. "52" or "18%". */
   "numberToken",
+  /** A few words around that number. Preview and development only. */
+  "numberContext",
   "durationMs",
 ] as const;
 
@@ -63,6 +65,7 @@ const STRING_KEYS = new Set<AiTelemetryKey>([
   "promptVersion",
   "issuePaths",
   "numberToken",
+  "numberContext",
 ]);
 const NUMBER_KEYS = new Set<AiTelemetryKey>(["evidenceCount", "durationMs"]);
 const BOOLEAN_KEYS = new Set<AiTelemetryKey>(["generated", "cacheHit"]);

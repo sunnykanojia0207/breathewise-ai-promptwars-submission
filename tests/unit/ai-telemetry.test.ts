@@ -37,7 +37,8 @@ describe("AI telemetry", () => {
             key !== "model" &&
             key !== "guardFailure" &&
             key !== "issuePaths" &&
-            key !== "numberToken",
+            key !== "numberToken" &&
+            key !== "numberContext",
         ),
     );
   });

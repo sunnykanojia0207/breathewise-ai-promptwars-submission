@@ -220,13 +220,15 @@ export function schemaIssuePaths(bundle: GuardBundle, candidate: unknown): strin
 export function firstUnmatchedNumber(
   bundle: GuardBundle,
   candidate: unknown,
-): { raw: string; unit: string | null } | null {
+): { raw: string; unit: string | null; context: string } | null {
   const parsed = SCHEMAS[bundle.workflow].safeParse(candidate);
   if (!parsed.success) return null;
   for (const text of collectProse(parsed.data)) {
     for (const scanned of scanNumbers(text)) {
       if (bundle.items.every((item) => !matchesBundleValue(item, scanned.value))) {
-        return { raw: scanned.raw.slice(0, 16), unit: scanned.unit };
+        const at = text.indexOf(scanned.raw);
+        const context = at < 0 ? "" : text.slice(Math.max(0, at - 18), at + 24).trim();
+        return { raw: scanned.raw.slice(0, 16), unit: scanned.unit, context };
       }
     }
   }
