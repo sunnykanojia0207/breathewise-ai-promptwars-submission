@@ -393,7 +393,9 @@ describe("briefing service — each failure has its own reason code", () => {
       return requestBriefing({ view, language: "en", style: "plain" });
     });
     expect(outcome.answer).toBeNull();
-    expect(outcome.guardFailures).toContain("numeric_not_in_bundle");
+    // Identifiers are no longer scanned for numbers, so this is caught by the rule
+    // check that actually owns it — the rejection is the same, the reason is exact.
+    expect(outcome.guardFailures).toContain("evidence_unknown");
     // Exact equality, not a substring: the whole answer is the fallback template.
     expect(outcome.fallback).toEqual(
       buildFallback({
