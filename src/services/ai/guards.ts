@@ -70,6 +70,10 @@ const SCHEMAS = {
 const CONSTANT_PATTERNS: readonly RegExp[] = [
   /\bPM\s?2\.5\b/gi,
   /\bPM\s?10\b/gi,
+  // Provider codes are names, not values: "pm2_5", "no2", "so2", "o3". A model
+  // that writes "52.5 µg/m³ of pm2_5" is citing a pollutant, and the digits inside
+  // the code must not be scanned as concentrations.
+  /\b(?:pm2_5|pm10|no2|so2|o3|co)\b/gi,
   /\b\d{1,2}-hour(?:ly)?\b/gi,
   /\bthree-hourly\b/gi,
   /\b\d{4}-\d{2}-\d{2}T[\d:.]+Z?\b/g,

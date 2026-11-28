@@ -341,3 +341,32 @@ describe("identifiers are not values (Phase 6)", () => {
     if (!result.ok) expect(result.failures).toContain("numeric_not_in_bundle");
   });
 });
+
+describe("pollutant codes are names, not values (Phase 6)", () => {
+  it("does not scan the digits inside a pollutant code", () => {
+    expect(scanNumbers("The current reading is 52.5 µg/m³ of pm2_5 and no2 is low.")).toEqual([
+      { raw: "52.5", value: 52.5, unit: "µg/m³" },
+    ]);
+    expect(scanNumbers("no2, so2 and o3 are reported beside PM10")).toEqual([]);
+  });
+
+  it("accepts a prose reading that names its pollutant by code", () => {
+    const bundle: GuardBundle = {
+      workflow: "briefing",
+      items: [
+        { id: "aq.current", scope: "aq", value: 52.5, unit: "µg/m³" },
+        { id: "aq.pm2_5", scope: "aq", value: 52.5, unit: "µg/m³" },
+        { id: "band.current", scope: "band" },
+        { id: "rule.ventilate_before_peak", scope: "rule" },
+      ],
+    };
+    const answer = {
+      summary: "The current reading is 52.5 µg/m³ of pm2_5 in the regional grid.",
+      meaning: "The band is indicative, and the grid is regional.",
+      actions: [{ ruleId: "ventilate_before_peak", sentence: "Air the rooms before the rise." }],
+      limitation: "Regional model grid, not a ward measurement.",
+      evidenceIds: ["aq.pm2_5", "band.current"],
+    };
+    expect(guardAnswer(bundle, answer).ok).toBe(true);
+  });
+});
